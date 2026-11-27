@@ -3,7 +3,7 @@
   "protocole": "docs/tracker-univers-spatial.md",
   "methode_version": "1.3",
   "univers_total": 18,
-  "lues": 11,
+  "lues": 12,
   "publie": false,
   "societes": [
     {
@@ -280,6 +280,31 @@
       },
       "publications": 11,
       "fichier": "data/rejeu-spatial/rtx.json"
+    },
+    {
+      "id": "comcast",
+      "nom": "Comcast",
+      "archetype": "plateforme",
+      "recit": "Spatial — accès à internet, télévision et médias ; diffusion par satellite via Sky",
+      "ca_these": {
+        "valeur": "Chiffre d’affaires total — aucun segment n’est spatial",
+        "source": {
+          "type": "8-K",
+          "date": "2026-10-22",
+          "url": "https://www.sec.gov/Archives/edgar/data/1166691/000162828026066783/ex991-9302026.htm"
+        }
+      },
+      "indicateur_demande": {
+        "type": "clients",
+        "valeur": "Relations clients Connectivity & Platforms, particuliers et entreprises, fin de période",
+        "source": {
+          "type": "8-K",
+          "date": "2024-04-25",
+          "url": "https://www.sec.gov/Archives/edgar/data/1166691/000116669124000028/ex991-3312024.htm"
+        }
+      },
+      "publications": 11,
+      "fichier": "data/rejeu-spatial/comcast.json"
     }
   ]
 }

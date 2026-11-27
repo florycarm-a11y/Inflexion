@@ -18,6 +18,34 @@ Entrées **les plus récentes en premier**. Titre = dates réelles de la session
 
 ---
 
+## 2026-11-27 — Rejeu spatial repris : Comcast (12 sociétés sur 18)
+
+**Branche `feat/rejeu-spatial-lot4`, depuis `main` (`70faa381`), NON POUSSÉE.** Worktree : `.claude/worktrees/rejeu-lot4`. La couche « lecture de marché » est dans `main` depuis le 27 novembre (PR #169, fusionnée par Flo) ; sa collecte quotidienne tourne.
+
+### Comcast — plateforme, 11 lignes, une Rechute (2026-07-23)
+
+- **Paramètres de §2** : chiffre d'affaires total (aucun segment spatial) ; indicateur de demande = « Total Connectivity & Platforms Customer Relationships », celui que la société place en tête à l'entrée.
+- **L'indicateur cesse d'être publié au T1 2026** (seules les relations « Residential » restent, série internationale retraitée de Sky Allemagne) : D2 muette sur les trois lignes de 2026, sans remplacement (§2).
+- **D3 muette sur les onze lignes** : aucune prévision chiffrée dans les treize communiqués ni dans leur seconde annexe. Deuxième société du rejeu dans ce cas, après EchoStar.
+- **Garde-fou de marge brute sans objet** : aucune ligne de coût des ventes au compte de résultat.
+- La première ligne passe D1 en baisse à 0,06 point du seuil (écart de −1,058) : montants au million tels qu'imprimés, l'arrondi ne peut pas la renverser.
+
+### Constats à verser au bilan
+
+- **La Rechute de Comcast vient en partie d'un changement de périmètre.** Versant est séparée le 2 janvier 2026 ; à partir du T2 2026, le chiffre d'affaires se compare à un trimestre de 2025 qui la contenait encore. D1 recule, la marge aussi, et la Rechute part avec deux dimensions seulement (D2 et D3 muettes). Même défaut que DISH TV chez EchoStar : la méthode n'a aucune règle de périmètre.
+- **Une Rechute peut partir sur deux dimensions.** Avec D2 et D3 muettes, il suffit que D1 et D4 baissent ensemble. Troisième société à ne laisser que deux ou trois dimensions à la méthode.
+- **D2 muette par régularité, une deuxième fois** : les relations clients de Comcast s'érodent de 0,6 % à 1,6 % par an sans jamais varier de plus d'un point d'une publication à l'autre. Huit lignes « stable » d'affilée, comme Sirius XM.
+
+### Reste à lire
+
+**5 sociétés** : L3Harris, Honeywell, Lockheed Martin, Northrop Grumman, Boeing. Extracteur de Comcast : `scripts/rejeu/cmcsa.py`.
+
+### Environnement
+
+- `test/studio-rendre.test.mjs` (« Chrome qui s'arrête aussitôt ») échoue sur cette machine le 27 novembre : il lance Chrome, et n'a aucun rapport avec le rejeu. 356 tests verts sur 357.
+
+---
+
 ## 2026-11-26 — Lecture de marché : essai depuis GitHub, dénominateur, publié vs consensus
 
 **Branche `feat/lecture-marche` POUSSÉE sur `origin` (pas `main`), non fusionnée, sans PR.** Décisions de Flo du 26 novembre, appliquées dans l'ordre 3A, 2A, 1A.

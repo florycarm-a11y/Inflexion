@@ -840,6 +840,75 @@ const RTX = [
   { date: '2026-10-20', trimestre: 'T3 2026', ca: 24965, caAnPasse: 22478, cout: 19160, op: 3337, opAnPasse: 2523, carnet: 340000, guidance: g(2026, 97000, 97500) },
 ];
 
+// ═════════════════════════════════════════════════════════════════════════════
+// COMCAST (CMCSA) — plateforme
+//
+// ONZE LIGNES. Le communiqué du quatrième trimestre 2023 date du 25 janvier 2024, avant
+// l'ouverture de la fenêtre de lecture au 1er février : HORS SÉRIE, il ne fournit que les valeurs
+// précédentes de la première ligne (précision 7), comme chez RTX.
+//
+// ARCHÉTYPE : plateforme — services déjà vendus, revenus récurrents (accès à internet, télévision,
+// mobile). CA DE LA THÈSE : le chiffre d'affaires TOTAL, par le repli de §2. Aucun des segments
+// (Residential Connectivity & Platforms, Business Services Connectivity, Media, Studios, Theme
+// Parks) n'est spatial ; la télévision par satellite de Sky n'est pas isolée.
+//
+// INDICATEUR DE DEMANDE : ni commandes ni carnet → nombre de clients. Celui que la société place
+// en tête à l'entrée (communiqué du 25 avril 2024) : « Total Connectivity & Platforms Customer
+// Relationships », particuliers et entreprises réunis. À PARTIR DU T1 2026 LA SOCIÉTÉ CESSE DE LE
+// PUBLIER : la table ne porte plus que les relations « Residential », et la série internationale
+// est retraitée de la cession de Sky Allemagne. §2 : « la dimension devient non publié à partir
+// de là. On ne le remplace pas » → D2 muette sur les trois lignes de 2026. La sous-série des
+// particuliers aux États-Unis est continue, mais la retenir aujourd'hui serait fixer un paramètre
+// en connaissant la suite.
+//
+// D3 EST MUET SUR LES ONZE LIGNES. Les treize communiqués et leur seconde annexe (une notice sur
+// les mesures non GAAP) ont été balayés : aucune prévision chiffrée, d'aucune grandeur. Seules
+// occurrences prospectives : le dividende annualisé, un remboursement d'impôt attendu, la
+// suspension des rachats d'actions. Aucune n'est une prévision au sens de §5.
+//
+// GARDE-FOU DE MARGE BRUTE SANS OBJET : le compte de résultat ne présente aucune ligne de coût
+// des ventes (« Programming and production », « Marketing and promotion », « Other operating and
+// administrative », amortissements) → `cout` absent, §6.
+//
+// PÉRIMÈTRE : Versant est séparée le 2 janvier 2026, mais le communiqué du T1 2026 imprime le
+// comparatif du T1 2025 tel que publié à l'origine (29 887). Lu tel quel (précision 8) ; les
+// agrégats « pro forma » de la société sont non GAAP et ne servent à rien ici.
+//
+// Montants en MILLIONS de dollars, clients en milliers, tels qu'imprimés dans l'annexe 99.1.
+// Les trimestres hors clôture recoupent le balisage du 10-Q déposé le même jour.
+// ═════════════════════════════════════════════════════════════════════════════
+
+const CMCSA_SRC = {
+  '2024-01-25': src('8-K', '2024-01-25', `${ARCH}/1166691/000116669124000005/ex991-12312023.htm`),
+  '2024-04-25': src('8-K', '2024-04-25', `${ARCH}/1166691/000116669124000028/ex991-3312024.htm`),
+  '2024-07-23': src('8-K', '2024-07-23', `${ARCH}/1166691/000116669124000046/ex991-6302024.htm`),
+  '2024-10-31': src('8-K', '2024-10-31', `${ARCH}/1166691/000116669124000054/ex991-9302024.htm`),
+  '2025-01-30': src('8-K', '2025-01-30', `${ARCH}/1166691/000116669125000006/ex991-12312024.htm`),
+  '2025-04-24': src('8-K', '2025-04-24', `${ARCH}/1166691/000116669125000018/ex991-3312025.htm`),
+  '2025-07-31': src('8-K', '2025-07-31', `${ARCH}/1166691/000116669125000034/ex991-6302025.htm`),
+  '2025-10-30': src('8-K', '2025-10-30', `${ARCH}/1166691/000116669125000052/ex991-9302025.htm`),
+  '2026-01-29': src('8-K', '2026-01-29', `${ARCH}/1166691/000162828026003964/ex991-12312025.htm`),
+  '2026-04-23': src('8-K', '2026-04-23', `${ARCH}/1166691/000162828026026685/ex991-3312026.htm`),
+  '2026-07-23': src('8-K', '2026-07-23', `${ARCH}/1166691/000162828026049274/ex991-6302026.htm`),
+  '2026-10-22': src('8-K', '2026-10-22', `${ARCH}/1166691/000162828026066783/ex991-9302026.htm`),
+};
+
+const CMCSA = [
+  { date: '2024-01-25', trimestre: 'T4 2023', ca: 31253, caAnPasse: 30552, op: 4484, opAnPasse: 4530, croissanceClients: croissance(52136, 52425), guidance: null, horsSerie: true },
+  { date: '2024-04-25', trimestre: 'T1 2024', ca: 30058, caAnPasse: 29691, op: 5810, opAnPasse: 5646, croissanceClients: croissance(51971, 52507), guidance: null },
+  { date: '2024-07-23', trimestre: 'T2 2024', ca: 29688, caAnPasse: 30513, op: 6635, opAnPasse: 6709, croissanceClients: croissance(51696, 52280), guidance: null },
+  { date: '2024-10-31', trimestre: 'T3 2024', ca: 32070, caAnPasse: 30115, op: 5859, opAnPasse: 6475, croissanceClients: croissance(51667, 52320), guidance: null },
+  { date: '2025-01-30', trimestre: 'T4 2024', ca: 31915, caAnPasse: 31253, op: 4993, opAnPasse: 4484, croissanceClients: croissance(51609, 52136), guidance: null },
+  { date: '2025-04-24', trimestre: 'T1 2025', ca: 29887, caAnPasse: 30058, op: 5658, opAnPasse: 5810, croissanceClients: croissance(51381, 51971), guidance: null },
+  { date: '2025-07-31', trimestre: 'T2 2025', ca: 30313, caAnPasse: 29688, op: 5992, opAnPasse: 6635, croissanceClients: croissance(51156, 51696), guidance: null },
+  { date: '2025-10-30', trimestre: 'T3 2025', ca: 31198, caAnPasse: 32070, op: 5534, opAnPasse: 5859, croissanceClients: croissance(50947, 51667), guidance: null },
+  { date: '2026-01-29', trimestre: 'T4 2025', ca: 32310, caAnPasse: 31915, op: 3488, opAnPasse: 4993, croissanceClients: croissance(50766, 51609), guidance: null },
+  // L'indicateur fixé à l'entrée n'est plus imprimé : D2 non publié (§2).
+  { date: '2026-04-23', trimestre: 'T1 2026', ca: 31457, caAnPasse: 29887, op: 4135, opAnPasse: 5658, croissanceClients: null, guidance: null },
+  { date: '2026-07-23', trimestre: 'T2 2026', ca: 29940, caAnPasse: 30313, op: 5160, opAnPasse: 5992, croissanceClients: null, guidance: null },
+  { date: '2026-10-22', trimestre: 'T3 2026', ca: 29298, caAnPasse: 31198, op: 5320, opAnPasse: 5534, croissanceClients: null, guidance: null },
+];
+
 // ── Séries ───────────────────────────────────────────────────────────────────
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -1075,6 +1144,14 @@ const LUES = [
     ca_these: { valeur: 'Chiffre d’affaires total — aucun des trois segments n’est spatial', source: RTX_SRC['2026-10-20'] },
     indicateur_demande: { type: 'carnet', valeur: 'Carnet de commandes, imprimé au milliard', source: RTX_SRC['2026-10-20'] },
     publications: serie(RTX, RTX_SRC, { indicateurDemande: 'carnet', demiArrondiCarnet: 500 }),
+    evenements_commerciaux: [],
+  },
+  {
+    id: 'comcast', nom: 'Comcast', archetype: 'plateforme',
+    recit: 'Spatial — accès à internet, télévision et médias ; diffusion par satellite via Sky',
+    ca_these: { valeur: 'Chiffre d’affaires total — aucun segment n’est spatial', source: CMCSA_SRC['2026-10-22'] },
+    indicateur_demande: { type: 'clients', valeur: 'Relations clients Connectivity & Platforms, particuliers et entreprises, fin de période', source: CMCSA_SRC['2024-04-25'] },
+    publications: serie(CMCSA, CMCSA_SRC, { indicateurDemande: 'clients' }),
     evenements_commerciaux: [],
   },
 ];
