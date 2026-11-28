@@ -456,7 +456,7 @@
                 </ul>
                 <h3>État de test de la v1.3</h3>
                 <p>La v1.3 <strong>n’a pas de rejeu propre</strong>. Les précisions 3, 4, 5, 6 et 8 sont appliquées dans le rejeu corrigé du 18 novembre 2026, aux lignes où la comparaison a montré un écart ; elles n’ont pas été revérifiées sur les 146 lignes. Les précisions 1 et 2 décrivent ce que ce rejeu faisait déjà. La précision 7 n’a pas été rejouée. Aucune n’a été rejouée sur les sept premiers cas.</p>
-                <p style="margin:0">Un rejeu propre est <strong>en cours</strong>, sur un univers que personne n’a choisi : les sociétés d’un fonds indiciel du spatial, prises à une date passée, filtres et règles publiés <em>avant</em> la première lecture. Il mesurera ce que le backtest ne sait pas dire — la part des Bascules suivies d’un succès. Il sera publié même s’il est mauvais.</p>
+                <p style="margin:0">Un rejeu propre a depuis été <strong>mené</strong>, sur un univers que personne n’a choisi : les sociétés d’un fonds indiciel du spatial, prises à une date passée, filtres et règles publiés <em>avant</em> la première lecture. Il mesure ce que le backtest ne sait pas dire — la part des Bascules suivies d’un succès. Son bilan est <a class="tk-lien" href="#rejeu">publié plus bas</a>, tel qu’il est.</p>
             </section>
 
             <section class="tk-bloc">
@@ -539,6 +539,82 @@
                 </dl>
             </section>
 
+            <!-- ═══ LE REJEU SPATIAL (docs/tracker-bilan-rejeu-spatial.md) ═══ -->
+            <section class="tk-bloc" id="rejeu">
+                <h2>Le rejeu spatial : six Bascules sur quatorze satisfont le critère fixé d’avance</h2>
+                <p>Que sur dix-huit sociétés tirées par règle, la Bascule est apparue chez six des sept gagnantes et chez huit des onze autres ; que six Bascules mesurables sur quatorze ont fait mieux que le marché et que leur secteur ; et que dix alertes attendent encore leur mesure. Rien de plus : ni qu’une Bascule annonce une réussite, ni aucune promesse de performance.</p>
+                <p class="tk-note">Dix-huit sociétés tirées de la composition d’un fonds indiciel du spatial (UFO) au 31 janvier 2024, 209 publications lues, méthode v1.3 figée. Le critère, écrit avant la première lecture : une alerte est un succès si le rendement total sur douze mois à compter de sa publication dépasse celui du S&amp;P 500 <strong>et</strong> celui du secteur (UFO, la société jugée en étant exclue) ; pour une Rechute, le sens est inversé. Cours arrêtés au 27 novembre 2026. Ce bilan décrit des publications passées et ne constitue pas un conseil en investissement.</p>
+
+                <div class="tk-table-defile">
+                    <table class="tk-table">
+                        <caption>Résultat par type d’alerte — le critère du protocole, puis la comparaison au seul S&amp;P 500</caption>
+                        <thead>
+                            <tr><th scope="col">Alerte</th><th scope="col">Émises</th><th scope="col">Mesurables</th><th scope="col">Conformes au critère du protocole</th><th scope="col">Contre le seul S&amp;P 500</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">Bascule</th><td class="tk-donnee">19</td><td class="tk-donnee">14</td><td><strong>6 succès</strong> (43 %)</td><td>12 au-dessus</td></tr>
+                            <tr><th scope="row">Rechute</th><td class="tk-donnee">10</td><td class="tk-donnee">6</td><td><strong>3 confirmées</strong> (50 %)</td><td>3 en dessous</td></tr>
+                            <tr><th scope="row">Signal faible</th><td class="tk-donnee">11</td><td class="tk-donnee">10</td><td><strong>1 succès</strong></td><td>—</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Les trente alertes mesurables, une par une</h3>
+                <p class="tk-note">Rendements à douze mois. « Témoin » : le fonds UFO hors la société jugée.</p>
+                <div class="tk-table-defile">
+                    <table class="tk-table">
+                        <caption>Les trente alertes dont la fenêtre de douze mois est close</caption>
+                        <thead>
+                            <tr><th scope="col">Société</th><th scope="col">Alerte</th><th scope="col">Date</th><th scope="col">Société</th><th scope="col">S&amp;P 500</th><th scope="col">Témoin</th><th scope="col">Verdict</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">Garmin</th><td>Bascule</td><td class="tk-donnee">2024-05-01</td><td class="tk-donnee">+16,1 %</td><td class="tk-donnee">+13,2 %</td><td class="tk-donnee">+49,2 %</td><td>échec</td></tr>
+                            <tr><th scope="row">Trimble</th><td>Rechute</td><td class="tk-donnee">2024-05-03</td><td class="tk-donnee">+14,6 %</td><td class="tk-donnee">+11,7 %</td><td class="tk-donnee">+50,7 %</td><td>non confirmée</td></tr>
+                            <tr><th scope="row">Rocket Lab</th><td>Bascule</td><td class="tk-donnee">2024-05-06</td><td class="tk-donnee">+451,0 %</td><td class="tk-donnee">+9,7 %</td><td class="tk-donnee">+25,0 %</td><td>succès</td></tr>
+                            <tr><th scope="row">Globalstar</th><td>Rechute</td><td class="tk-donnee">2024-05-08</td><td class="tk-donnee">+5,2 %</td><td class="tk-donnee">+10,7 %</td><td class="tk-donnee">+53,5 %</td><td>confirmée</td></tr>
+                            <tr><th scope="row">Lockheed Martin</th><td>Signal faible</td><td class="tk-donnee">2024-07-23</td><td class="tk-donnee">−14,1 %</td><td class="tk-donnee">+16,0 %</td><td class="tk-donnee">+88,3 %</td><td>échec</td></tr>
+                            <tr><th scope="row">Honeywell</th><td>Signal faible</td><td class="tk-donnee">2024-07-25</td><td class="tk-donnee">+13,1 %</td><td class="tk-donnee">+19,9 %</td><td class="tk-donnee">+80,7 %</td><td>échec</td></tr>
+                            <tr><th scope="row">Northrop Grumman</th><td>Signal faible</td><td class="tk-donnee">2024-07-25</td><td class="tk-donnee">+23,2 %</td><td class="tk-donnee">+19,9 %</td><td class="tk-donnee">+80,4 %</td><td>échec</td></tr>
+                            <tr><th scope="row">Boeing</th><td>Rechute</td><td class="tk-donnee">2024-07-31</td><td class="tk-donnee">+16,4 %</td><td class="tk-donnee">+16,3 %</td><td class="tk-donnee">+69,4 %</td><td>non confirmée</td></tr>
+                            <tr><th scope="row">Trimble</th><td>Signal faible</td><td class="tk-donnee">2024-08-06</td><td class="tk-donnee">+63,3 %</td><td class="tk-donnee">+22,7 %</td><td class="tk-donnee">+92,2 %</td><td>échec</td></tr>
+                            <tr><th scope="row">Globalstar</th><td>Signal faible</td><td class="tk-donnee">2024-08-08</td><td class="tk-donnee">+58,2 %</td><td class="tk-donnee">+21,7 %</td><td class="tk-donnee">+77,9 %</td><td>échec</td></tr>
+                            <tr><th scope="row">EchoStar</th><td>Signal faible</td><td class="tk-donnee">2024-08-09</td><td class="tk-donnee">+64,0 %</td><td class="tk-donnee">+20,9 %</td><td class="tk-donnee">+78,2 %</td><td>échec</td></tr>
+                            <tr><th scope="row">RTX</th><td>Bascule</td><td class="tk-donnee">2024-10-22</td><td class="tk-donnee">+44,6 %</td><td class="tk-donnee">+16,0 %</td><td class="tk-donnee">+95,8 %</td><td>échec</td></tr>
+                            <tr><th scope="row">Lockheed Martin</th><td>Signal faible</td><td class="tk-donnee">2024-10-22</td><td class="tk-donnee">−13,2 %</td><td class="tk-donnee">+16,0 %</td><td class="tk-donnee">+97,0 %</td><td>échec</td></tr>
+                            <tr><th scope="row">L3Harris</th><td>Bascule</td><td class="tk-donnee">2024-10-24</td><td class="tk-donnee">+22,4 %</td><td class="tk-donnee">+18,4 %</td><td class="tk-donnee">+106,9 %</td><td>échec</td></tr>
+                            <tr><th scope="row">Sirius XM</th><td>Rechute</td><td class="tk-donnee">2024-10-31</td><td class="tk-donnee">−14,8 %</td><td class="tk-donnee">+21,5 %</td><td class="tk-donnee">+108,2 %</td><td>confirmée</td></tr>
+                            <tr><th scope="row">Trimble</th><td>Bascule</td><td class="tk-donnee">2024-11-06</td><td class="tk-donnee">+8,5 %</td><td class="tk-donnee">+14,8 %</td><td class="tk-donnee">+70,4 %</td><td>échec</td></tr>
+                            <tr><th scope="row">Globalstar</th><td>Bascule</td><td class="tk-donnee">2024-11-07</td><td class="tk-donnee">+81,9 %</td><td class="tk-donnee">+14,1 %</td><td class="tk-donnee">+68,1 %</td><td>succès</td></tr>
+                            <tr><th scope="row">Boeing</th><td>Signal faible</td><td class="tk-donnee">2025-01-28</td><td class="tk-donnee">+35,9 %</td><td class="tk-donnee">+16,5 %</td><td class="tk-donnee">+97,4 %</td><td>échec</td></tr>
+                            <tr><th scope="row">Viasat</th><td>Bascule</td><td class="tk-donnee">2025-02-06</td><td class="tk-donnee">+338,0 %</td><td class="tk-donnee">+15,4 %</td><td class="tk-donnee">+63,3 %</td><td>succès</td></tr>
+                            <tr><th scope="row">Iridium</th><td>Rechute</td><td class="tk-donnee">2025-02-13</td><td class="tk-donnee">−25,6 %</td><td class="tk-donnee">+13,2 %</td><td class="tk-donnee">+75,6 %</td><td>confirmée</td></tr>
+                            <tr><th scope="row">Boeing</th><td>Bascule</td><td class="tk-donnee">2025-04-23</td><td class="tk-donnee">+35,8 %</td><td class="tk-donnee">+33,9 %</td><td class="tk-donnee">+153,3 %</td><td>échec</td></tr>
+                            <tr><th scope="row">Globalstar</th><td>Rechute</td><td class="tk-donnee">2025-05-08</td><td class="tk-donnee">+306,6 %</td><td class="tk-donnee">+32,3 %</td><td class="tk-donnee">+127,0 %</td><td>non confirmée</td></tr>
+                            <tr><th scope="row">Planet Labs</th><td>Bascule</td><td class="tk-donnee">2025-06-04</td><td class="tk-donnee">+991,0 %</td><td class="tk-donnee">+28,6 %</td><td class="tk-donnee">+115,4 %</td><td>succès</td></tr>
+                            <tr><th scope="row">RTX</th><td>Bascule</td><td class="tk-donnee">2025-07-22</td><td class="tk-donnee">+32,7 %</td><td class="tk-donnee">+20,3 %</td><td class="tk-donnee">+43,4 %</td><td>échec</td></tr>
+                            <tr><th scope="row">Garmin</th><td>Bascule</td><td class="tk-donnee">2025-07-30</td><td class="tk-donnee">+36,5 %</td><td class="tk-donnee">+18,3 %</td><td class="tk-donnee">+47,3 %</td><td>échec</td></tr>
+                            <tr><th scope="row">Globalstar</th><td>Bascule</td><td class="tk-donnee">2025-08-07</td><td class="tk-donnee">+231,2 %</td><td class="tk-donnee">+23,8 %</td><td class="tk-donnee">+50,3 %</td><td>succès</td></tr>
+                            <tr><th scope="row">Lockheed Martin</th><td>Bascule</td><td class="tk-donnee">2025-10-21</td><td class="tk-donnee">+15,6 %</td><td class="tk-donnee">+16,5 %</td><td class="tk-donnee">+6,0 %</td><td>échec</td></tr>
+                            <tr><th scope="row">Northrop Grumman</th><td>Signal faible</td><td class="tk-donnee">2025-10-21</td><td class="tk-donnee">−8,6 %</td><td class="tk-donnee">+16,5 %</td><td class="tk-donnee">+6,6 %</td><td>échec</td></tr>
+                            <tr><th scope="row">Sirius XM</th><td>Bascule</td><td class="tk-donnee">2025-10-30</td><td class="tk-donnee">+30,8 %</td><td class="tk-donnee">+12,4 %</td><td class="tk-donnee">+7,2 %</td><td>succès</td></tr>
+                            <tr><th scope="row">EchoStar</th><td>Signal faible</td><td class="tk-donnee">2025-11-06</td><td class="tk-donnee">+33,9 %</td><td class="tk-donnee">+11,1 %</td><td class="tk-donnee">+13,2 %</td><td>succès</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p><strong>Non mesurables, fenêtre non close</strong> : Northrop Grumman (Bascule, 2026-01-27), L3Harris (Rechute, 2026-01-29 ; Bascule, 2026-04-30), AST SpaceMobile (Bascule, 2026-03-02 ; Bascule commerciale, 2026-05-11), Iridium (Signal faible, 2026-04-23), Comcast (Rechute, 2026-07-23), Globalstar (Rechute, 2026-08-06), Honeywell (Bascule, 2026-10-22), Trimble (Rechute, 2026-11-04).</p>
+
+                <h3>Ce qui limite ce bilan</h3>
+                <ol class="tk-retenir">
+                    <li><strong>Deux conventions n’étaient pas fixées au protocole</strong> et ont été écrites au moment de mesurer : le témoin « hors société » est approché par le poids du 31 janvier 2024, tenu fixe ; une société « à succès » est celle qui bat les deux repères sur toute la période. La première ne change aucun verdict : recalculés contre UFO brut, sans retirer la société, les trente verdicts sont identiques. La seconde décide du rappel.</li>
+                    <li><strong>Deux verdicts tiennent à moins d’un point.</strong> La Rechute de Boeing du 31 juillet 2024 n’est « non confirmée » que parce que le titre fait +16,4 % contre +16,3 % pour le S&amp;P 500. La Bascule de Lockheed Martin du 21 octobre 2025 est un « échec » pour +15,6 % contre +16,5 %. À un point près, le bilan compterait quatre Rechutes confirmées sur six et sept Bascules réussies sur quatorze.</li>
+                    <li><strong>La fiche publique de Rocket Lab ne dit pas la même chose que sa fiche de rejeu.</strong> Lue sur douze publications, avec le carnet du rapport déposé le jour du communiqué (précision 4), la Bascule tombe le 6 mai 2024 — la date que donnait le backtest d’origine. La fiche publique, qui commence en mai 2025 et tient le carnet pour non publié jusqu’au T4 2025, l’affiche le 7 août 2025. Une série courte déplace une alerte de quinze mois. La fiche publique n’a pas été modifiée.</li>
+                    <li><strong>Dix alertes sur quarante attendent leur fenêtre.</strong> Le bilan est à refaire fin 2027.</li>
+                    <li><strong>Les cours viennent de Yahoo Finance</strong>, recoupés une fois avec le Nasdaq. Cinq sociétés ont connu une opération sur titres (scissions chez Honeywell et Comcast, regroupements d’actions chez Globalstar, Sirius XM et Virgin Galactic) ; la source ajuste ces opérations, ce qui n’a pas été vérifié à la main. <strong>Recoupement fait le 28 novembre 2026</strong> : sur les trente alertes mesurables, le rendement hors dividendes calculé sur les clôtures du Nasdaq est identique à celui de Yahoo, au dixième de point ; l’écart entre les deux colonnes de Yahoo (ajusté ou non) n’est que le dividende. Le témoin UFO concorde de même sur trois dates. EchoStar a changé de symbole (« ECHO ») : l’ancien, « SATS », désigne aujourd’hui une autre société, et le script contrôle désormais le nom rendu par la source.</li>
+                    <li><strong>Un seul lecteur.</strong> Le backtest d’origine avait deux lecteurs indépendants ; celui-ci n’en a qu’un, et deux sociétés (RTX, Trimble) ont dû être relues après une erreur de lecture de la règle de D1.</li>
+                    <li><strong>Un seul secteur, une seule période, un marché porteur.</strong> Rien ici ne dit ce que la méthode vaut dans un secteur qui baisse.</li>
+                </ol>
+            </section>
+
             <!-- ═══ À CÔTÉ DE LA MÉTHODE : LA LECTURE DE MARCHÉ ═══ -->
             <section class="tk-bloc tk-lecture" id="lecture-marche">
                 <h2>À côté de la méthode : la lecture de marché</h2>
@@ -546,7 +622,7 @@
 
                 <h3>Une séparation tenue par la construction</h3>
                 <p>Le flux de données est <strong>à sens unique</strong>. La couche marché lit la dernière alerte émise par le moteur ; elle ne modifie ni un sens, ni un solde, ni une alerte, ni un fichier du tracker. Ses données vivent dans un dossier à part, ses seuils dans un fichier à part, et un test de non-régression vérifie que les soldes et les alertes sont identiques avec et sans elle. À l’écran, un double filet sépare ce que dit le tracker de ce que dit la couche marché.</p>
-                <p>Elle est aussi <strong>hors du protocole de test</strong> : ni le backtest ni le rejeu en cours ne la mesurent, et la v1.3 reste figée telle quelle.</p>
+                <p>Elle est aussi <strong>hors du protocole de test</strong> : ni le backtest ni le rejeu spatial ne la mesurent, et la v1.3 reste figée telle quelle.</p>
 
                 <h3>Trois modules, une étiquette</h3>
                 <ul class="tk-retenir">

@@ -54,7 +54,11 @@ Lecture ponctuelle du point d'accès `quote/<ticker>/historical`, rien d'écrit 
 
 ### Reste à faire
 
-- Décider avec Flo : correction de la fiche publique de Rocket Lab ; publication du bilan ; levée de la règle d'hygiène.
+- Décider avec Flo : correction de la fiche publique de Rocket Lab ; levée de la règle d'hygiène pour les dix-huit fiches (le bilan, lui, est repris sur le site, voir ci-dessous).
+- **Bilan repris dans `methode.html#rejeu`** (consigne de Flo du 2026-11-28) : la phrase « Ce que le site peut en dire » mot pour mot, le tableau des trente alertes, les sept limites. Le titre porte le critère du protocole (6 sur 14) ; « 12 sur 14 contre le seul S&P 500 » n'est qu'une colonne, jamais un titre. Un test de `tracker-coquilles` verrouille la section sur le document du bilan : corriger le document d'abord, la page ensuite. La bande du backtest de `index.html` n'a pas été touchée.
+- **Aucun point de comparaison supplémentaire à calculer** (Flo, même jour) : le témoin sectoriel et le rappel suffisent.
+- **Proposition v1.4 complétée** : partie C, règle d'éligibilité à écrire dans le PROCHAIN protocole avant tout tirage — son effet sur ce rejeu n'est pas mesuré, exprès ; et une section sur la couche « lecture de marché », qui ne lit que la dernière alerte d'une fiche (Rocket Lab : étiquette inchangée ; IonQ, Vertiv, SentinelOne, Oklo : inconnu tant que la précision 20 n'est pas lue).
+- **Piège payé** : les ports 4399 et 4411 sont tenus par des serveurs d'autres worktrees (`lecture-marche`, `tracker-coquilles`). Vérifier le dossier servi (`lsof -a -p <pid> -d cwd`) avant de juger une page, et prendre un port libre.
 - **v1.4 ouverte** : `docs/tracker-methode-v1.4-proposition.md`. Proposition seulement ; `tracker-methode.md` reste la v1.3 figée tant que Flo n'a pas validé.
 
 ---

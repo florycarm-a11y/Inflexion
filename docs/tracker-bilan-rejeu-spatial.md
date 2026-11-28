@@ -1,6 +1,6 @@
 # Bilan du rejeu — univers spatial tiré par règle
 
-> **Écrit le 28 novembre 2026, non publié sur le site.** Bilan du rejeu enregistré le 22 novembre 2026 dans `tracker-univers-spatial.md`. Le protocole s'engageait à le publier « même s'il est mauvais ». Il décrit des publications passées et ne constitue pas un conseil en investissement.
+> **Écrit le 28 novembre 2026.** Repris sur le site dans `methode.html#rejeu` (titre, phrase « Ce que le site peut en dire », tableau des trente alertes, sept limites) ; les dix-huit fiches, elles, ne sont pas au tracker public. Bilan du rejeu enregistré le 22 novembre 2026 dans `tracker-univers-spatial.md`. Le protocole s'engageait à le publier « même s'il est mauvais ». Il décrit des publications passées et ne constitue pas un conseil en investissement.
 >
 > Tout se recalcule : `node scripts/tracker-rejeu-spatial.mjs` engendre les fiches, `node scripts/rejeu/bilan.mjs` mesure les alertes. Les rendements sont dans `data/rejeu-spatial/bilan.json`, cours arrêtés au 27 novembre 2026.
 
@@ -24,7 +24,7 @@ Cours : clôtures quotidiennes ajustées de Yahoo Finance, comme pour le backtes
 | Rechute | 10 | 6 | **3 confirmées** (50 %) | 3 en dessous |
 | Signal faible | 11 | 10 | **1 succès** | — |
 
-Dix alertes sur quarante ne sont pas mesurables : toutes celles émises depuis décembre 2025, dont cinq Bascules et une Bascule commerciale.
+Dix alertes sur quarante ne sont pas mesurables : toutes celles émises depuis décembre 2025, dont quatre Bascules et une Bascule commerciale.
 
 **Rappel.** Sept sociétés sur dix-huit battent les deux repères sur toute la période (1er février 2024 – 27 novembre 2026). Six ont reçu une Bascule ; la septième, EchoStar, n'en a reçu aucune. Mais huit des onze autres en ont reçu une aussi.
 

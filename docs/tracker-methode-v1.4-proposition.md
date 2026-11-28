@@ -81,6 +81,54 @@ Chacun demande une décision de Flo, puis un test hors échantillon. Pour chacun
 - **Option 1 — un plancher** : aucune alerte quand moins de trois dimensions sont publiées sur la ligne (recommandée). Aurait retenu la Rechute de Comcast, partie sur deux dimensions — constat fait après coup, donc sans valeur de preuve. Ne change rien à celle de L3Harris, qui a trois dimensions publiées.
 - **Option 2 — un drapeau « lecture étroite »**, sans toucher aux alertes.
 
+## Partie C — Le domaine d'application : une règle d'éligibilité pour le prochain protocole
+
+**Ce que la v1.4 disait jusqu'ici.** Rien qui tienne lieu de règle. La précision 9 dit *comment lire* une société dont la thèse n'est qu'une partie (D1 sur le segment, le reste sur les totaux). B1 traite des cessions et des scissions. Le bilan constate que les succès sont tous des sociétés purement spatiales. Aucun des trois ne dit **quelles sociétés la méthode a le droit de juger**.
+
+**Ce que cette règle n'est pas.** Elle est écrite en connaissant le résultat du rejeu spatial : elle n'y est donc pas appliquée, et son effet n'y est pas mesuré, exprès. Recompter le rejeu sur les seules sociétés éligibles donnerait un chiffre flatteur et sans valeur. Elle s'écrit dans le protocole du **prochain** univers, avant le tirage ; c'est lui qui la testera.
+
+**Proposition (option 1, recommandée) — un critère lu dans un document daté d'avant le tirage.**
+
+1. **Le document.** Le dernier rapport annuel (10-K ou équivalent) déposé au plus tard à la date de composition de l'univers. Rien de postérieur n'est lu pour décider de l'éligibilité.
+2. **Le critère.** Une société est éligible dans l'un de ces deux cas :
+   - elle ne publie **qu'un seul segment**, et la description de son activité (rubrique 1 du rapport) est la thèse de l'univers ;
+   - elle publie plusieurs segments, et ceux qui portent **entièrement** la thèse (au sens de la précision 9) font **plus de la moitié** du chiffre d'affaires de l'exercice.
+3. **Le pré-revenus.** Sans chiffre d'affaires, seul le premier cas vaut : une activité unique, qui est la thèse.
+4. **L'absence de mesure.** Une société dont le rapport ne permet pas de chiffrer la part de la thèse (aucun segment qui la porte entièrement) est **non éligible**. On ne l'estime pas.
+5. **Jugée une fois.** L'éligibilité se décide à la date de composition et ne se révise pas pendant la lecture, même si la société cède ou acquiert une activité ensuite (c'est alors B1 qui s'applique).
+6. **Tout est publié.** Le protocole liste, avant la première lecture, chaque société de l'univers avec son verdict, le chiffre et l'adresse du rapport. Les non-éligibles restent visibles, avec leur motif.
+
+Le seuil d'une moitié est une **convention** (« l'essentiel de l'activité »), pas une mesure : aucun autre seuil n'a été essayé.
+
+**Les autres options.**
+
+- **Option 2 — ne rien exclure, mais annoncer deux strates.** Toutes les sociétés sont lues ; le protocole fixe d'avance que le bilan est rendu séparément pour les éligibles et pour les autres. C'est le seul moyen de *vérifier* que la méthode lit moins bien un conglomérat, au lieu de le tenir pour acquis sur un seul rejeu. Coût : la lecture de tout l'univers.
+- **Option 3 — un seuil plus haut** (les trois quarts, par exemple). Plus proche du « pur », mais écarte davantage de sociétés et réduit un échantillon déjà petit.
+
+**Ma recommandation.** L'option 1 comme règle, et l'option 2 si le temps de lecture le permet : la règle dit où la méthode s'applique, la seconde strate dit si la règle a raison.
+
+**Ce que cela oblige à écrire sur le site, quelle que soit l'option.** Que la méthode se donne un domaine : les sociétés dont la thèse fait l'essentiel de l'activité. Et que les fiches du tracker public y soient soumises comme les autres, avec le même document daté.
+
+## La couche « lecture de marché » : ce que la v1.4 y changerait
+
+La couche est hors du protocole de test, et aucune de ces propositions ne touche à ses seuils ni à sa grille. Mais elle **lit la dernière alerte émise par le moteur** (`marcheAlerteDeReference`), et rien d'autre du tracker. Tout ce qui déplace, supprime ou ajoute la dernière alerte d'une fiche publique peut donc changer son étiquette ; ce qui ne change que la date d'une alerte de même famille ne change que la note d'ancienneté.
+
+État au 28 novembre 2026 (instantané du 26 novembre), et effet de la partie A :
+
+| Société | Publications | Dernière alerte | Étiquette aujourd'hui | Effet de la partie A |
+|---|---:|---|---|---|
+| Centrus Energy | 8 | Signal faible, 2026-05-05 | À surveiller | **Aucun.** Huit publications : la précision 20 ne la touche pas |
+| Rocket Lab | 7 | Bascule, 2025-08-07 | Sans lecture tranchée | **Étiquette inchangée**, calculée sur la fiche de rejeu (précisions 13 et 20) : la dernière alerte devient la Bascule du 2024-05-06. Seule la note change : « il y a 10 publications » au lieu de 5 |
+| IonQ | 6 | Bascule, 2025-11-05 | Sans lecture tranchée | **Inconnu** tant que les publications antérieures ne sont pas lues (précision 20) |
+| Vertiv | 5 | Bascule, 2026-04-22 | Sans lecture tranchée | **Inconnu** : précision 20, et précision 10 (croissance organique) à vérifier |
+| SentinelOne | 5 | Bascule, 2025-12-04 | Asymétrie favorable | **Inconnu** (précision 20). C'est la seule étiquette tranchée : elle ne tient que si la dernière alerte reste une Bascule |
+| Oklo | 4 | aucune | Sans alerte | **Inconnu** : précision 20, et précision 16 (plafond du barreau 2) à vérifier |
+| Agility Robotics | 0 | aucune | Sans alerte | Aucun |
+
+**Pourquoi « inconnu » et non « inchangé ».** Remonter une fiche ajoute des lignes anciennes, et une ligne ancienne peut ouvrir plus tôt un régime : l'alerte aujourd'hui affichée n'est alors plus réémise. C'est ce qui arrive à Rocket Lab, dont la Bascule d'août 2025 disparaît au profit de celle de mai 2024. Une Rechute intercalée changerait, elle, la famille de la dernière alerte, donc l'étiquette. Rien de cela ne se devine : il faut lire les publications.
+
+**La partie B** change des alertes par construction ; son effet sur les étiquettes est à mesurer fiche par fiche, après décision.
+
 ## Ce que le bilan demande d'écrire, sans rien changer au calcul
 
 - **La Bascule ne trie pas, et le rejeu le confirme** : six gagnantes sur sept en ont reçu une, huit des onze autres aussi ; six Bascules mesurables sur quatorze battent à la fois le marché et le secteur. La section 12 ne portait que le backtest choisi ; elle doit porter les deux.
@@ -99,5 +147,7 @@ Rien de cette liste n'est fait. L'ordre compte : le texte d'abord, le code ensui
 5. `data/tracker/README.md` et `CLAUDE.md` : la version.
 6. `methode.html` : le statut, les « huit précisions » qui deviennent plus nombreuses, la bande du backtest ; `index.html` (bande backtest) ; `entreprise.html` et `marche.html`, qui citent la version.
 7. `test/tracker-coquilles.test.mjs` : il vérifie la version « 1.3 », le nombre de précisions et les mentions de `methode.html` — à mettre à jour en même temps que les pages.
+8. La couche « lecture de marché », dès qu'une fiche publique change : `node scripts/marche/figer-reference-tracker.mjs` pour refiger `test/fixtures/marche/tracker-reference.json` (le script le prévoit pour une correction du tracker lui-même, jamais pour faire passer un test de la couche) ; `data/marche/README.md`, qui cite la v1.3 et « la Bascule de Rocket Lab d'août 2025 » ; `marche.html` et l'en-tête de `lecture-marche-config.js`, qui citent la version ; la section `#lecture-marche` de `methode.html`.
+9. Le prochain protocole d'univers : la règle d'éligibilité de la partie C, écrite avant le tirage.
 
-**Ce qui ne dépend pas de la v1.4** : publier le bilan du rejeu, et corriger la fiche publique de Rocket Lab, qui relève déjà de la précision 4 de la v1.3.
+**Ce qui ne dépend pas de la v1.4** : le bilan du rejeu, repris dans `methode.html#rejeu` ; et la correction de la fiche publique de Rocket Lab, qui relève déjà de la précision 4 de la v1.3 — non faite.

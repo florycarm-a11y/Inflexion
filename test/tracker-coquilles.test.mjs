@@ -612,6 +612,32 @@ test('methode.html reprend la section 12 en entier, échecs compris', () => {
   assert.ok(METHODE.includes('Qu’une Bascule annonce une réussite, ni aucune promesse de performance'), 'l’interdit de §12 doit être écrit');
 });
 
+test('methode.html reprend le bilan du rejeu spatial : phrase mot pour mot, trente alertes, sept limites', () => {
+  const BILAN = lire('docs/tracker-bilan-rejeu-spatial.md');
+  const debut = METHODE.indexOf('<section class="tk-bloc" id="rejeu">');
+  assert.ok(debut !== -1, 'section #rejeu absente');
+  const section = METHODE.slice(debut, METHODE.indexOf('</section>', debut));
+  const texte = (t) => t.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/’/g, "'").replace(/\*\*/g, '');
+
+  // Le titre porte le critère du protocole ; le « contre le seul S&P 500 » n'y figure jamais.
+  const titre = texte(section.match(/<h2>(.*?)<\/h2>/)[1]);
+  assert.ok(titre.includes('six Bascules sur quatorze'), 'le titre doit porter le critère du protocole');
+  for (const h of section.match(/<h[23]>.*?<\/h[23]>/g)) assert.ok(!/12|douze/.test(texte(h)), `« 12 sur 14 » dans un titre : ${h}`);
+
+  const lignes = BILAN.split('\n');
+  const dire = lignes[lignes.indexOf('## Ce que le site peut en dire') + 2];
+  assert.ok(texte(section).includes(dire), 'la phrase « Ce que le site peut en dire » doit être reprise mot pour mot');
+
+  const alertes = lignes.filter((l) => /^\| [A-Z].* \| \d{4}-\d{2}-\d{2} \|/.test(l));
+  assert.equal(alertes.length, 30);
+  const rangs = section.match(/<tr><th scope="row">.*?<\/tr>/g).map((r) => texte(r.replace(/<\/t[hd]>/g, ' | ')).replace(/ \| $/, ''));
+  for (const a of alertes) assert.ok(rangs.includes(a.replace(/^\| | \|$/g, '')), `alerte absente ou différente : ${a}`);
+
+  const limites = lignes.filter((l) => /^\d\. \*\*/.test(l)).map((l) => texte(l.replace(/^\d\. /, '')));
+  assert.equal(limites.length, 7);
+  for (const l of limites) assert.ok(texte(section).replace(/1er/g, '1er').includes(l.replace(/`/g, '')), `limite absente : ${l.slice(0, 50)}`);
+});
+
 test('methode.html dit ce que la méthode ne fait pas', () => {
   assert.ok(METHODE.includes('ni cours de Bourse, ni presse, ni note d’analyste'), 'les sources exclues doivent être dites');
   assert.ok(METHODE.includes('température du récit') && METHODE.includes('ne fait pas partie de la v1.3'), 'le statut de la température du récit doit être dit');
