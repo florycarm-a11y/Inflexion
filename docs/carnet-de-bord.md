@@ -18,7 +18,7 @@ Entrées **les plus récentes en premier**. Titre = dates réelles de la session
 
 ---
 
-## 2026-11-27 → 2026-11-28 — Rejeu spatial repris : Comcast, L3Harris, Honeywell, Lockheed Martin, Northrop Grumman (16 sociétés sur 18)
+## 2026-11-27 → 2026-11-28 — Rejeu spatial : lecture TERMINÉE (Comcast, L3Harris, Honeywell, Lockheed Martin, Northrop Grumman, Boeing)
 
 **Branche `feat/rejeu-spatial-lot4`, depuis `main` (`70faa381`), NON POUSSÉE.** Worktree : `.claude/worktrees/rejeu-lot4`. La couche « lecture de marché » est dans `main` depuis le 27 novembre (PR #169, fusionnée par Flo) ; sa collecte quotidienne tourne.
 
@@ -78,9 +78,35 @@ Prise **avant toute lecture** des cinq sociétés : un segment n'est retenu comm
 - La croissance organique n'est imprimée que deux fois, pour la société entière : elle ne porte pas sur le chiffre d'affaires de la thèse (le segment) et ne sert pas à D1.
 - Extracteur : `scripts/rejeu/noc.py`.
 
-### Reste à lire
+### Boeing — industriel, 11 lignes : Rechute (2024-07-31), Signal faible (2025-01-28), Bascule (2025-04-23)
 
-**1 société** : Boeing (total). Extracteur de Comcast : `scripts/rejeu/cmcsa.py` ; L3Harris a été relevée par une sonde de bac à sable, non conservée (comptes, tableau « Organic Revenue », phrase « Orders of », cellule de prévision).
+- Chiffre d'affaires total, carnet total au million. Le 8-K rubrique 2.02 du 11 octobre 2024 est une pré-annonce : aucune ligne (précision 2).
+- **D3 muette sur les onze lignes** : aucune prévision chiffrée d'exercice depuis janvier 2024, seulement des cadences mensuelles et des jalons de certification. Troisième société sans D3, après EchoStar et Comcast. **Lecture alternative, non retenue** : lire le report de la première livraison du 777-9 (de 2026 à 2027, 29 octobre 2025) comme un abaissement ; le solde de cette ligne passerait de +1 à 0, sans changer aucune alerte.
+- **Le garde-fou de marge brute joue pour la première fois hors pré-revenus** : le coût des ventes dépasse les ventes aux T3 2024, T4 2024 et T3 2025. Aucune Bascule n'était candidate sur ces lignes.
+- La Rechute du 31 juillet 2024 passe D4 à 0,96 point du seuil de cinq points (marge de −6,46 % contre −0,50 %), au million exact.
+
+### LECTURE TERMINÉE le 28 novembre 2026 — dix-huit sociétés sur dix-huit
+
+Dix-sept fiches dans `data/rejeu-spatial/` (197 publications), plus Rocket Lab, dont la série est dans le tracker public. **Rien n'est publié** : `publie: false`, et la règle d'hygiène tient jusqu'au bilan.
+
+Alertes des six dernières sociétés et des deux relues :
+
+| Société | Archétype | Lignes | Résultat |
+|---|---|---:|---|
+| Comcast | plateforme | 11 | Rechute (2026-07-23) |
+| L3Harris | industriel | 11 | Bascule (2024-10-24), Rechute (2026-01-29), Bascule (2026-04-30) |
+| Honeywell | industriel | 12 | Signal faible (2024-07-25), Bascule (2026-10-22) |
+| Lockheed Martin | industriel | 11 | Signaux faibles (2024-07-23, 2024-10-22), Bascule (2025-10-21) |
+| Northrop Grumman | industriel | 11 | Signaux faibles (2024-07-25, 2025-10-21), Bascule (2026-01-27) |
+| Boeing | industriel | 11 | Rechute (2024-07-31), Signal faible (2025-01-28), Bascule (2025-04-23) |
+| RTX (relue) | industriel | 11 | Bascule (2024-10-22), Bascule (2025-07-22) |
+| Trimble (relue) | plateforme | 12 | inchangé |
+
+### Reste à faire
+
+- **Le bilan**, et lui seul : précision et rappel de la Bascule et de la Rechute, sociétés sans alerte, alertes « non mesurables » (fenêtre de douze mois non close : toutes celles postérieures à novembre 2025). Rendement total à douze mois contre le S&P 500 **et** contre UFO, la société jugée en étant exclue — règle fixée au protocole. Il faut une source de cours ; **ne pas réutiliser la couche « lecture de marché »** (hors protocole, et source Nasdaq contestée).
+- Verser au bilan les constats de cette entrée et des précédentes : périmètre (EchoStar, Viasat, Comcast, L3Harris, Honeywell), comparatifs exceptionnels (RTX, Lockheed Martin, Northrop Grumman, Boeing), dimensions muettes (EchoStar, Garmin, Comcast, Boeing), alertes sensibles à une lecture (L3Harris, Honeywell, Northrop Grumman).
+- Honeywell a été relevée par une sonde de bac à sable, non conservée, comme L3Harris et Boeing ; les adresses des communiqués sont dans le générateur.
 
 ---
 

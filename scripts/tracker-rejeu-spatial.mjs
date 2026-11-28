@@ -1206,6 +1206,64 @@ const NOC = [
   { date: '2026-10-20', trimestre: 'T3 2026', caThese: 2749, caTheseAnPasse: 2698, ca: 11122, caAnPasse: 10423, cout: 7198 + 1572, op: 1269, opAnPasse: 1242, carnet: 109597, guidance: g(2026, 43750, 44250) },
 ];
 
+// ═════════════════════════════════════════════════════════════════════════════
+// BOEING (BA) — industriel — dernière société de l'univers
+//
+// ONZE LIGNES. Le communiqué du quatrième trimestre 2023 date du 31 janvier 2024, veille de
+// l'ouverture de la fenêtre : HORS SÉRIE. Le 8-K rubrique 2.02 du 11 octobre 2024 est une
+// pré-annonce des résultats du troisième trimestre : précision 2, aucune ligne.
+//
+// CA DE LA THÈSE : le chiffre d'affaires TOTAL (décision de Flo du 27 novembre 2026 : « Defense,
+// Space & Security » est un segment mixte). Aucune croissance organique n'est publiée.
+// INDICATEUR DE DEMANDE : le carnet total, imprimé au million à chaque communiqué.
+//
+// D3 EST MUET SUR LES ONZE LIGNES. Boeing ne donne plus aucune prévision chiffrée d'exercice
+// depuis janvier 2024. Les douze communiqués ont été balayés : ils portent des CADENCES de
+// production (« 38 per month by year end ») et des JALONS de certification (première livraison
+// du 777-9 « in 2026 », repoussée à 2027 le 29 octobre 2025). Une cadence mensuelle n'est pas
+// une « prévision annuelle » au sens de §5, et la clause du jalon daté ne vaut que « pour un
+// pré-revenus ». Lecture alternative consignée au carnet de bord : le report du 777-9 lu comme
+// un abaissement.
+//
+// GARDE-FOU DE MARGE BRUTE : le coût des ventes est « Total costs and expenses » (produits,
+// services, financement). Il DÉPASSE les ventes trois trimestres : T3 2024, T4 2024 et T3 2025
+// → marge brute négative, aucune Bascule possible sur ces lignes.
+// D4 : marges souvent négatives, donc seuil de cinq points (§4). Le T4 2025 porte un gain de
+// cession (résultat d'exploitation de 8 777 pour 23 948 de ventes).
+//
+// Montants en MILLIONS de dollars, colonne trimestrielle de l'annexe 99.1.
+// ═════════════════════════════════════════════════════════════════════════════
+
+const BA_SRC = {
+  '2024-01-31': src('8-K', '2024-01-31', `${ARCH}/12927/000001292724000007/a202312dec318kprex991.htm`),
+  '2024-04-24': src('8-K', '2024-04-24', `${ARCH}/12927/000001292724000022/a202403mar318kprex991.htm`),
+  '2024-07-31': src('8-K', '2024-07-31', `${ARCH}/12927/000001292724000051/a202406jun308kprex991.htm`),
+  '2024-10-23': src('8-K', '2024-10-23', `${ARCH}/12927/000001292724000079/a202409sep308kprex991.htm`),
+  '2025-01-28': src('8-K', '2025-01-28', `${ARCH}/12927/000001292725000010/a202412dec318kprex991.htm`),
+  '2025-04-23': src('8-K', '2025-04-23', `${ARCH}/12927/000001292725000027/a202503mar318kprex991.htm`),
+  '2025-07-29': src('8-K', '2025-07-29', `${ARCH}/12927/000001292725000058/a202506jun308kprex991.htm`),
+  '2025-10-29': src('8-K', '2025-10-29', `${ARCH}/12927/000162828025046915/a202509sep308kprex991.htm`),
+  '2026-01-27': src('8-K', '2026-01-27', `${ARCH}/12927/000162828026003518/a202512dec318kprex991.htm`),
+  '2026-04-22': src('8-K', '2026-04-22', `${ARCH}/12927/000162828026026391/a202603mar318kprex991.htm`),
+  '2026-07-28': src('8-K', '2026-07-28', `${ARCH}/12927/000162828026049929/a202606jun308kprex991.htm`),
+  '2026-10-27': src('8-K', '2026-10-27', `${ARCH}/12927/000162828026067411/a202609sep308kprex991.htm`),
+};
+
+const BA = [
+  { date: '2024-01-31', trimestre: 'T4 2023', ca: 22018, caAnPasse: 19980, cout: 19321, op: 283, opAnPasse: -345, carnet: 520195, guidance: null, horsSerie: true },
+  { date: '2024-04-24', trimestre: 'T1 2024', ca: 16569, caAnPasse: 17921, cout: 14693, op: -86, opAnPasse: -149, carnet: 528749, guidance: null },
+  { date: '2024-07-31', trimestre: 'T2 2024', ca: 16866, caAnPasse: 19751, cout: 15637, op: -1090, opAnPasse: -99, carnet: 515874, guidance: null },
+  { date: '2024-10-23', trimestre: 'T3 2024', ca: 17840, caAnPasse: 18104, cout: 21347, op: -5761, opAnPasse: -808, carnet: 510509, guidance: null },
+  { date: '2025-01-28', trimestre: 'T4 2024', ca: 15242, caAnPasse: 22018, cout: 16831, op: -3770, opAnPasse: 283, carnet: 521336, guidance: null },
+  { date: '2025-04-23', trimestre: 'T1 2025', ca: 19496, caAnPasse: 16569, cout: 17079, op: 461, opAnPasse: -86, carnet: 544736, guidance: null },
+  { date: '2025-07-29', trimestre: 'T2 2025', ca: 22749, caAnPasse: 16866, cout: 20314, op: -176, opAnPasse: -1090, carnet: 618538, guidance: null },
+  { date: '2025-10-29', trimestre: 'T3 2025', ca: 23270, caAnPasse: 17840, cout: 25645, op: -4781, opAnPasse: -5761, carnet: 635688, guidance: null },
+  { date: '2026-01-27', trimestre: 'T4 2025', ca: 23948, caAnPasse: 15242, cout: 22136, op: 8777, opAnPasse: -3770, carnet: 682207, guidance: null },
+  { date: '2026-04-22', trimestre: 'T1 2026', ca: 22217, caAnPasse: 19496, cout: 19671, op: 448, opAnPasse: 461, carnet: 694709, guidance: null },
+  { date: '2026-07-28', trimestre: 'T2 2026', ca: 24560, caAnPasse: 22749, cout: 22146, op: 156, opAnPasse: -176, carnet: 715261, guidance: null },
+  { date: '2026-10-27', trimestre: 'T3 2026', ca: 24188, caAnPasse: 23270, cout: 22021, op: 354, opAnPasse: -4781, carnet: 745431, guidance: null },
+];
+
 // ── Séries ───────────────────────────────────────────────────────────────────
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -1485,6 +1543,14 @@ const LUES = [
     ca_these: { valeur: 'Ventes du segment « Space Systems »', source: NOC_SRC['2026-10-20'] },
     indicateur_demande: { type: 'carnet', valeur: 'Carnet de commandes total', source: NOC_SRC['2024-04-25'] },
     publications: serie(NOC, NOC_SRC, { caThese: true, indicateurDemande: 'carnet' }),
+    evenements_commerciaux: [],
+  },
+  {
+    id: 'boeing', nom: 'Boeing', archetype: 'industriel',
+    recit: 'Spatial — avions civils, défense, satellites et lanceurs',
+    ca_these: { valeur: 'Chiffre d’affaires total — « Defense, Space & Security » est un segment mixte', source: BA_SRC['2026-10-27'] },
+    indicateur_demande: { type: 'carnet', valeur: 'Carnet de commandes total', source: BA_SRC['2024-04-24'] },
+    publications: serie(BA, BA_SRC, { indicateurDemande: 'carnet' }),
     evenements_commerciaux: [],
   },
 ];
