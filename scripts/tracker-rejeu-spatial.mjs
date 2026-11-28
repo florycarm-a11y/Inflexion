@@ -445,6 +445,13 @@ const SATS = [
 // Montants en MILLIONS de dollars, à la décimale qu'imprime le communiqué.
 // ═════════════════════════════════════════════════════════════════════════════
 
+// CORRECTION DU 28 NOVEMBRE 2026 — D1 SE LIT SUR LA CROISSANCE ORGANIQUE (§4). La première lecture
+// avait pris la croissance publiée, que les cessions de 2024 font plonger (« down 12 percent on a
+// year-over-year basis, up 1 percent on an organic basis »). Trimble n'imprime qu'un pourcentage
+// ENTIER, sans tableau de montants : c'est le cas que la précision 3 admet. Entre deux arrondis,
+// un écart de deux points ou plus est sûr, un écart nul est « stable », un écart d'un point est
+// indécidable → lecture neutre et drapeau d'hésitation (une ligne : le T2 2024).
+
 const TRMB_SRC = {
   '2024-02-12': src('8-K', '2024-02-12', `${ARCH}/864749/000086474924000034/a2023q4-8kex991.htm`),
   '2024-05-03': src('8-K', '2024-05-03', `${ARCH}/864749/000086474924000126/a2024q1-8kex991.htm`),
@@ -461,18 +468,19 @@ const TRMB_SRC = {
 };
 
 const TRMB = [
-  { date: '2024-02-12', trimestre: 'T4 2023', ca: 932.4, caAnPasse: 856.5, cout: 355.1, op: 96.9, opAnPasse: 96.7, carnet: 1800, carnetTardif: true, guidance: g(2024, 3570, 3670) },
-  { date: '2024-05-03', trimestre: 'T1 2024', ca: 953.3, caAnPasse: 915.4, cout: 359.7, op: 109.2, opAnPasse: 137.0, carnet: 1700, carnetTardif: true, guidance: g(2024, 3570, 3670) },
-  { date: '2024-08-06', trimestre: 'T2 2024', ca: 870.8, caAnPasse: 993.6, cout: 324.9, op: 61.6, opAnPasse: 93.6, carnet: 1700, carnetTardif: true, guidance: g(2024, 3590, 3670) },
-  { date: '2024-11-06', trimestre: 'T3 2024', ca: 875.8, caAnPasse: 957.3, cout: 300.2, op: 116.4, opAnPasse: 121.3, carnet: 1500, carnetTardif: true, guidance: g(2024, 3625, 3665) },
-  { date: '2025-02-19', trimestre: 'T4 2024', ca: 983.4, caAnPasse: 932.4, cout: 302.2, op: 173.5, opAnPasse: 96.9, carnet: 1700, carnetTardif: true, guidance: g(2025, 3370, 3470) },
-  { date: '2025-05-07', trimestre: 'T1 2025', ca: 840.6, caAnPasse: 953.3, cout: 279.8, op: 97.5, opAnPasse: 109.2, carnet: 1700, carnetTardif: true, guidance: g(2025, 3370, 3470) },
-  { date: '2025-08-06', trimestre: 'T2 2025', ca: 875.7, caAnPasse: 870.8, cout: 277.8, op: 127.8, opAnPasse: 61.6, carnet: 1700, guidance: g(2025, 3480, 3560) },
-  { date: '2025-11-05', trimestre: 'T3 2025', ca: 901.2, caAnPasse: 875.8, cout: 280.1, op: 150.5, opAnPasse: 116.4, carnet: 1700, guidance: g(2025, 3545, 3585) },
-  { date: '2026-02-10', trimestre: 'T4 2025', ca: 969.8, caAnPasse: 983.4, cout: 271.7, op: 216.2, opAnPasse: 173.5, carnet: 2000, carnetTardif: true, guidance: g(2026, 3810, 3910) },
-  { date: '2026-05-06', trimestre: 'T1 2026', ca: 939.9, caAnPasse: 840.6, cout: 293.6, op: 144.0, opAnPasse: 97.5, carnet: 2000, guidance: g(2026, 3835, 3915) },
-  { date: '2026-08-12', trimestre: 'T2 2026', ca: 972.0, caAnPasse: 875.7, cout: 297.1, op: 132.0, opAnPasse: 127.8, carnet: 2000, guidance: g(2026, 3900, 3950) },
-  { date: '2026-11-04', trimestre: 'T3 2026', ca: 966.8, caAnPasse: 901.2, cout: 307.7, op: 142.0, opAnPasse: 150.5, carnet: 2000, guidance: g(2026, 3910, 3940) },
+  { date: '2024-02-12', trimestre: 'T4 2023', ca: 932.4, caAnPasse: 856.5, croissanceOrganique: 3, cout: 355.1, op: 96.9, opAnPasse: 96.7, carnet: 1800, carnetTardif: true, guidance: g(2024, 3570, 3670) },
+  { date: '2024-05-03', trimestre: 'T1 2024', ca: 953.3, caAnPasse: 915.4, croissanceOrganique: 0, cout: 359.7, op: 109.2, opAnPasse: 137.0, carnet: 1700, carnetTardif: true, guidance: g(2024, 3570, 3670) },
+  // Organique de « flat » à « up 1 percent » : un point d'écart entre deux arrondis, indécidable → neutre.
+  { date: '2024-08-06', trimestre: 'T2 2024', ca: 870.8, caAnPasse: 993.6, croissanceOrganique: 1, cout: 324.9, op: 61.6, opAnPasse: 93.6, carnet: 1700, carnetTardif: true, guidance: g(2024, 3590, 3670), hesitation: true },
+  { date: '2024-11-06', trimestre: 'T3 2024', ca: 875.8, caAnPasse: 957.3, croissanceOrganique: 3, cout: 300.2, op: 116.4, opAnPasse: 121.3, carnet: 1500, carnetTardif: true, guidance: g(2024, 3625, 3665) },
+  { date: '2025-02-19', trimestre: 'T4 2024', ca: 983.4, caAnPasse: 932.4, croissanceOrganique: 17, cout: 302.2, op: 173.5, opAnPasse: 96.9, carnet: 1700, carnetTardif: true, guidance: g(2025, 3370, 3470) },
+  { date: '2025-05-07', trimestre: 'T1 2025', ca: 840.6, caAnPasse: 953.3, croissanceOrganique: 2, cout: 279.8, op: 97.5, opAnPasse: 109.2, carnet: 1700, carnetTardif: true, guidance: g(2025, 3370, 3470) },
+  { date: '2025-08-06', trimestre: 'T2 2025', ca: 875.7, caAnPasse: 870.8, croissanceOrganique: 8, cout: 277.8, op: 127.8, opAnPasse: 61.6, carnet: 1700, guidance: g(2025, 3480, 3560) },
+  { date: '2025-11-05', trimestre: 'T3 2025', ca: 901.2, caAnPasse: 875.8, croissanceOrganique: 10, cout: 280.1, op: 150.5, opAnPasse: 116.4, carnet: 1700, guidance: g(2025, 3545, 3585) },
+  { date: '2026-02-10', trimestre: 'T4 2025', ca: 969.8, caAnPasse: 983.4, croissanceOrganique: 4, cout: 271.7, op: 216.2, opAnPasse: 173.5, carnet: 2000, carnetTardif: true, guidance: g(2026, 3810, 3910) },
+  { date: '2026-05-06', trimestre: 'T1 2026', ca: 939.9, caAnPasse: 840.6, croissanceOrganique: 12, cout: 293.6, op: 144.0, opAnPasse: 97.5, carnet: 2000, guidance: g(2026, 3835, 3915) },
+  { date: '2026-08-12', trimestre: 'T2 2026', ca: 972.0, caAnPasse: 875.7, croissanceOrganique: 10, cout: 297.1, op: 132.0, opAnPasse: 127.8, carnet: 2000, guidance: g(2026, 3900, 3950) },
+  { date: '2026-11-04', trimestre: 'T3 2026', ca: 966.8, caAnPasse: 901.2, croissanceOrganique: 7, cout: 307.7, op: 142.0, opAnPasse: 150.5, carnet: 2000, guidance: g(2026, 3910, 3940) },
 ];
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -807,6 +815,17 @@ const IRDM = [
 // communiqué annuel.
 // ═════════════════════════════════════════════════════════════════════════════
 
+// CORRECTION DU 28 NOVEMBRE 2026 — D1 SE LIT SUR LA CROISSANCE ORGANIQUE. §4 : « si la société
+// publie une croissance organique, c'est elle qu'on prend ». La première lecture avait pris la
+// croissance publiée. RTX imprime un tableau « Organic Sales Reconciliation » à partir du T3 2024 :
+// la croissance est calculée sur ses deux montants (variation organique / ventes ajustées de
+// l'année précédente, précision 3). Les T1 et T2 2024 n'impriment que le pourcentage entier
+// (« up 12 percent […] on an organic basis », « up 10 percent ») : non recalculable, donc lu tel
+// quel ; les deux écarts tiennent aux bornes de l'arrondi. Le communiqué hors série du T4 2023
+// n'imprime aucune croissance organique du trimestre : croissance publiée.
+// Effet : le comparatif exceptionnel du T3 2023 ne gonfle plus D1 ; la Bascule du 22 octobre 2024
+// tient avec un solde de +2 au lieu de +4, et la Rechute du 28 janvier 2025 DISPARAÎT.
+
 const RTX_SRC = {
   '2024-01-23': src('8-K', '2024-01-23', `${ARCH}/101829/000010182924000005/a2024-01x238xkerexhibit99.htm`),
   '2024-04-23': src('8-K', '2024-04-23', `${ARCH}/101829/000010182924000011/a2024-04x238xkerexhibit99.htm`),
@@ -826,18 +845,18 @@ const RTX = [
   // Prévision 2024 initiale de 78,0 à 79,0 milliards : imprimée comme fourchette précédente dans
   // le communiqué du 25 juillet 2024, et « réaffirmée » dans celui du 23 avril.
   { date: '2024-01-23', trimestre: 'T4 2023', ca: 19927, caAnPasse: 18093, cout: 15918, op: 1777, opAnPasse: 1491, carnet: 196000, guidance: g(2024, 78000, 79000), horsSerie: true },
-  { date: '2024-04-23', trimestre: 'T1 2024', ca: 19305, caAnPasse: 17214, cout: 15744, op: 1870, opAnPasse: 1687, carnet: 202000, guidance: g(2024, 78000, 79000) },
-  { date: '2024-07-25', trimestre: 'T2 2024', ca: 19721, caAnPasse: 18315, cout: 16141, op: 529, opAnPasse: 1493, carnet: 206000, guidance: g(2024, 78750, 79500) },
-  { date: '2024-10-22', trimestre: 'T3 2024', ca: 20089, caAnPasse: 13464, cout: 16055, op: 2028, opAnPasse: -1396, carnet: 221000, guidance: g(2024, 79250, 79750) },
-  { date: '2025-01-28', trimestre: 'T4 2024', ca: 21623, caAnPasse: 19927, cout: 17388, op: 2111, opAnPasse: 1777, carnet: 218000, guidance: g(2025, 83000, 84000) },
+  { date: '2024-04-23', trimestre: 'T1 2024', ca: 19305, caAnPasse: 17214, croissanceOrganique: 12, cout: 15744, op: 1870, opAnPasse: 1687, carnet: 202000, guidance: g(2024, 78000, 79000) },
+  { date: '2024-07-25', trimestre: 'T2 2024', ca: 19721, caAnPasse: 18315, croissanceOrganique: 10, cout: 16141, op: 529, opAnPasse: 1493, carnet: 206000, guidance: g(2024, 78750, 79500) },
+  { date: '2024-10-22', trimestre: 'T3 2024', ca: 20089, caAnPasse: 13464, croissanceOrganique: 1555 / 18952 * 100, cout: 16055, op: 2028, opAnPasse: -1396, carnet: 221000, guidance: g(2024, 79250, 79750) },
+  { date: '2025-01-28', trimestre: 'T4 2024', ca: 21623, caAnPasse: 19927, croissanceOrganique: 2227 / 19824 * 100, cout: 17388, op: 2111, opAnPasse: 1777, carnet: 218000, guidance: g(2025, 83000, 84000) },
   // Carnet de 218 à 217 milliards : baisse ou stable selon l'arrondi → lecture neutre.
-  { date: '2025-04-22', trimestre: 'T1 2025', ca: 20306, caAnPasse: 19305, cout: 16190, op: 2035, opAnPasse: 1870, carnet: 217000, guidance: g(2025, 83000, 84000), hesitation: true },
-  { date: '2025-07-22', trimestre: 'T2 2025', ca: 21581, caAnPasse: 19721, cout: 17205, op: 2146, opAnPasse: 529, carnet: 236000, guidance: g(2025, 84750, 85500) },
-  { date: '2025-10-21', trimestre: 'T3 2025', ca: 22478, caAnPasse: 20089, cout: 17898, op: 2523, opAnPasse: 2028, carnet: 251000, guidance: g(2025, 86500, 87000) },
-  { date: '2026-01-27', trimestre: 'T4 2025', ca: 24238, caAnPasse: 21623, cout: 19521, op: 2596, opAnPasse: 2111, carnet: 268000, guidance: g(2026, 92000, 93000) },
-  { date: '2026-04-21', trimestre: 'T1 2026', ca: 22076, caAnPasse: 20306, cout: 17482, op: 2555, opAnPasse: 2035, carnet: 271000, guidance: g(2026, 92500, 93500) },
-  { date: '2026-07-23', trimestre: 'T2 2026', ca: 24708, caAnPasse: 21581, cout: 19575, op: 2811, opAnPasse: 2146, carnet: 289000, guidance: g(2026, 95000, 96000) },
-  { date: '2026-10-20', trimestre: 'T3 2026', ca: 24965, caAnPasse: 22478, cout: 19160, op: 3337, opAnPasse: 2523, carnet: 340000, guidance: g(2026, 97000, 97500) },
+  { date: '2025-04-22', trimestre: 'T1 2025', ca: 20306, caAnPasse: 19305, croissanceOrganique: 1521 / 19305 * 100, cout: 16190, op: 2035, opAnPasse: 1870, carnet: 217000, guidance: g(2025, 83000, 84000), hesitation: true },
+  { date: '2025-07-22', trimestre: 'T2 2025', ca: 21581, caAnPasse: 19721, croissanceOrganique: 1783 / 19791 * 100, cout: 17205, op: 2146, opAnPasse: 529, carnet: 236000, guidance: g(2025, 84750, 85500) },
+  { date: '2025-10-21', trimestre: 'T3 2025', ca: 22478, caAnPasse: 20089, croissanceOrganique: 2618 / 20089 * 100, cout: 17898, op: 2523, opAnPasse: 2028, carnet: 251000, guidance: g(2025, 86500, 87000) },
+  { date: '2026-01-27', trimestre: 'T4 2025', ca: 24238, caAnPasse: 21623, croissanceOrganique: 2972 / 21623 * 100, cout: 19521, op: 2596, opAnPasse: 2111, carnet: 268000, guidance: g(2026, 92000, 93000) },
+  { date: '2026-04-21', trimestre: 'T1 2026', ca: 22076, caAnPasse: 20306, croissanceOrganique: 2077 / 20306 * 100, cout: 17482, op: 2555, opAnPasse: 2035, carnet: 271000, guidance: g(2026, 92500, 93500) },
+  { date: '2026-07-23', trimestre: 'T2 2026', ca: 24708, caAnPasse: 21581, croissanceOrganique: 3511 / 21581 * 100, cout: 19575, op: 2811, opAnPasse: 2146, carnet: 289000, guidance: g(2026, 95000, 96000) },
+  { date: '2026-10-20', trimestre: 'T3 2026', ca: 24965, caAnPasse: 22478, croissanceOrganique: 2611 / 22478 * 100, cout: 19160, op: 3337, opAnPasse: 2523, carnet: 340000, guidance: g(2026, 97000, 97500) },
 ];
 
 // ═════════════════════════════════════════════════════════════════════════════

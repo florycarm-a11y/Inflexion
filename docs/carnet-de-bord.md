@@ -47,18 +47,18 @@ Prise **avant toute lecture** des cinq sociétés : un segment n'est retenu comm
 - **La Rechute du 29 janvier 2026 tient à ce trou.** D1 et D4 baissent, D3 est « nouvelle », D2 est muette : solde −2. Si les commandes du trimestre avaient été imprimées au-dessus de 1,05 fois les ventes (l'exercice affiche 1,3), le solde aurait été −1 et aucune Rechute ne serait partie. À verser au bilan.
 - La prévision est abaissée le 24 avril 2025 « for divestiture » : lue « abaissée », au critère de §5. Encore un effet de périmètre.
 
-### À CORRIGER AVANT LE BILAN — la croissance organique de RTX et de Trimble
+### CORRIGÉ le 28 novembre 2026 — la croissance organique de RTX et de Trimble
 
-§4 écrit pour D1 : « si la société publie une croissance organique, c'est elle qu'on prend ». Contrôle du 28 novembre 2026 sur un communiqué de chacune des douze sociétés lues : **RTX et Trimble en impriment une, et ont été lues sur leur croissance publiée.** Les dix autres n'en impriment pas (EchoStar n'emploie le mot que dans une description de marché).
+§4 écrit pour D1 : « si la société publie une croissance organique, c'est elle qu'on prend ». Contrôle sur un communiqué de chacune des douze sociétés lues avant L3Harris : **RTX et Trimble en impriment une, et avaient été lues sur leur croissance publiée.** Les dix autres n'en impriment pas (EchoStar n'emploie le mot que dans une description de marché). Les deux séries ont été relues, D1 seulement.
 
-- **Trimble**, T4 2024 : chiffre d'affaires « up 5 percent […] up 17 percent on an organic basis ». Douze points d'écart : ses quatre alertes sont à relire.
-- **RTX**, T3 2024 : « adjusted sales up 6 percent […] up 8 percent organically ». Sa Bascule du 22 octobre 2024 repose sur un comparatif exceptionnel (constat déjà consigné) que la croissance organique neutralise en partie.
-- Les deux n'impriment qu'un **pourcentage entier**, sans tableau de montants : c'est le cas que la précision 3 admet (« un pourcentage imprimé ne sert que s'il n'est pas recalculable »). Entre deux pourcentages arrondis, un écart de deux points est sûr, un écart nul est « stable », un écart d'un point est indécidable → lecture neutre et drapeau d'hésitation.
-- **Rien n'a été corrigé à ce jour** : les fiches de RTX et de Trimble dans `main` sont celles de la première lecture. À faire, puis à dire dans le bilan.
+- **RTX : la Rechute du 28 janvier 2025 disparaît.** Elle venait du comparatif exceptionnel du T3 2023, que la croissance organique neutralise : D1 passe de hausse à baisse au T3 2024 (la Bascule du 22 octobre 2024 tient, solde +2 au lieu de +4), puis de baisse à hausse au T4 2024 (solde 0 au lieu de −2). Restent deux Bascules : 2024-10-22 et 2025-07-22. Source : tableau « Organic Sales Reconciliation » (montants) à partir du T3 2024, pourcentage entier imprimé pour les T1 et T2 2024.
+- **Trimble : aucune alerte ne change** (Rechute 2024-05-03, Signal faible 2024-08-06, Bascule 2024-11-06, Rechute 2026-11-04), bien que la croissance publiée et l'organique diffèrent de douze points certains trimestres : D1 mesure une VARIATION de croissance, et les deux séries bougent ensemble. Deux sens changent (T2 2024 et T2 2026), sans effet. Pourcentages entiers : un écart d'un point entre deux arrondis est indécidable → neutre et drapeau d'hésitation (T2 2024).
+- **Le constat « un comparatif exceptionnel fabrique deux alertes » (RTX) est à réviser au bilan** : avec la croissance organique que la méthode prescrit, D1 n'est plus touchée ; seule D4 reste en hausse au T3 2024 par le même comparatif, et il n'y a plus qu'une alerte.
+- **Leçon** : relire le texte de la dimension avant d'ouvrir une société, pas seulement celui des paramètres.
 
 ### Reste à lire
 
-**4 sociétés** : Honeywell, Lockheed Martin, Northrop Grumman, Boeing — et la relecture de D1 chez RTX et Trimble. Extracteur de Comcast : `scripts/rejeu/cmcsa.py` ; L3Harris a été relevée par une sonde de bac à sable, non conservée (comptes, tableau « Organic Revenue », phrase « Orders of », cellule de prévision).
+**4 sociétés** : Honeywell, Lockheed Martin, Northrop Grumman, Boeing. Extracteur de Comcast : `scripts/rejeu/cmcsa.py` ; L3Harris a été relevée par une sonde de bac à sable, non conservée (comptes, tableau « Organic Revenue », phrase « Orders of », cellule de prévision).
 
 ---
 
@@ -169,7 +169,7 @@ Ce qui invaliderait le rejeu, et donc ce qu'il ne faut pas faire : changer un fi
 | Garmin | 4,662 % | industriel | 12 | 2 Bascules (T1 2024, T2 2025) |
 | Viasat | 4,611 % | plateforme | 12 | 1 Bascule (2025-02-06) |
 | Iridium | 4,426 % | plateforme | 12 | Rechute (2025-02-13), Signal faible (2026-04-23) |
-| RTX | 2,713 % | industriel | 11 | Bascule (2024-10-22), Rechute (2025-01-28), Bascule (2025-07-22) |
+| RTX | 2,713 % | industriel | 11 | Bascule (2024-10-22), Bascule (2025-07-22) — Rechute du 2025-01-28 retirée le 2026-11-28 (D1 organique) |
 | Virgin Galactic | 3,874 % | pré-revenus | 12 | aucune alerte |
 | Planet Labs | 2,642 % | plateforme | 11 | 1 Bascule (2025-06-04) |
 | AST SpaceMobile | 1,605 % | pré-revenus | 12 | Bascule (T4 2025) + **Bascule commerciale** (T1 2026) |
