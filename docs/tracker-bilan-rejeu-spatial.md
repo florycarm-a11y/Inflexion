@@ -6,7 +6,7 @@
 
 ## Ce qui a été fait
 
-Dix-huit sociétés, tirées de la composition du fonds Procure Space (UFO) au 31 janvier 2024. Dix-sept fiches dans `data/rejeu-spatial/` (197 publications lues, du 1er février 2024 à novembre 2026), plus Rocket Lab, dont la fiche est celle du tracker public. Méthode v1.3, figée, non modifiée pendant la lecture.
+Dix-huit sociétés, tirées de la composition du fonds Procure Space (UFO) au 31 janvier 2024. Dix-huit fiches dans `data/rejeu-spatial/` (209 publications lues, du 1er février 2024 à novembre 2026). Rocket Lab, seule société de l'univers déjà au tracker public, a ici sa propre fiche de rejeu sur douze publications : la fiche publique ne commençait qu'en mai 2025. Méthode v1.3, figée, non modifiée pendant la lecture.
 
 **Quarante alertes** : 19 Bascules (dont une Bascule commerciale), 10 Rechutes, 11 Signaux faibles. Une seule société n'en reçoit aucune : Virgin Galactic.
 
@@ -45,6 +45,7 @@ Rendements à douze mois. « Témoin » = UFO hors la société.
 |---|---|---|---:|---:|---:|---|
 | Garmin | Bascule | 2024-05-01 | +16,1 % | +13,2 % | +49,2 % | échec |
 | Trimble | Rechute | 2024-05-03 | +14,6 % | +11,7 % | +50,7 % | non confirmée |
+| Rocket Lab | Bascule | 2024-05-06 | +451,0 % | +9,7 % | +25,0 % | succès |
 | Globalstar | Rechute | 2024-05-08 | +5,2 % | +10,7 % | +53,5 % | confirmée |
 | Lockheed Martin | Signal faible | 2024-07-23 | −14,1 % | +16,0 % | +88,3 % | échec |
 | Honeywell | Signal faible | 2024-07-25 | +13,1 % | +19,9 % | +80,7 % | échec |
@@ -68,7 +69,6 @@ Rendements à douze mois. « Témoin » = UFO hors la société.
 | RTX | Bascule | 2025-07-22 | +32,7 % | +20,3 % | +43,4 % | échec |
 | Garmin | Bascule | 2025-07-30 | +36,5 % | +18,3 % | +47,3 % | échec |
 | Globalstar | Bascule | 2025-08-07 | +231,2 % | +23,8 % | +50,3 % | succès |
-| Rocket Lab | Bascule | 2025-08-07 | +87,4 % | +23,8 % | +58,3 % | succès |
 | Lockheed Martin | Bascule | 2025-10-21 | +15,6 % | +16,5 % | +6,0 % | échec |
 | Northrop Grumman | Signal faible | 2025-10-21 | −8,6 % | +16,5 % | +6,6 % | échec |
 | Sirius XM | Bascule | 2025-10-30 | +30,8 % | +12,4 % | +7,2 % | succès |
@@ -107,9 +107,9 @@ Du 1er février 2024 au 27 novembre 2026. S&P 500 : +54,2 %.
 
 1. **Deux conventions n'étaient pas fixées au protocole** et ont été écrites au moment de mesurer : le témoin « hors société » est approché par le poids du 31 janvier 2024, tenu fixe ; une société « à succès » est celle qui bat les deux repères sur toute la période. La première ne change aucun verdict : recalculés contre UFO brut, sans retirer la société, les trente verdicts sont identiques. La seconde décide du rappel.
 2. **Deux verdicts tiennent à moins d'un point.** La Rechute de Boeing du 31 juillet 2024 n'est « non confirmée » que parce que le titre fait +16,4 % contre +16,3 % pour le S&P 500. La Bascule de Lockheed Martin du 21 octobre 2025 est un « échec » pour +15,6 % contre +16,5 %. À un point près, le bilan compterait quatre Rechutes confirmées sur six et sept Bascules réussies sur quatorze.
-3. **Rocket Lab n'est lue qu'à partir du 8 mai 2025.** Sa fiche publique ne porte pas ses publications de 2024 : cinq publications de la fenêtre manquent. À compléter dans `data/rejeu-spatial/`, sans toucher à la fiche publique.
+3. **La fiche publique de Rocket Lab ne dit pas la même chose que sa fiche de rejeu.** Lue sur douze publications, avec le carnet du rapport déposé le jour du communiqué (précision 4), la Bascule tombe le 6 mai 2024 — la date que donnait le backtest d'origine. La fiche publique, qui commence en mai 2025 et tient le carnet pour non publié jusqu'au T4 2025, l'affiche le 7 août 2025. Une série courte déplace une alerte de quinze mois. La fiche publique n'a pas été modifiée.
 4. **Dix alertes sur quarante attendent leur fenêtre.** Le bilan est à refaire fin 2027.
-5. **Les cours viennent d'une seule source**, non recoupée. Cinq sociétés ont connu une opération sur titres (scissions chez Honeywell et Comcast, regroupements d'actions chez Globalstar, Sirius XM et Virgin Galactic) ; la source ajuste ces opérations, ce qui n'a pas été vérifié à la main. EchoStar a changé de symbole (« ECHO ») : l'ancien, « SATS », désigne aujourd'hui une autre société, et le script contrôle désormais le nom rendu par la source.
+5. **Les cours viennent de Yahoo Finance**, recoupés une fois avec le Nasdaq. Cinq sociétés ont connu une opération sur titres (scissions chez Honeywell et Comcast, regroupements d'actions chez Globalstar, Sirius XM et Virgin Galactic) ; la source ajuste ces opérations, ce qui n'a pas été vérifié à la main. **Recoupement fait le 28 novembre 2026** : sur les trente alertes mesurables, le rendement hors dividendes calculé sur les clôtures du Nasdaq est identique à celui de Yahoo, au dixième de point ; l'écart entre les deux colonnes de Yahoo (ajusté ou non) n'est que le dividende. Le témoin UFO concorde de même sur trois dates. EchoStar a changé de symbole (« ECHO ») : l'ancien, « SATS », désigne aujourd'hui une autre société, et le script contrôle désormais le nom rendu par la source.
 6. **Un seul lecteur.** Le backtest d'origine avait deux lecteurs indépendants ; celui-ci n'en a qu'un, et deux sociétés (RTX, Trimble) ont dû être relues après une erreur de lecture de la règle de D1.
 7. **Un seul secteur, une seule période, un marché porteur.** Rien ici ne dit ce que la méthode vaut dans un secteur qui baisse.
 

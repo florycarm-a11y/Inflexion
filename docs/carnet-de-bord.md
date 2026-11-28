@@ -41,10 +41,23 @@ Entrées **les plus récentes en premier**. Titre = dates réelles de la session
 - **Un ticker se contrôle.** « SATS » désigne depuis le 20 octobre 2026 une autre société ; EchoStar cote sous « ECHO ». Le premier passage du bilan affichait trois rendements faux pour EchoStar. Le script affiche désormais le nom rendu par la source.
 - **« Première séance à partir de la date » sans borne** rend la première séance d'une série qui commence tard, pour n'importe quelle date antérieure. Tolérance de sept jours, sinon « cours manquants ».
 
+### Rocket Lab complétée — et un écart avec le tracker public
+
+- **Fiche de rejeu propre**, `data/rejeu-spatial/rocket-lab.json`, douze publications (27 février 2024 – 9 novembre 2026). `data/tracker/` n'est pas touché.
+- **La Bascule tombe le 6 mai 2024**, la date du backtest d'origine (précision 4, §11), et le régime tient ensuite sans interruption. La fiche publique l'affiche le **7 août 2025** : elle commence en mai 2025 et tient le carnet pour non publié jusqu'au T4 2025.
+- **Cause, à trancher par Flo** : le communiqué n'imprime le carnet en montant qu'à partir du T4 2025, mais le 10-Q ou le 10-K déposé LE MÊME JOUR porte les obligations restantes, qui sont ce carnet. Précision 4 : utilisable. C'est la lecture de Trimble et de Honeywell. Corriger la fiche publique demande de modifier `scripts/tracker-collecte-2026-11-21.mjs` (jamais le JSON) : non fait, non demandé.
+- Le bilan compte toujours 6 Bascules réussies sur 14 : celle de Rocket Lab change de date, pas de verdict.
+
+### Cours recoupés avec le Nasdaq (demande de Flo)
+
+Lecture ponctuelle du point d'accès `quote/<ticker>/historical`, rien d'écrit dans le dépôt. Sur les trente alertes mesurables, le rendement hors dividendes est **identique** chez Nasdaq et chez Yahoo ; l'écart avec la série ajustée de Yahoo est le dividende. La réserve sur les conditions d'utilisation du Nasdaq (entrée du 26 novembre) vaut pour cette lecture comme pour la collecte.
+
 ### Reste à faire
 
-- **Compléter Rocket Lab** : sa fiche publique commence le 8 mai 2025, cinq publications de la fenêtre manquent. À lire dans `data/rejeu-spatial/`, sans toucher à la fiche publique.
-- Décider avec Flo : publication du bilan, levée de la règle d'hygiène, suite (v1.4, catégories par secteur).
+- Décider avec Flo : correction de la fiche publique de Rocket Lab ; publication du bilan ; levée de la règle d'hygiène.
+- **v1.4 ouverte** : `docs/tracker-methode-v1.4-proposition.md`. Proposition seulement ; `tracker-methode.md` reste la v1.3 figée tant que Flo n'a pas validé.
+
+---
 
 ## 2026-11-27 → 2026-11-28 — Rejeu spatial : lecture TERMINÉE (Comcast, L3Harris, Honeywell, Lockheed Martin, Northrop Grumman, Boeing)
 

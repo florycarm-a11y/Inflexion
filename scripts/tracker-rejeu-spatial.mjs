@@ -1264,6 +1264,65 @@ const BA = [
   { date: '2026-10-27', trimestre: 'T3 2026', ca: 24188, caAnPasse: 23270, cout: 22021, op: 354, opAnPasse: -4781, carnet: 745431, guidance: null },
 ];
 
+// ═════════════════════════════════════════════════════════════════════════════
+// ROCKET LAB (RKLB) — industriel — FICHE DU REJEU, distincte de la fiche publique
+//
+// Rocket Lab est la seule société de l'univers déjà au tracker public (entrée la veille du
+// tirage). Mais sa fiche publique ne commence qu'au 8 mai 2025 : cinq publications de la fenêtre
+// du protocole (27 février 2024 – 27 février 2025) n'avaient jamais été lues. Cette fiche-ci
+// porte les DOUZE publications de la fenêtre et ne touche pas à data/tracker/.
+//
+// Mêmes paramètres que la fiche publique : chiffre d'affaires total ; indicateur de demande = le
+// carnet ; §5, règle du trimestre seul (la société ne guide que le trimestre suivant).
+//
+// UNE DIFFÉRENCE DE LECTURE AVEC LA FICHE PUBLIQUE, À TRANCHER PAR FLO. La fiche publique tient
+// le carnet pour « non publié » jusqu'au T4 2025, parce que le COMMUNIQUÉ ne l'imprime en
+// montant qu'à partir de là. Or le rapport trimestriel ou annuel déposé LE MÊME JOUR porte les
+// obligations restantes, qui sont ce carnet (1 847 322 pour « $1.85 billion ») : précision 4, « un
+// 10-Q ou un 10-K sert s'il est déposé au plus tard le jour de la publication ». C'est la
+// lecture appliquée à Trimble et à Honeywell dans ce rejeu, donc celle retenue ici. Seul le 10-K
+// de 2023 est tardif (28 février 2024, un jour après le communiqué) : valeur précédente seulement
+// — le cas même que cite la précision 4.
+//
+// Le 8-K rubrique 2.02 du 31 janvier 2024 est une pré-annonce : aucune ligne (précision 2).
+// Montants en milliers de dollars. Trimestres hors clôture : balisage du 10-Q du jour ;
+// trimestres de clôture : colonne trimestrielle du communiqué.
+// ═════════════════════════════════════════════════════════════════════════════
+
+const RKLB_SRC = {
+  '2023-11-08': src('8-K', '2023-11-08', `${ARCH}/1819994/000095017023061155/rklb-ex99_1.htm`),
+  '2024-02-27': src('8-K', '2024-02-27', `${ARCH}/1819994/000095017024021114/rklb-ex99_1.htm`),
+  '2024-05-06': src('8-K', '2024-05-06', `${ARCH}/1819994/000095017024053620/rklb-ex99_1.htm`),
+  '2024-08-08': src('8-K', '2024-08-08', `${ARCH}/1819994/000095017024094034/rklb-ex99_1.htm`),
+  '2024-11-12': src('8-K', '2024-11-12', `${ARCH}/1819994/000095017024125448/rklb-ex99_1.htm`),
+  '2025-02-27': src('8-K', '2025-02-27', `${ARCH}/1819994/000162828025008658/rklb-ex99_1.htm`),
+  '2025-05-08': src('8-K', '2025-05-08', `${ARCH}/1819994/000162828025023816/rklb-05082025ex991.htm`),
+  '2025-08-07': src('8-K', '2025-08-07', `${ARCH}/1819994/000162828025038900/rklb-08072025ex991.htm`),
+  '2025-11-10': src('8-K', '2025-11-10', `${ARCH}/1819994/000181999425000020/rklb-11102025ex991.htm`),
+  '2026-02-26': src('8-K', '2026-02-26', `${ARCH}/1819994/000181999426000012/rklb-02262026ex991.htm`),
+  '2026-05-07': src('8-K', '2026-05-07', `${ARCH}/1819994/000181999426000027/rklb-05072026ex991.htm`),
+  '2026-08-10': src('8-K', '2026-08-10', `${ARCH}/1819994/000181999426000061/rklb-08102026ex991.htm`),
+  '2026-11-09': src('8-K', '2026-11-09', `${ARCH}/1819994/000181999426000073/rklb-11092026ex991.htm`),
+};
+
+// carnet : obligations restantes du rapport déposé le jour du communiqué.
+const RKLB = [
+  { date: '2023-11-08', trimestre: 'T3 2023', ca: 67661, caAnPasse: 63057, cout: 52694, op: -38859, opAnPasse: -32002, carnet: 582442, guidanceT: [65000, 69000], horsSerie: true },
+  // 10-K déposé le 28 février 2024, un jour après : non publié sur la ligne (précision 4).
+  { date: '2024-02-27', trimestre: 'T4 2023', ca: 59991, caAnPasse: 51762, cout: 44499, op: -47883, opAnPasse: -37223, carnet: 1046126, carnetTardif: true, guidanceT: [92000, 98000] },
+  { date: '2024-05-06', trimestre: 'T1 2024', ca: 92767, caAnPasse: 54895, cout: 68593, op: -43079, opAnPasse: -46017, carnet: 1015339, guidanceT: [105000, 110000] },
+  { date: '2024-08-08', trimestre: 'T2 2024', ca: 106251, caAnPasse: 62045, cout: 79089, op: -43274, opAnPasse: -45159, carnet: 1066627, guidanceT: [100000, 105000] },
+  { date: '2024-11-12', trimestre: 'T3 2024', ca: 104808, caAnPasse: 67661, cout: 76812, op: -51899, opAnPasse: -38859, carnet: 1047555, guidanceT: [125000, 135000] },
+  { date: '2025-02-27', trimestre: 'T4 2024', ca: 132388, caAnPasse: 59991, cout: 95571, op: -51549, opAnPasse: -47883, carnet: 1067037, guidanceT: [117000, 123000] },
+  { date: '2025-05-08', trimestre: 'T1 2025', ca: 122569, caAnPasse: 92767, cout: 87322, op: -59188, opAnPasse: -43079, carnet: 1066946, guidanceT: [130000, 140000] },
+  { date: '2025-08-07', trimestre: 'T2 2025', ca: 144498, caAnPasse: 106251, cout: 98110, op: -59639, opAnPasse: -43274, carnet: 995410, guidanceT: [145000, 155000] },
+  { date: '2025-11-10', trimestre: 'T3 2025', ca: 155080, caAnPasse: 104808, cout: 97766, op: -58969, opAnPasse: -51899, carnet: 1095977, guidanceT: [170000, 180000] },
+  { date: '2026-02-26', trimestre: 'T4 2025', ca: 179652, caAnPasse: 132388, cout: 111420, op: -51042, opAnPasse: -51549, carnet: 1847322, guidanceT: [185000, 200000] },
+  { date: '2026-05-07', trimestre: 'T1 2026', ca: 200348, caAnPasse: 122569, cout: 123855, op: -55969, opAnPasse: -59188, carnet: 2219756, guidanceT: [225000, 240000] },
+  { date: '2026-08-10', trimestre: 'T2 2026', ca: 234066, caAnPasse: 144498, cout: 149490, op: -57514, opAnPasse: -59639, carnet: 2355949, guidanceT: [250000, 265000] },
+  { date: '2026-11-09', trimestre: 'T3 2026', ca: 267834, caAnPasse: 155080, cout: 177763, op: -79189, opAnPasse: -58969, carnet: 3572965, guidanceT: [270000, 290000] },
+];
+
 // ── Séries ───────────────────────────────────────────────────────────────────
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -1551,6 +1610,14 @@ const LUES = [
     ca_these: { valeur: 'Chiffre d’affaires total — « Defense, Space & Security » est un segment mixte', source: BA_SRC['2026-10-27'] },
     indicateur_demande: { type: 'carnet', valeur: 'Carnet de commandes total', source: BA_SRC['2024-04-24'] },
     publications: serie(BA, BA_SRC, { indicateurDemande: 'carnet' }),
+    evenements_commerciaux: [],
+  },
+  {
+    id: 'rocket-lab', nom: 'Rocket Lab', archetype: 'industriel',
+    recit: 'Spatial — lanceurs et systèmes spatiaux',
+    ca_these: { valeur: 'Chiffre d’affaires total (lancement et systèmes spatiaux)', source: RKLB_SRC['2026-11-09'] },
+    indicateur_demande: { type: 'carnet', valeur: 'Carnet de commandes (obligations restantes du rapport déposé le jour du communiqué)', source: RKLB_SRC['2024-05-06'] },
+    publications: serie(RKLB, RKLB_SRC, { indicateurDemande: 'carnet' }),
     evenements_commerciaux: [],
   },
 ];

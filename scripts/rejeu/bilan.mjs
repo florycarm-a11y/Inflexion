@@ -80,15 +80,13 @@ const ctx = { console }; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync('tracker-modele.js', 'utf8'), ctx);
 const index = JSON.parse(fs.readFileSync('data/rejeu-spatial/index.json', 'utf8'));
 const societes = index.societes.map((s) => ({ ent: s, fiche: JSON.parse(fs.readFileSync(s.fichier, 'utf8')) }));
-// Rocket Lab : sa fiche est dans le tracker public (exception inscrite au protocole).
-const catalogue = JSON.parse(fs.readFileSync('data/tracker/entreprises.json', 'utf8'));
-societes.push({ ent: catalogue.entreprises.find((e) => e.id === 'rocket-lab'), fiche: JSON.parse(fs.readFileSync('data/tracker/rocket-lab.json', 'utf8')) });
+// Rocket Lab a sa fiche de rejeu comme les autres (douze publications) ; la fiche publique,
+// qui ne commence qu'en mai 2025, n'est pas lue ici.
 
 const alertes = [];
 for (const { ent, fiche } of societes) {
   const sortie = Array.from(ctx.moteurDepuisFichier(ent, fiche));
   fiche.publications.forEach((p, i) => {
-    if (p.date < OUVERTURE) return; // Rocket Lab : seules comptent les publications de la fenêtre
     for (const a of sortie[i].alertes) alertes.push({ id: ent.id, nom: ent.nom, date: p.date, alerte: a });
   });
 }
