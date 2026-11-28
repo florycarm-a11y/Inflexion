@@ -56,6 +56,25 @@ Prise **avant toute lecture** des cinq sociétés : un segment n'est retenu comm
 - **Le constat « un comparatif exceptionnel fabrique deux alertes » (RTX) est à réviser au bilan** : avec la croissance organique que la méthode prescrit, D1 n'est plus touchée ; seule D4 reste en hausse au T3 2024 par le même comparatif, et il n'y a plus qu'une alerte.
 - **Leçon** : relire le texte de la dimension avant d'ouvrir une société, pas seulement celui des paramètres.
 
+### Honeywell — EN COURS, relevée mais NON inscrite (point de reprise)
+
+Douze lignes, du 1er février 2024 (T4 2023, dans la fenêtre) au 22 octobre 2026 ; hors série : 26 octobre 2023. Sept autres 8-K rubrique 2.02 ne sont pas des publications de résultats (acquisitions, refonte des segments, mises à jour) : précision 2, aucune ligne.
+
+**Paramètres fixés avant lecture** : industriel ; chiffre d'affaires total (aucun segment spatial) lu en croissance organique ; indicateur de demande = carnet (imprimé en montant à l'entrée, « $31.8 billion » ; les commandes ne sont données qu'en variation).
+
+**Relevé, à vérifier pièce en main avant d'inscrire** :
+- **D1**, croissance organique imprimée en pourcentage entier, sans tableau de montants : 2 (hors série), 2, 3, 4, 3, 2, 4, 5, 6, 11, 2, 4, 7. Sept écarts d'un point sur douze, donc sept lectures neutres avec hésitation. Le 11 du T4 2025 est l'organique des ventes « ajustées » (10 070 contre 9 758 publiées) : à lire de près.
+- **D4**, résultat d'exploitation GAAP du tableau de rapprochement (le compte de résultat n'a pas de ligne ; le fait XBRL `OperatingIncomeLoss` du 10-Q est le profit des SEGMENTS, pas le résultat d'exploitation — ne pas s'en servir) : 1 583/9 440 contre 1 813/9 186 ; 1 860/9 105 contre 1 692/8 864 ; 1 978/9 577 contre 1 883/9 146 ; 1 858/9 728 contre 1 926/9 212 ; 1 745/10 088 contre 1 583/9 440 ; 1 970/9 822 contre 1 860/9 105 ; 2 114/10 352 contre 1 978/9 577 ; 1 754/10 408 contre 1 858/9 728 ; 996/9 758 contre 1 521/9 169 ; 1 474/9 143 contre 1 721/8 925 ; 1 737/9 719 contre 1 843/9 322 ; 740/4 994 contre 413/4 929.
+- **D2**, carnet : le communiqué ne l'imprime en montant que certains trimestres (31,8 ; 32,0 ; 35,3 ; 38,3 milliards) ; le 10-Q déposé LE MÊME JOUR porte les obligations restantes, qui lui correspondent (32 012, 32 010, 34 337, 36 097, 36 601, 39 087, 38 262, 38 008, 18 798) — précision 4, utilisable. Les 10-K sont tardifs (31 777, 35 277, 37 475) : valeur précédente seulement. Le T4 2025 n'imprime que « over $37 billion » : borne, non publié (précédent Planet Labs).
+- **D3**, prévision annuelle de ventes, ancienne et nouvelle fourchettes imprimées côte à côte.
+
+**Trois lignes à trancher, toutes dues à un changement de périmètre** :
+1. **23 octobre 2025** : fourchette de 40,8–41,3 à 40,7–40,9 milliards, mais la société retranche 0,7 milliard pour la scission de Solstice et dit relever sa croissance organique. Deux lectures de sens contraire → probablement « maintenue » avec hésitation (§3).
+2. **23 juillet 2026** : Honeywell Aerospace est scindée le 29 juin 2026. La prévision devient celle de « Honeywell Technologies » (19,8–20,0 milliards, « previous » 19,9–20,2 rebasé) : incomparable avec les 38,8–39,8 de la publication précédente.
+3. **22 octobre 2026** : ventes de 4 994 contre 4 929 (comparatif retraité), carnet de 18 798 contre 38 008 au trimestre précédent. Lu mécaniquement, D2 donne une « baisse » qui n'est que la scission. Précédent EchoStar : lu tel quel, constat au bilan — à confirmer avec Flo, car une alerte peut en dépendre.
+
+Reste aussi à relever : le coût des ventes du T4 2023 (libellé différent dans ce communiqué). Les treize communiqués sont dans le bac à sable de session, qui ne survit pas ; adresses : dossiers `000077384023000083`, `…24000007`, `…24000045`, `…24000081`, `…24000097`, `…25000005`, `…25000035`, `…25000062`, `…25000104`, `…26000006`, `…26000055`, `…26000120`, `…26000141` du CIK 773840, annexe 99 la plus volumineuse.
+
 ### Reste à lire
 
 **4 sociétés** : Honeywell, Lockheed Martin, Northrop Grumman, Boeing. Extracteur de Comcast : `scripts/rejeu/cmcsa.py` ; L3Harris a été relevée par une sonde de bac à sable, non conservée (comptes, tableau « Organic Revenue », phrase « Orders of », cellule de prévision).
