@@ -18,6 +18,34 @@ Entrées **les plus récentes en premier**. Titre = dates réelles de la session
 
 ---
 
+## 2026-11-28 — Bilan du rejeu spatial
+
+**Branche `feat/rejeu-spatial-lot4`, NON POUSSÉE.** Bilan écrit dans `docs/tracker-bilan-rejeu-spatial.md`, calculé par `scripts/rejeu/bilan.mjs`, rendements dans `data/rejeu-spatial/bilan.json`. **Non publié sur le site** ; la règle d'hygiène (aucune société de l'univers au tracker public) reste à lever par Flo.
+
+### Résultat, cours arrêtés au 27 novembre 2026
+
+- 40 alertes : 19 Bascules, 10 Rechutes, 11 Signaux faibles ; 30 mesurables.
+- **Bascule : 6 succès sur 14** au critère du protocole (12 sur 14 contre le seul S&P 500). **Rechute : 3 confirmées sur 6. Signal faible : 1 sur 10.**
+- Rappel : 6 des 7 sociétés qui battent les deux repères ont reçu une Bascule (EchoStar non) ; 8 des 11 autres aussi.
+- Les six Bascules réussies sont toutes sur des sociétés purement spatiales ; aucune Bascule de conglomérat ne réussit.
+
+### Décisions et conventions
+
+- **Même méthode de mesure que le backtest d'origine** (décision de Flo) : clôtures ajustées de Yahoo Finance, cours du jour de l'alerte, cours douze mois plus tard. Yahoo répond de nouveau (point d'accès `v8/finance/chart`), alors qu'il rendait 429 le 25 novembre.
+- **Alertes sans douze mois de recul : « non mesurables »**, comme le protocole l'écrit. Dix sur quarante. Bilan à refaire fin 2027.
+- Deux conventions absentes du protocole, écrites au moment de mesurer et signalées dans le bilan : témoin hors société par le poids fixe du 31 janvier 2024 (ne change aucun verdict) ; société « à succès » = bat les deux repères sur toute la période.
+- Seuls les rendements calculés sont écrits dans le dépôt, pas les séries de cours.
+
+### Pièges déjà payés
+
+- **Un ticker se contrôle.** « SATS » désigne depuis le 20 octobre 2026 une autre société ; EchoStar cote sous « ECHO ». Le premier passage du bilan affichait trois rendements faux pour EchoStar. Le script affiche désormais le nom rendu par la source.
+- **« Première séance à partir de la date » sans borne** rend la première séance d'une série qui commence tard, pour n'importe quelle date antérieure. Tolérance de sept jours, sinon « cours manquants ».
+
+### Reste à faire
+
+- **Compléter Rocket Lab** : sa fiche publique commence le 8 mai 2025, cinq publications de la fenêtre manquent. À lire dans `data/rejeu-spatial/`, sans toucher à la fiche publique.
+- Décider avec Flo : publication du bilan, levée de la règle d'hygiène, suite (v1.4, catégories par secteur).
+
 ## 2026-11-27 → 2026-11-28 — Rejeu spatial : lecture TERMINÉE (Comcast, L3Harris, Honeywell, Lockheed Martin, Northrop Grumman, Boeing)
 
 **Branche `feat/rejeu-spatial-lot4`, depuis `main` (`70faa381`), NON POUSSÉE.** Worktree : `.claude/worktrees/rejeu-lot4`. La couche « lecture de marché » est dans `main` depuis le 27 novembre (PR #169, fusionnée par Flo) ; sa collecte quotidienne tourne.
