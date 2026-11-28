@@ -909,6 +909,81 @@ const CMCSA = [
   { date: '2026-10-22', trimestre: 'T3 2026', ca: 29298, caAnPasse: 31198, op: 5320, opAnPasse: 5534, croissanceClients: null, guidance: null },
 ];
 
+// ═════════════════════════════════════════════════════════════════════════════
+// L3HARRIS (LHX) — industriel
+//
+// ONZE LIGNES. Le communiqué du quatrième trimestre 2023 date du 25 janvier 2024 : HORS SÉRIE,
+// il ne fournit que les valeurs précédentes de la première ligne (précision 7).
+//
+// CA DE LA THÈSE : le chiffre d'affaires TOTAL. Décision de Flo du 27 novembre 2026, prise avant
+// toute lecture : un segment n'est retenu que s'il est ENTIÈREMENT spatial. « Space & Airborne
+// Systems » mêle le spatial à l'aéronautique militaire ; il est d'ailleurs refondu en 2026.
+//
+// D1 SE LIT SUR LA CROISSANCE ORGANIQUE (§4 : « si la société publie une croissance organique,
+// c'est elle qu'on prend »). L3Harris imprime un tableau de rapprochement — chiffre d'affaires
+// GAAP, ajustements de périmètre, chiffre d'affaires organique, pour le trimestre et pour son
+// comparatif. La croissance est donc CALCULÉE sur ces deux montants (précision 3), pas lue dans
+// le pourcentage arrondi du titre. Une ligne n'en imprime pas : le T2 2026 (« up 8% », aucun
+// ajustement, aucun tableau) ; la croissance publiée y reprend sa place.
+// PREMIÈRE SOCIÉTÉ DU REJEU LUE AINSI. RTX et Trimble publient aussi une croissance organique et
+// ont été lues sur leur croissance publiée : à revoir, consigné au carnet de bord.
+//
+// INDICATEUR DE DEMANDE : LES COMMANDES (« orders »), première branche de §2. Imprimées au
+// dixième de milliard → intervalle [basse, haute]. Trois trous : les communiqués des quatrièmes
+// trimestres ne donnent que les commandes de l'EXERCICE, et celui du T1 2025 n'en donne aucune.
+// Le quatrième trimestre serait calculable par soustraction, mais rien d'imprimé ne permet de
+// vérifier la dérivation : non publié, et pas de repli sur le carnet (§2).
+// Au T1 2024, 5,5 milliards pour 5 211 millions de ventes enjambe le seuil de 1,05 ; le
+// communiqué imprime lui-même « book-to-bill of 1.06x », ce qui borne les commandes à
+// [1,055 ; 1,065[ fois les ventes : l'intervalle retenu est l'intersection des deux arrondis.
+//
+// D3 : prévision annuelle de chiffre d'affaires, avec l'ancienne fourchette imprimée à côté de
+// la nouvelle. Le 25 avril 2024, la borne basse passe de 20,7 à 20,8 milliards alors que le
+// dirigeant dit « reaffirming revenue » : le milieu monte, critère de §5 → « relevée » (première
+// ligne, aucune alerte n'en dépend). Le 24 avril 2025, la fourchette est abaissée « for
+// divestiture » (cession de l'aviation commerciale) : le milieu baisse → « abaissée », telle que
+// §5 la définit. La méthode n'a pas de règle de périmètre ; constat versé au bilan.
+//
+// Montants en MILLIONS de dollars, tels qu'imprimés dans l'annexe 99.1. Coût des ventes =
+// « Cost of revenue ». Les trimestres hors clôture recoupent le balisage du 10-Q.
+// ═════════════════════════════════════════════════════════════════════════════
+
+const LHX_SRC = {
+  '2024-01-25': src('8-K', '2024-01-25', `${ARCH}/202058/000020205824000010/exhibit991q4cy23earnings.htm`),
+  '2024-04-25': src('8-K', '2024-04-25', `${ARCH}/202058/000020205824000102/exhibit991q1cy24earnings.htm`),
+  '2024-07-25': src('8-K', '2024-07-25', `${ARCH}/202058/000020205824000139/exhibit991q2cy24earnings.htm`),
+  '2024-10-24': src('8-K', '2024-10-24', `${ARCH}/202058/000020205824000166/exhibit991q3cy24earnings.htm`),
+  '2025-01-30': src('8-K', '2025-01-30', `${ARCH}/202058/000020205825000011/exhibit991q4cy24earnings.htm`),
+  '2025-04-24': src('8-K', '2025-04-24', `${ARCH}/202058/000020205825000098/exhibit991q1cy25earnings.htm`),
+  '2025-07-24': src('8-K', '2025-07-24', `${ARCH}/202058/000020205825000147/exhibit991q2cy25earnings.htm`),
+  '2025-10-30': src('8-K', '2025-10-30', `${ARCH}/202058/000020205825000169/exhibit991q3cy25earnings.htm`),
+  '2026-01-29': src('8-K', '2026-01-29', `${ARCH}/202058/000020205826000008/exhibit991q4cy25earnings.htm`),
+  '2026-04-30': src('8-K', '2026-04-30', `${ARCH}/202058/000020205826000032/exhibit991q1cy26earnings.htm`),
+  '2026-07-29': src('8-K', '2026-07-29', `${ARCH}/202058/000020205826000054/exhibit991q2cy26earnings.htm`),
+  '2026-10-29': src('8-K', '2026-10-29', `${ARCH}/202058/000020205826000084/exhibit991q3cy26earnings.htm`),
+};
+
+// croissanceOrganique : chiffre d'affaires organique du trimestre contre celui de son comparatif,
+// les deux montants du tableau de rapprochement du communiqué du jour.
+const LHX = [
+  { date: '2024-01-25', trimestre: 'T4 2023', ca: 5340, caAnPasse: 4578, croissanceOrganique: croissance(4639, 4570), cout: 3935, op: 154, opAnPasse: 495, commandes: null, guidance: g(2024, 20700, 21300), horsSerie: true },
+  { date: '2024-04-25', trimestre: 'T1 2024', ca: 5211, caAnPasse: 4471, croissanceOrganique: croissance(4669, 4462), cout: 3863, op: 378, opAnPasse: 393, commandes: [5498, 5550], guidance: g(2024, 20800, 21300) },
+  { date: '2024-07-25', trimestre: 'T2 2024', ca: 5299, caAnPasse: 4693, croissanceOrganique: croissance(4718, 4674), cout: 3939, op: 476, opAnPasse: 400, commandes: [5150, 5250], guidance: g(2024, 21000, 21300) },
+  { date: '2024-10-24', trimestre: 'T3 2024', ca: 5292, caAnPasse: 4915, croissanceOrganique: croissance(5133, 4873), cout: 3873, op: 495, opAnPasse: 479, commandes: [7150, 7250], guidance: g(2024, 21100, 21300) },
+  // Commandes de l'exercice seulement (24,2 milliards) : le trimestre n'est pas publié.
+  { date: '2025-01-30', trimestre: 'T4 2024', ca: 5523, caAnPasse: 5340, croissanceOrganique: croissance(5523, 5286), cout: 4126, op: 569, opAnPasse: 154, commandes: null, guidance: g(2025, 21800, 22200) },
+  // Aucune commande imprimée. Prévision ramenée de 21,8–22,2 à 21,4–21,7 « for divestiture ».
+  { date: '2025-04-24', trimestre: 'T1 2025', ca: 5132, caAnPasse: 5211, croissanceOrganique: croissance(5132, 5160), cout: 3782, op: 525, opAnPasse: 378, commandes: null, guidance: g(2025, 21400, 21700) },
+  { date: '2025-07-24', trimestre: 'T2 2025', ca: 5426, caAnPasse: 5299, croissanceOrganique: croissance(5426, 5117), cout: 4091, op: 571, opAnPasse: 476, commandes: [8250, 8350], guidance: g(2025, 21750, 21750) },
+  { date: '2025-10-30', trimestre: 'T3 2025', ca: 5659, caAnPasse: 5292, croissanceOrganique: croissance(5659, 5124), cout: 4165, op: 621, opAnPasse: 495, commandes: [6650, 6750], guidance: g(2025, 22000, 22000) },
+  // Commandes de l'exercice seulement (27,5 milliards).
+  { date: '2026-01-29', trimestre: 'T4 2025', ca: 5648, caAnPasse: 5523, croissanceOrganique: croissance(5648, 5345), cout: 4202, op: 393, opAnPasse: 569, commandes: null, guidance: g(2026, 23000, 23500) },
+  { date: '2026-04-30', trimestre: 'T1 2026', ca: 5744, caAnPasse: 5132, croissanceOrganique: croissance(5744, 4986), cout: 4342, op: 652, opAnPasse: 525, commandes: [7750, 7850], guidance: g(2026, 23000, 23500) },
+  // Aucune croissance organique imprimée (« up 8% ») : croissance publiée.
+  { date: '2026-07-29', trimestre: 'T2 2026', ca: 5881, caAnPasse: 5426, cout: 4379, op: 654, opAnPasse: 571, commandes: [7250, 7350], guidance: g(2026, 23200, 23700) },
+  { date: '2026-10-29', trimestre: 'T3 2026', ca: 6060, caAnPasse: 5659, croissanceOrganique: croissance(6060, 5556), cout: 4448, op: 786, opAnPasse: 621, commandes: [19250, 19350], guidance: g(2026, 23500, 23700) },
+];
+
 // ── Séries ───────────────────────────────────────────────────────────────────
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -1008,7 +1083,11 @@ function serie(lignes, sources, { caThese = false, indicateurDemande = 'carnet',
   const out = [];
   let croissancePrecedente = null, carnetPrecedent = null, guidancePrecedente = null, clientsPrecedent = null;
   for (const l of lignes) {
-    const c = croissance(caThese ? l.caThese : l.ca, caThese ? l.caTheseAnPasse : l.caAnPasse);
+    // §4, D1 : « si la société publie une croissance organique, c'est elle qu'on prend ». Décision
+    // par ligne : là où le communiqué n'en imprime pas, la croissance publiée reprend sa place.
+    const c = l.croissanceOrganique !== undefined
+      ? l.croissanceOrganique
+      : croissance(caThese ? l.caThese : l.ca, caThese ? l.caTheseAnPasse : l.caAnPasse);
     if (!l.horsSerie) {
       out.push(publication({
         date: l.date, trimestre: l.trimestre, source: sources[l.date],
@@ -1152,6 +1231,14 @@ const LUES = [
     ca_these: { valeur: 'Chiffre d’affaires total — aucun segment n’est spatial', source: CMCSA_SRC['2026-10-22'] },
     indicateur_demande: { type: 'clients', valeur: 'Relations clients Connectivity & Platforms, particuliers et entreprises, fin de période', source: CMCSA_SRC['2024-04-25'] },
     publications: serie(CMCSA, CMCSA_SRC, { indicateurDemande: 'clients' }),
+    evenements_commerciaux: [],
+  },
+  {
+    id: 'l3harris', nom: 'L3Harris', archetype: 'industriel',
+    recit: 'Spatial — électronique de défense, charges utiles et propulsion spatiales',
+    ca_these: { valeur: 'Chiffre d’affaires total, lu en croissance organique — aucun segment entièrement spatial', source: LHX_SRC['2026-10-29'] },
+    indicateur_demande: { type: 'commandes', valeur: 'Commandes du trimestre (« orders »), imprimées au dixième de milliard', source: LHX_SRC['2024-04-25'] },
+    publications: serie(LHX, LHX_SRC, { indicateurDemande: 'commandes' }),
     evenements_commerciaux: [],
   },
 ];

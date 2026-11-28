@@ -3,7 +3,7 @@
   "protocole": "docs/tracker-univers-spatial.md",
   "methode_version": "1.3",
   "univers_total": 18,
-  "lues": 12,
+  "lues": 13,
   "publie": false,
   "societes": [
     {
@@ -305,6 +305,31 @@
       },
       "publications": 11,
       "fichier": "data/rejeu-spatial/comcast.json"
+    },
+    {
+      "id": "l3harris",
+      "nom": "L3Harris",
+      "archetype": "industriel",
+      "recit": "Spatial — électronique de défense, charges utiles et propulsion spatiales",
+      "ca_these": {
+        "valeur": "Chiffre d’affaires total, lu en croissance organique — aucun segment entièrement spatial",
+        "source": {
+          "type": "8-K",
+          "date": "2026-10-29",
+          "url": "https://www.sec.gov/Archives/edgar/data/202058/000020205826000084/exhibit991q3cy26earnings.htm"
+        }
+      },
+      "indicateur_demande": {
+        "type": "commandes",
+        "valeur": "Commandes du trimestre (« orders »), imprimées au dixième de milliard",
+        "source": {
+          "type": "8-K",
+          "date": "2024-04-25",
+          "url": "https://www.sec.gov/Archives/edgar/data/202058/000020205824000102/exhibit991q1cy24earnings.htm"
+        }
+      },
+      "publications": 11,
+      "fichier": "data/rejeu-spatial/l3harris.json"
     }
   ]
 }

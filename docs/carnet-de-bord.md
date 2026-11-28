@@ -18,7 +18,7 @@ Entrées **les plus récentes en premier**. Titre = dates réelles de la session
 
 ---
 
-## 2026-11-27 — Rejeu spatial repris : Comcast (12 sociétés sur 18)
+## 2026-11-27 → 2026-11-28 — Rejeu spatial repris : Comcast, L3Harris (13 sociétés sur 18)
 
 **Branche `feat/rejeu-spatial-lot4`, depuis `main` (`70faa381`), NON POUSSÉE.** Worktree : `.claude/worktrees/rejeu-lot4`. La couche « lecture de marché » est dans `main` depuis le 27 novembre (PR #169, fusionnée par Flo) ; sa collecte quotidienne tourne.
 
@@ -36,13 +36,29 @@ Entrées **les plus récentes en premier**. Titre = dates réelles de la session
 - **Une Rechute peut partir sur deux dimensions.** Avec D2 et D3 muettes, il suffit que D1 et D4 baissent ensemble. Troisième société à ne laisser que deux ou trois dimensions à la méthode.
 - **D2 muette par régularité, une deuxième fois** : les relations clients de Comcast s'érodent de 0,6 % à 1,6 % par an sans jamais varier de plus d'un point d'une publication à l'autre. Huit lignes « stable » d'affilée, comme Sirius XM.
 
+### Décision de Flo du 27 novembre 2026 — le chiffre d'affaires de la thèse des cinq dernières
+
+Prise **avant toute lecture** des cinq sociétés : un segment n'est retenu comme « chiffre d'affaires de la thèse » que s'il est **entièrement spatial**. Donc : segment pour Lockheed Martin (« Space ») et Northrop Grumman (« Space Systems ») ; chiffre d'affaires total pour L3Harris et Boeing (segment mixte) et pour Honeywell (aucun).
+
+### L3Harris — industriel, 11 lignes : Bascule (2024-10-24), Rechute (2026-01-29), Bascule (2026-04-30)
+
+- **D1 lue sur la croissance organique**, calculée sur les deux montants du tableau de rapprochement du communiqué (précision 3). Une ligne sans croissance organique imprimée (T2 2026) : croissance publiée. `serie()` accepte désormais `croissanceOrganique` par ligne.
+- **Commandes** imprimées au dixième de milliard, lues en intervalle. Trois trous : les quatrièmes trimestres ne donnent que les commandes de l'exercice, le T1 2025 n'en donne aucune → D2 muette, sans repli sur le carnet.
+- **La Rechute du 29 janvier 2026 tient à ce trou.** D1 et D4 baissent, D3 est « nouvelle », D2 est muette : solde −2. Si les commandes du trimestre avaient été imprimées au-dessus de 1,05 fois les ventes (l'exercice affiche 1,3), le solde aurait été −1 et aucune Rechute ne serait partie. À verser au bilan.
+- La prévision est abaissée le 24 avril 2025 « for divestiture » : lue « abaissée », au critère de §5. Encore un effet de périmètre.
+
+### À CORRIGER AVANT LE BILAN — la croissance organique de RTX et de Trimble
+
+§4 écrit pour D1 : « si la société publie une croissance organique, c'est elle qu'on prend ». Contrôle du 28 novembre 2026 sur un communiqué de chacune des douze sociétés lues : **RTX et Trimble en impriment une, et ont été lues sur leur croissance publiée.** Les dix autres n'en impriment pas (EchoStar n'emploie le mot que dans une description de marché).
+
+- **Trimble**, T4 2024 : chiffre d'affaires « up 5 percent […] up 17 percent on an organic basis ». Douze points d'écart : ses quatre alertes sont à relire.
+- **RTX**, T3 2024 : « adjusted sales up 6 percent […] up 8 percent organically ». Sa Bascule du 22 octobre 2024 repose sur un comparatif exceptionnel (constat déjà consigné) que la croissance organique neutralise en partie.
+- Les deux n'impriment qu'un **pourcentage entier**, sans tableau de montants : c'est le cas que la précision 3 admet (« un pourcentage imprimé ne sert que s'il n'est pas recalculable »). Entre deux pourcentages arrondis, un écart de deux points est sûr, un écart nul est « stable », un écart d'un point est indécidable → lecture neutre et drapeau d'hésitation.
+- **Rien n'a été corrigé à ce jour** : les fiches de RTX et de Trimble dans `main` sont celles de la première lecture. À faire, puis à dire dans le bilan.
+
 ### Reste à lire
 
-**5 sociétés** : L3Harris, Honeywell, Lockheed Martin, Northrop Grumman, Boeing. Extracteur de Comcast : `scripts/rejeu/cmcsa.py`.
-
-### Environnement
-
-- `test/studio-rendre.test.mjs` (« Chrome qui s'arrête aussitôt ») échoue sur cette machine le 27 novembre : il lance Chrome, et n'a aucun rapport avec le rejeu. 356 tests verts sur 357.
+**4 sociétés** : Honeywell, Lockheed Martin, Northrop Grumman, Boeing — et la relecture de D1 chez RTX et Trimble. Extracteur de Comcast : `scripts/rejeu/cmcsa.py` ; L3Harris a été relevée par une sonde de bac à sable, non conservée (comptes, tableau « Organic Revenue », phrase « Orders of », cellule de prévision).
 
 ---
 
