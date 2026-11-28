@@ -1003,6 +1003,92 @@ const LHX = [
   { date: '2026-10-29', trimestre: 'T3 2026', ca: 6060, caAnPasse: 5659, croissanceOrganique: croissance(6060, 5556), cout: 4448, op: 786, opAnPasse: 621, commandes: [19250, 19350], guidance: g(2026, 23500, 23700) },
 ];
 
+// ═════════════════════════════════════════════════════════════════════════════
+// HONEYWELL (HON) — industriel
+//
+// DOUZE LIGNES : le communiqué du quatrième trimestre 2023 date du 1er février 2024, premier jour
+// de la fenêtre. Hors série : le 26 octobre 2023. Sept autres 8-K rubrique 2.02 de la période ne
+// sont pas des publications de résultats (acquisition, refonte des segments, mises à jour) :
+// précision 2, aucune ligne ; ce qu'ils annoncent se lit à la publication suivante.
+//
+// CA DE LA THÈSE : le chiffre d'affaires TOTAL (décision de Flo du 27 novembre 2026 : un segment
+// n'est retenu que s'il est entièrement spatial ; « Aerospace Technologies » ne l'est pas).
+// D1 SUR LA CROISSANCE ORGANIQUE (§4), imprimée en POURCENTAGE ENTIER sans tableau de montants :
+// c'est le cas que la précision 3 admet. Entre deux arrondis, un écart de deux points ou plus est
+// sûr, un écart nul est « stable », un écart d'un point est indécidable → lecture neutre et
+// drapeau d'hésitation. SIX lignes sur douze sont dans ce cas : la série bouge peu.
+// Au T4 2025, l'organique imprimé (11 %) est celui des ventes « ajustées » ; c'est le seul que le
+// communiqué donne, et l'écart avec la ligne précédente (6 %) ne dépend pas de cette nuance.
+//
+// INDICATEUR DE DEMANDE : LE CARNET, imprimé en montant à l'entrée (« $31.8 billion ») ; les
+// commandes ne sont données qu'en variation. Le communiqué ne l'imprime pas chaque trimestre,
+// mais le 10-Q déposé LE MÊME JOUR porte les obligations restantes, qui lui correspondent
+// (32 012 pour « $32.0 billion ») : utilisable (précision 4). Aux quatrièmes trimestres, le 10-K
+// est déposé après : la ligne lit le montant arrondi du communiqué (31,8 puis 35,3 milliards,
+// d'où `demiArrondiCarnet`). Le communiqué du T4 2025 n'imprime que « over $37 billion » : une
+// borne, pas un montant → non publié sur la ligne (précédent Planet Labs) ; le 10-K (37 475)
+// sert de valeur précédente à la suivante.
+//
+// D4 : le compte de résultat n'a pas de ligne de résultat d'exploitation ; le montant GAAP vient
+// du tableau de rapprochement du communiqué (« Operating income »). NE PAS se servir du fait XBRL
+// `OperatingIncomeLoss` du 10-Q : c'est le profit des segments (2 021 contre 1 860 au T1 2024).
+//
+// DEUX SCISSIONS EN COURS DE SÉRIE — Solstice (30 octobre 2025) et Honeywell Aerospace (29 juin
+// 2026) — et la méthode n'a aucune règle de périmètre. Lecture retenue (Flo, 28 novembre 2026 :
+// « l'option la plus logique »), décidée AVANT de calculer les soldes :
+//  · PRÉVISION : la société imprime l'ancienne fourchette ramenée au nouveau périmètre à côté de
+//    la nouvelle ; ce sont ces deux-là qu'on compare (précision 8, « tel que le communiqué
+//    l'imprime »). Le 23 octobre 2025 (40,1–40,6 rebasé → 40,7–40,9, mais 40,8–41,3 publié avant)
+//    et le 23 juillet 2026 (19,9–20,2 → 19,8–20,0, croissance organique relevée de 2–3 % à
+//    3–4 %), les deux lectures sont de sens contraire → « maintenue » et hésitation (§3).
+//  · CARNET : le 22 octobre 2026, 18 798 contre 38 008 un trimestre plus tôt n'est que la
+//    scission ; le communiqué n'imprime aucun carnet précédent sur le nouveau périmètre → D2 non
+//    publié sur cette ligne (« ce qui manque est non publié »), la valeur servant à la suivante.
+//  · D1 et D4 se lisent sur l'organique et sur les comparatifs retraités que le communiqué du
+//    jour imprime (4 994 contre 4 929 au T3 2026).
+//
+// Montants en MILLIONS de dollars. Coût des ventes = « Cost of products and services sold ».
+// ═════════════════════════════════════════════════════════════════════════════
+
+const HON_SRC = {
+  '2023-10-26': src('8-K', '2023-10-26', `${ARCH}/773840/000077384023000083/exhibit99-q32023earningsre.htm`),
+  '2024-02-01': src('8-K', '2024-02-01', `${ARCH}/773840/000077384024000007/exhibit99-q42023earningsre.htm`),
+  '2024-04-25': src('8-K', '2024-04-25', `${ARCH}/773840/000077384024000045/exhibit99-q12024earningsre.htm`),
+  '2024-07-25': src('8-K', '2024-07-25', `${ARCH}/773840/000077384024000081/exhibit99-q22024earningsre.htm`),
+  '2024-10-24': src('8-K', '2024-10-24', `${ARCH}/773840/000077384024000097/exhibit99-q32024earningsre.htm`),
+  '2025-02-06': src('8-K', '2025-02-06', `${ARCH}/773840/000077384025000005/exhibit991-q42024earningsr.htm`),
+  '2025-04-29': src('8-K', '2025-04-29', `${ARCH}/773840/000077384025000035/exhibit99-q12025earningsre.htm`),
+  '2025-07-24': src('8-K', '2025-07-24', `${ARCH}/773840/000077384025000062/exhibit99-q22025earningsre.htm`),
+  '2025-10-23': src('8-K', '2025-10-23', `${ARCH}/773840/000077384025000104/exhibit99-q32025earningsre.htm`),
+  '2026-01-29': src('8-K', '2026-01-29', `${ARCH}/773840/000077384026000006/exhibit991-q42025earningsr.htm`),
+  '2026-04-23': src('8-K', '2026-04-23', `${ARCH}/773840/000077384026000055/exhibit99-q12026earningsre.htm`),
+  '2026-07-23': src('8-K', '2026-07-23', `${ARCH}/773840/000077384026000120/exhibit99-q22026earningsre.htm`),
+  '2026-10-22': src('8-K', '2026-10-22', `${ARCH}/773840/000077384026000141/exhibit99-q32026earningsre.htm`),
+};
+
+// croissanceOrganique : pourcentage entier imprimé. carnetTardif : la valeur ne compte pas sur
+// la ligne mais sert de valeur précédente à la suivante (10-K tardif, ou rupture de périmètre).
+const HON = [
+  { date: '2023-10-26', trimestre: 'T3 2023', ca: 9212, caAnPasse: 8951, croissanceOrganique: 2, cout: 5670, op: 1926, opAnPasse: 1742, carnet: 31352, guidance: g(2023, 36800, 37100), horsSerie: true },
+  // Carnet de 31,8 milliards contre 31 352 : le ratio enjambe 1,05 selon l'arrondi → neutre.
+  { date: '2024-02-01', trimestre: 'T4 2023', ca: 9440, caAnPasse: 9186, croissanceOrganique: 2, cout: 6201, op: 1583, opAnPasse: 1813, carnet: 31800, guidance: g(2024, 38100, 38900), hesitation: true },
+  { date: '2024-04-25', trimestre: 'T1 2024', ca: 9105, caAnPasse: 8864, croissanceOrganique: 3, cout: 5583, op: 1860, opAnPasse: 1692, carnet: 32012, guidance: g(2024, 38100, 38900), hesitation: true },
+  { date: '2024-07-25', trimestre: 'T2 2024', ca: 9577, caAnPasse: 9146, croissanceOrganique: 4, cout: 5856, op: 1978, opAnPasse: 1883, carnet: 32010, guidance: g(2024, 39100, 39700), hesitation: true },
+  { date: '2024-10-24', trimestre: 'T3 2024', ca: 9728, caAnPasse: 9212, croissanceOrganique: 3, cout: 5979, op: 1858, opAnPasse: 1926, carnet: 34337, guidance: g(2024, 38600, 38800), hesitation: true },
+  { date: '2025-02-06', trimestre: 'T4 2024', ca: 10088, caAnPasse: 9440, croissanceOrganique: 2, cout: 6418, op: 1745, opAnPasse: 1583, carnet: 35300, guidance: g(2025, 39600, 40600), hesitation: true },
+  { date: '2025-04-29', trimestre: 'T1 2025', ca: 9822, caAnPasse: 9105, croissanceOrganique: 4, cout: 6037, op: 1970, opAnPasse: 1860, carnet: 36097, guidance: g(2025, 39600, 40500) },
+  { date: '2025-07-24', trimestre: 'T2 2025', ca: 10352, caAnPasse: 9577, croissanceOrganique: 5, cout: 6329, op: 2114, opAnPasse: 1978, carnet: 36601, guidance: g(2025, 40800, 41300), hesitation: true },
+  // Scission de Solstice : fourchette publiée en baisse, fourchette rebasée en hausse → neutre.
+  { date: '2025-10-23', trimestre: 'T3 2025', ca: 10408, caAnPasse: 9728, croissanceOrganique: 6, cout: 6861, op: 1754, opAnPasse: 1858, carnet: 39087, guidance: g(2025, 40700, 40900), statut: 'maintenue', hesitation: true },
+  // « over $37 billion » : borne, non publié. 37 475 = 10-K du 17 février 2026, valeur précédente.
+  { date: '2026-01-29', trimestre: 'T4 2025', ca: 9758, caAnPasse: 9169, croissanceOrganique: 11, cout: 6288, op: 996, opAnPasse: 1521, carnet: 37475, carnetTardif: true, guidance: g(2026, 38800, 39800) },
+  { date: '2026-04-23', trimestre: 'T1 2026', ca: 9143, caAnPasse: 8925, croissanceOrganique: 2, cout: 5604, op: 1474, opAnPasse: 1721, carnet: 38262, guidance: g(2026, 38800, 39800) },
+  // Scission de Honeywell Aerospace : ventes rebasées en baisse, organique relevé → neutre.
+  { date: '2026-07-23', trimestre: 'T2 2026', ca: 9719, caAnPasse: 9322, croissanceOrganique: 4, cout: 6066, op: 1737, opAnPasse: 1843, carnet: 38008, guidance: g(2026, 19800, 20000), statut: 'maintenue', hesitation: true },
+  // Carnet du nouveau périmètre, sans précédent comparable imprimé : non publié sur la ligne.
+  { date: '2026-10-22', trimestre: 'T3 2026', ca: 4994, caAnPasse: 4929, croissanceOrganique: 7, cout: 2976, op: 740, opAnPasse: 413, carnet: 18798, carnetTardif: true, guidance: g(2026, 20000, 20100) },
+];
+
 // ── Séries ───────────────────────────────────────────────────────────────────
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -1258,6 +1344,14 @@ const LUES = [
     ca_these: { valeur: 'Chiffre d’affaires total, lu en croissance organique — aucun segment entièrement spatial', source: LHX_SRC['2026-10-29'] },
     indicateur_demande: { type: 'commandes', valeur: 'Commandes du trimestre (« orders »), imprimées au dixième de milliard', source: LHX_SRC['2024-04-25'] },
     publications: serie(LHX, LHX_SRC, { indicateurDemande: 'commandes' }),
+    evenements_commerciaux: [],
+  },
+  {
+    id: 'honeywell', nom: 'Honeywell', archetype: 'industriel',
+    recit: 'Spatial — équipements aéronautiques et spatiaux, automatisation industrielle',
+    ca_these: { valeur: 'Chiffre d’affaires total, lu en croissance organique — aucun segment entièrement spatial', source: HON_SRC['2026-10-22'] },
+    indicateur_demande: { type: 'carnet', valeur: 'Carnet de commandes (communiqué, ou obligations restantes du 10-Q du jour)', source: HON_SRC['2024-02-01'] },
+    publications: serie(HON, HON_SRC, { indicateurDemande: 'carnet', demiArrondiCarnet: 50 }),
     evenements_commerciaux: [],
   },
 ];
