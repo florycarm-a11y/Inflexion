@@ -3,7 +3,7 @@
   "protocole": "docs/tracker-univers-spatial.md",
   "methode_version": "1.3",
   "univers_total": 18,
-  "lues": 14,
+  "lues": 15,
   "publie": false,
   "societes": [
     {
@@ -355,6 +355,31 @@
       },
       "publications": 12,
       "fichier": "data/rejeu-spatial/honeywell.json"
+    },
+    {
+      "id": "lockheed-martin",
+      "nom": "Lockheed Martin",
+      "archetype": "industriel",
+      "recit": "Spatial — satellites, lanceurs et missiles stratégiques",
+      "ca_these": {
+        "valeur": "Ventes du segment « Space »",
+        "source": {
+          "type": "8-K",
+          "date": "2026-10-22",
+          "url": "https://www.sec.gov/Archives/edgar/data/936468/000162828026066780/ex991q32026.htm"
+        }
+      },
+      "indicateur_demande": {
+        "type": "carnet",
+        "valeur": "Carnet de commandes total",
+        "source": {
+          "type": "8-K",
+          "date": "2024-04-23",
+          "url": "https://www.sec.gov/Archives/edgar/data/936468/000093646824000050/ex991q12024.htm"
+        }
+      },
+      "publications": 11,
+      "fichier": "data/rejeu-spatial/lockheed-martin.json"
     }
   ]
 }

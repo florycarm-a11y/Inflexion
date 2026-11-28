@@ -1089,6 +1089,61 @@ const HON = [
   { date: '2026-10-22', trimestre: 'T3 2026', ca: 4994, caAnPasse: 4929, croissanceOrganique: 7, cout: 2976, op: 740, opAnPasse: 413, carnet: 18798, carnetTardif: true, guidance: g(2026, 20000, 20100) },
 ];
 
+// ═════════════════════════════════════════════════════════════════════════════
+// LOCKHEED MARTIN (LMT) — industriel
+//
+// ONZE LIGNES. Le communiqué du quatrième trimestre 2023 date du 23 janvier 2024 : HORS SÉRIE.
+//
+// CA DE LA THÈSE : LE SEGMENT « SPACE » (décision de Flo du 27 novembre 2026 : un segment est
+// retenu s'il est entièrement spatial). Ventes du segment, imprimées au million dans chaque
+// communiqué avec leur comparatif. Aucune croissance organique n'est publiée.
+// D2, D4 et le garde-fou restent sur les TOTAUX de la société (ambiguïté D1/D2 relevée le
+// 21 novembre 2026 : D1 dit « CA de la thèse », D2 « CA du trimestre ») : carnet total, ventes
+// totales, résultat d'exploitation consolidé (« Total consolidated operating profit », GAAP).
+//
+// INDICATEUR DE DEMANDE : le carnet total, imprimé au million à chaque communiqué.
+// D3 : prévision annuelle de ventes, ancienne fourchette imprimée à côté de la nouvelle.
+// « ~$71,250 » le 22 octobre 2024 : un point, au-dessus du milieu précédent (71 000) → relevée.
+//
+// D4 PORTE TROIS CHARGES SUR PROGRAMMES CLASSIFIÉS : T4 2024 (résultat d'exploitation de 696
+// contre 2 293) et T2 2025 (748 contre 2 148) en baisse, puis les mêmes trimestres servent de
+// comparatif un an plus tard et D4 repart en hausse (T4 2025, T2 2026). Lu tel que les
+// communiqués l'impriment ; même mécanisme que le comparatif exceptionnel de RTX.
+//
+// Montants en MILLIONS de dollars. Coût des ventes = ventes − « Gross profit » imprimé.
+// Extracteur : scripts/rejeu/lmt.py.
+// ═════════════════════════════════════════════════════════════════════════════
+
+const LMT_SRC = {
+  '2024-01-23': src('8-K', '2024-01-23', `${ARCH}/936468/000093646824000006/ex991q42023.htm`),
+  '2024-04-23': src('8-K', '2024-04-23', `${ARCH}/936468/000093646824000050/ex991q12024.htm`),
+  '2024-07-23': src('8-K', '2024-07-23', `${ARCH}/936468/000093646824000093/ex991q22024.htm`),
+  '2024-10-22': src('8-K', '2024-10-22', `${ARCH}/936468/000093646824000107/ex991q32024.htm`),
+  '2025-01-28': src('8-K', '2025-01-28', `${ARCH}/936468/000093646825000006/ex991q42024.htm`),
+  '2025-04-22': src('8-K', '2025-04-22', `${ARCH}/936468/000093646825000031/ex991q12025.htm`),
+  '2025-07-22': src('8-K', '2025-07-22', `${ARCH}/936468/000162828025035502/ex991q22025.htm`),
+  '2025-10-21': src('8-K', '2025-10-21', `${ARCH}/936468/000162828025045582/ex991q32025.htm`),
+  '2026-01-29': src('8-K', '2026-01-29', `${ARCH}/936468/000162828026003970/ex991q42025.htm`),
+  '2026-04-23': src('8-K', '2026-04-23', `${ARCH}/936468/000162828026026683/ex991q12026.htm`),
+  '2026-07-23': src('8-K', '2026-07-23', `${ARCH}/936468/000162828026049277/ex991q22026.htm`),
+  '2026-10-22': src('8-K', '2026-10-22', `${ARCH}/936468/000162828026066780/ex991q32026.htm`),
+};
+
+const LMT = [
+  { date: '2024-01-23', trimestre: 'T4 2023', caThese: 3379, caTheseAnPasse: 3266, ca: 18874, caAnPasse: 18991, cout: 18874 - 2295, op: 2293, opAnPasse: 2293, carnet: 160567, guidance: g(2024, 68500, 70000), horsSerie: true },
+  { date: '2024-04-23', trimestre: 'T1 2024', caThese: 3269, caTheseAnPasse: 2959, ca: 17195, caAnPasse: 15126, cout: 17195 - 1993, op: 2029, opAnPasse: 2037, carnet: 159368, guidance: g(2024, 68500, 70000) },
+  { date: '2024-07-23', trimestre: 'T2 2024', caThese: 3195, caTheseAnPasse: 3166, ca: 18122, caAnPasse: 16693, cout: 18122 - 2130, op: 2148, opAnPasse: 2135, carnet: 158342, guidance: g(2024, 70500, 71500) },
+  { date: '2024-10-22', trimestre: 'T3 2024', caThese: 3075, caTheseAnPasse: 3101, ca: 17104, caAnPasse: 16878, cout: 17104 - 2117, op: 2140, opAnPasse: 2042, carnet: 165693, guidance: g(2024, 71250, 71250) },
+  { date: '2025-01-28', trimestre: 'T4 2024', caThese: 2940, caTheseAnPasse: 3379, ca: 18622, caAnPasse: 18874, cout: 18622 - 690, op: 696, opAnPasse: 2293, carnet: 176040, guidance: g(2025, 73750, 74750) },
+  { date: '2025-04-22', trimestre: 'T1 2025', caThese: 3205, caTheseAnPasse: 3269, ca: 17963, caAnPasse: 17195, cout: 17963 - 2323, op: 2372, opAnPasse: 2029, carnet: 172974, guidance: g(2025, 73750, 74750) },
+  { date: '2025-07-22', trimestre: 'T2 2025', caThese: 3307, caTheseAnPasse: 3195, ca: 18155, caAnPasse: 18122, cout: 18155 - 734, op: 748, opAnPasse: 2148, carnet: 166530, guidance: g(2025, 73750, 74750) },
+  { date: '2025-10-21', trimestre: 'T3 2025', caThese: 3356, caTheseAnPasse: 3075, ca: 18609, caAnPasse: 17104, cout: 18609 - 2240, op: 2280, opAnPasse: 2140, carnet: 179071, guidance: g(2025, 74250, 74750) },
+  { date: '2026-01-29', trimestre: 'T4 2025', caThese: 3161, caTheseAnPasse: 2940, ca: 20321, caAnPasse: 18622, cout: 20321 - 2322, op: 2331, opAnPasse: 696, carnet: 193622, guidance: g(2026, 77500, 80000) },
+  { date: '2026-04-23', trimestre: 'T1 2026', caThese: 3428, caTheseAnPasse: 3205, ca: 18021, caAnPasse: 17963, cout: 18021 - 2078, op: 2063, opAnPasse: 2372, carnet: 186427, guidance: g(2026, 77500, 80000) },
+  { date: '2026-07-23', trimestre: 'T2 2026', caThese: 3496, caTheseAnPasse: 3307, ca: 20063, caAnPasse: 18155, cout: 20063 - 2446, op: 2479, opAnPasse: 748, carnet: 230416, guidance: g(2026, 79750, 81750) },
+  { date: '2026-10-22', trimestre: 'T3 2026', caThese: 3485, caTheseAnPasse: 3356, ca: 20711, caAnPasse: 18609, cout: 20711 - 2436, op: 2443, opAnPasse: 2280, carnet: 291984, guidance: g(2026, 80000, 82000) },
+];
+
 // ── Séries ───────────────────────────────────────────────────────────────────
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -1352,6 +1407,14 @@ const LUES = [
     ca_these: { valeur: 'Chiffre d’affaires total, lu en croissance organique — aucun segment entièrement spatial', source: HON_SRC['2026-10-22'] },
     indicateur_demande: { type: 'carnet', valeur: 'Carnet de commandes (communiqué, ou obligations restantes du 10-Q du jour)', source: HON_SRC['2024-02-01'] },
     publications: serie(HON, HON_SRC, { indicateurDemande: 'carnet', demiArrondiCarnet: 50 }),
+    evenements_commerciaux: [],
+  },
+  {
+    id: 'lockheed-martin', nom: 'Lockheed Martin', archetype: 'industriel',
+    recit: 'Spatial — satellites, lanceurs et missiles stratégiques',
+    ca_these: { valeur: 'Ventes du segment « Space »', source: LMT_SRC['2026-10-22'] },
+    indicateur_demande: { type: 'carnet', valeur: 'Carnet de commandes total', source: LMT_SRC['2024-04-23'] },
+    publications: serie(LMT, LMT_SRC, { caThese: true, indicateurDemande: 'carnet' }),
     evenements_commerciaux: [],
   },
 ];

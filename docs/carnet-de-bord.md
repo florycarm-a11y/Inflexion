@@ -18,7 +18,7 @@ Entrées **les plus récentes en premier**. Titre = dates réelles de la session
 
 ---
 
-## 2026-11-27 → 2026-11-28 — Rejeu spatial repris : Comcast, L3Harris, Honeywell (14 sociétés sur 18)
+## 2026-11-27 → 2026-11-28 — Rejeu spatial repris : Comcast, L3Harris, Honeywell, Lockheed Martin (15 sociétés sur 18)
 
 **Branche `feat/rejeu-spatial-lot4`, depuis `main` (`70faa381`), NON POUSSÉE.** Worktree : `.claude/worktrees/rejeu-lot4`. La couche « lecture de marché » est dans `main` depuis le 27 novembre (PR #169, fusionnée par Flo) ; sa collecte quotidienne tourne.
 
@@ -64,9 +64,15 @@ Prise **avant toute lecture** des cinq sociétés : un segment n'est retenu comm
 - **Piège** : le fait XBRL `OperatingIncomeLoss` du 10-Q de Honeywell est le profit des SEGMENTS (2 021 contre 1 860 de résultat d'exploitation GAAP au T1 2024). Le résultat d'exploitation se lit dans le tableau de rapprochement du communiqué.
 - **Sept 8-K rubrique 2.02 ne sont pas des publications de résultats** : la liste des dépôts se contrôle dans les deux sens, en trop comme en moins.
 
+### Lockheed Martin — industriel, 11 lignes : Signaux faibles (2024-07-23, 2024-10-22), Bascule (2025-10-21)
+
+- **Première société lue sur un segment** : D1 sur les ventes du segment « Space », D2, D4 et le garde-fou sur les totaux (carnet total, résultat d'exploitation consolidé). Tout est imprimé au million ; aucune hésitation sur la série.
+- **Constat pour le bilan** : trois charges sur programmes classifiés (T4 2024, T2 2025) font baisser D4, puis la font remonter un an plus tard quand ces trimestres servent de comparatif. Même mécanisme que chez RTX ; ici il ne décide d'aucune alerte (la Bascule du 21 octobre 2025 a D4 stable).
+- Extracteur : `scripts/rejeu/lmt.py`. Les libellés changent en 2025 (« Net sales » devient « Sales ») : s'ancrer sur « Total … sales », « Gross profit », « Total consolidated operating profit », « Total backlog ».
+
 ### Reste à lire
 
-**3 sociétés** : Lockheed Martin (segment « Space »), Northrop Grumman (segment « Space Systems »), Boeing (total). Extracteur de Comcast : `scripts/rejeu/cmcsa.py` ; L3Harris a été relevée par une sonde de bac à sable, non conservée (comptes, tableau « Organic Revenue », phrase « Orders of », cellule de prévision).
+**2 sociétés** : Northrop Grumman (segment « Space Systems »), Boeing (total). Extracteur de Comcast : `scripts/rejeu/cmcsa.py` ; L3Harris a été relevée par une sonde de bac à sable, non conservée (comptes, tableau « Organic Revenue », phrase « Orders of », cellule de prévision).
 
 ---
 
