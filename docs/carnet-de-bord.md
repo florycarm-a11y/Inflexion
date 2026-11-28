@@ -18,7 +18,7 @@ Entrées **les plus récentes en premier**. Titre = dates réelles de la session
 
 ---
 
-## 2026-11-27 → 2026-11-28 — Rejeu spatial repris : Comcast, L3Harris, Honeywell, Lockheed Martin (15 sociétés sur 18)
+## 2026-11-27 → 2026-11-28 — Rejeu spatial repris : Comcast, L3Harris, Honeywell, Lockheed Martin, Northrop Grumman (16 sociétés sur 18)
 
 **Branche `feat/rejeu-spatial-lot4`, depuis `main` (`70faa381`), NON POUSSÉE.** Worktree : `.claude/worktrees/rejeu-lot4`. La couche « lecture de marché » est dans `main` depuis le 27 novembre (PR #169, fusionnée par Flo) ; sa collecte quotidienne tourne.
 
@@ -70,9 +70,17 @@ Prise **avant toute lecture** des cinq sociétés : un segment n'est retenu comm
 - **Constat pour le bilan** : trois charges sur programmes classifiés (T4 2024, T2 2025) font baisser D4, puis la font remonter un an plus tard quand ces trimestres servent de comparatif. Même mécanisme que chez RTX ; ici il ne décide d'aucune alerte (la Bascule du 21 octobre 2025 a D4 stable).
 - Extracteur : `scripts/rejeu/lmt.py`. Les libellés changent en 2025 (« Net sales » devient « Sales ») : s'ancrer sur « Total … sales », « Gross profit », « Total consolidated operating profit », « Total backlog ».
 
+### Northrop Grumman — industriel, 11 lignes : Signaux faibles (2024-07-25, 2025-10-21), Bascule (2026-01-27)
+
+- D1 sur les ventes du segment « Space Systems », avec le comparatif que chaque communiqué retraite lui-même (deux redécoupages de segments dans la série). D2, D4 et garde-fou sur les totaux.
+- **Coût des ventes des quatrièmes trimestres dérivé** (exercice moins neuf mois) : le communiqué annuel n'imprime que l'exercice. Dérivation vérifiée au million contre les ventes et le résultat d'exploitation du trimestre, qui sont imprimés. **La Bascule du 27 janvier 2026 tombe sur une de ces lignes** : sans la dérivation, la marge brute aurait été « non calculable » et la Bascule retenue. À dire au bilan.
+- **Le titre dit « raises guidance », la prévision principale baisse** (22 juillet et 21 octobre 2025) : le relèvement porte sur le résultat et la trésorerie, la fourchette de ventes est abaissée deux fois. §5 : la prévision principale est celle de chiffre d'affaires.
+- La croissance organique n'est imprimée que deux fois, pour la société entière : elle ne porte pas sur le chiffre d'affaires de la thèse (le segment) et ne sert pas à D1.
+- Extracteur : `scripts/rejeu/noc.py`.
+
 ### Reste à lire
 
-**2 sociétés** : Northrop Grumman (segment « Space Systems »), Boeing (total). Extracteur de Comcast : `scripts/rejeu/cmcsa.py` ; L3Harris a été relevée par une sonde de bac à sable, non conservée (comptes, tableau « Organic Revenue », phrase « Orders of », cellule de prévision).
+**1 société** : Boeing (total). Extracteur de Comcast : `scripts/rejeu/cmcsa.py` ; L3Harris a été relevée par une sonde de bac à sable, non conservée (comptes, tableau « Organic Revenue », phrase « Orders of », cellule de prévision).
 
 ---
 

@@ -3,7 +3,7 @@
   "protocole": "docs/tracker-univers-spatial.md",
   "methode_version": "1.3",
   "univers_total": 18,
-  "lues": 15,
+  "lues": 16,
   "publie": false,
   "societes": [
     {
@@ -380,6 +380,31 @@
       },
       "publications": 11,
       "fichier": "data/rejeu-spatial/lockheed-martin.json"
+    },
+    {
+      "id": "northrop-grumman",
+      "nom": "Northrop Grumman",
+      "archetype": "industriel",
+      "recit": "Spatial — satellites, lanceurs et propulsion",
+      "ca_these": {
+        "valeur": "Ventes du segment « Space Systems »",
+        "source": {
+          "type": "8-K",
+          "date": "2026-10-20",
+          "url": "https://www.sec.gov/Archives/edgar/data/1133421/000113342126000037/noc-09302026xearningsrelea.htm"
+        }
+      },
+      "indicateur_demande": {
+        "type": "carnet",
+        "valeur": "Carnet de commandes total",
+        "source": {
+          "type": "8-K",
+          "date": "2024-04-25",
+          "url": "https://www.sec.gov/Archives/edgar/data/1133421/000113342124000025/noc-03312024xearningsrelea.htm"
+        }
+      },
+      "publications": 11,
+      "fichier": "data/rejeu-spatial/northrop-grumman.json"
     }
   ]
 }

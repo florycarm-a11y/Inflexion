@@ -1144,6 +1144,68 @@ const LMT = [
   { date: '2026-10-22', trimestre: 'T3 2026', caThese: 3485, caTheseAnPasse: 3356, ca: 20711, caAnPasse: 18609, cout: 20711 - 2436, op: 2443, opAnPasse: 2280, carnet: 291984, guidance: g(2026, 80000, 82000) },
 ];
 
+// ═════════════════════════════════════════════════════════════════════════════
+// NORTHROP GRUMMAN (NOC) — industriel
+//
+// ONZE LIGNES. Le communiqué du quatrième trimestre 2023 date du 25 janvier 2024 : HORS SÉRIE.
+//
+// CA DE LA THÈSE : LE SEGMENT « SPACE SYSTEMS » (décision de Flo du 27 novembre 2026). Ventes du
+// segment et leur comparatif, tels que le communiqué du jour les imprime (précision 8) : la
+// société redécoupe ses segments deux fois dans la série, et chaque communiqué retraite son
+// propre comparatif (T4 2023 : 3 602 à l'origine, 3 098 comme comparatif un an plus tard).
+// Une croissance organique n'est imprimée que deux fois, pour la société entière ; elle ne porte
+// pas sur le chiffre d'affaires de la thèse et ne sert donc pas à D1.
+// D2, D4 et le garde-fou sur les TOTAUX : carnet total, ventes totales, résultat d'exploitation.
+//
+// QUATRIÈMES TRIMESTRES : le compte de résultat du communiqué annuel ne porte que l'exercice.
+// Ventes et résultat d'exploitation du trimestre sont imprimés dans le tableau des segments ;
+// le coût des ventes du trimestre ne l'est pas. Il est DÉRIVÉ (exercice moins neuf mois du
+// communiqué précédent), et la dérivation est vérifiée : la même soustraction redonne au million
+// les ventes et le résultat d'exploitation imprimés (T4 2024 : 10 686 et 1 089 ; T4 2025 : 11 712
+// et 1 271). C'est la condition tenue depuis EchoStar pour dériver.
+//
+// D3 : prévision annuelle de ventes, avec « Prior: » imprimé à chaque révision. Deux abaissements
+// en 2025 (42 000–42 500 → 42 050–42 250 → 41 700–41 900) : le milieu baisse deux fois, alors que
+// le titre annonce « raises 2025 guidance » — pour le résultat et la trésorerie, pas pour les
+// ventes, qui sont la prévision principale de §5.
+//
+// D4 : le T4 2023 porte la charge du B-21 (perte d'exploitation de 393), d'où une hausse au
+// T4 2024 par le seul comparatif ; le T2 2025 porte un gain de cession de 231.
+//
+// Montants en MILLIONS de dollars. Coût des ventes = coûts « Product » + « Service ».
+// Extracteur : scripts/rejeu/noc.py.
+// ═════════════════════════════════════════════════════════════════════════════
+
+const NOC_SRC = {
+  '2024-01-25': src('8-K', '2024-01-25', `${ARCH}/1133421/000113342124000004/noc-12312023xearningsreleaa.htm`),
+  '2024-04-25': src('8-K', '2024-04-25', `${ARCH}/1133421/000113342124000025/noc-03312024xearningsrelea.htm`),
+  '2024-07-25': src('8-K', '2024-07-25', `${ARCH}/1133421/000113342124000050/noc-06302024xearningsrelea.htm`),
+  '2024-10-24': src('8-K', '2024-10-24', `${ARCH}/1133421/000113342124000063/noc-09302024xearningsrelea.htm`),
+  '2025-01-30': src('8-K', '2025-01-30', `${ARCH}/1133421/000113342125000005/noc-12312024xearningsrelea.htm`),
+  '2025-04-22': src('8-K', '2025-04-22', `${ARCH}/1133421/000113342125000022/noc-03312025xearningsrelea.htm`),
+  '2025-07-22': src('8-K', '2025-07-22', `${ARCH}/1133421/000113342125000047/noc-06302025xearningsrelea.htm`),
+  '2025-10-21': src('8-K', '2025-10-21', `${ARCH}/1133421/000113342125000052/noc-09302025xearningsrelea.htm`),
+  '2026-01-27': src('8-K', '2026-01-27', `${ARCH}/1133421/000113342126000002/noc-12312025xearningsrelea.htm`),
+  '2026-04-21': src('8-K', '2026-04-21', `${ARCH}/1133421/000113342126000015/noc-03312026xearningsrelea.htm`),
+  '2026-07-21': src('8-K', '2026-07-21', `${ARCH}/1133421/000113342126000033/noc-06302026xearningsrelea.htm`),
+  '2026-10-20': src('8-K', '2026-10-20', `${ARCH}/1133421/000113342126000037/noc-09302026xearningsrelea.htm`),
+};
+
+const NOC = [
+  { date: '2024-01-25', trimestre: 'T4 2023', caThese: 3602, caTheseAnPasse: 3278, ca: 10638, caAnPasse: 10033, cout: null, op: -393, opAnPasse: null, carnet: 84230, guidance: g(2024, 40800, 41200), horsSerie: true },
+  { date: '2024-04-25', trimestre: 'T1 2024', caThese: 3655, caTheseAnPasse: 3350, ca: 10133, caAnPasse: 9301, cout: 6411 + 1589, op: 1071, opAnPasse: 947, carnet: 78920, guidance: g(2024, 40800, 41200) },
+  { date: '2024-07-25', trimestre: 'T2 2024', caThese: 3573, caTheseAnPasse: 3488, ca: 10218, caAnPasse: 9576, cout: 6388 + 1639, op: 1090, opAnPasse: 967, carnet: 83118, guidance: g(2024, 41000, 41400) },
+  { date: '2024-10-24', trimestre: 'T3 2024', caThese: 2870, caTheseAnPasse: 2953, ca: 9996, caAnPasse: 9775, cout: 6280 + 1610, op: 1120, opAnPasse: 1016, carnet: 84800, guidance: g(2024, 41000, 41400) },
+  { date: '2025-01-30', trimestre: 'T4 2024', caThese: 2710, caTheseAnPasse: 3098, ca: 10686, caAnPasse: 10638, cout: (26188 + 6483) - (19079 + 4838), op: 1089, opAnPasse: -393, carnet: 91468, guidance: g(2025, 42000, 42500) },
+  { date: '2025-04-22', trimestre: 'T1 2025', caThese: 2568, caTheseAnPasse: 3149, ca: 9468, caAnPasse: 10133, cout: 6366 + 1522, op: 573, opAnPasse: 1071, carnet: 92797, guidance: g(2025, 42000, 42500) },
+  { date: '2025-07-22', trimestre: 'T2 2025', caThese: 2646, caTheseAnPasse: 3002, ca: 10351, caAnPasse: 10218, cout: 6526 + 1615, op: 1425, opAnPasse: 1090, carnet: 89737, guidance: g(2025, 42050, 42250) },
+  { date: '2025-10-21', trimestre: 'T3 2025', caThese: 2698, caTheseAnPasse: 2870, ca: 10423, caAnPasse: 9996, cout: 6631 + 1565, op: 1242, opAnPasse: 1120, carnet: 91448, guidance: g(2025, 41700, 41900) },
+  { date: '2026-01-27', trimestre: 'T4 2025', caThese: 2859, caTheseAnPasse: 2710, ca: 11712, caAnPasse: 10686, cout: (27280 + 6361) - (19523 + 4702), op: 1271, opAnPasse: 1089, carnet: 95681, guidance: g(2026, 43500, 44000) },
+  { date: '2026-04-21', trimestre: 'T1 2026', caThese: 2480, caTheseAnPasse: 2568, ca: 9881, caAnPasse: 9468, cout: 6433 + 1488, op: 989, opAnPasse: 573, carnet: 95608, guidance: g(2026, 43500, 44000) },
+  { date: '2026-07-21', trimestre: 'T2 2026', caThese: 2753, caTheseAnPasse: 2646, ca: 10876, caAnPasse: 10351, cout: 7155 + 1600, op: 1096, opAnPasse: 1425, carnet: 104692, guidance: g(2026, 43750, 44250) },
+  { date: '2026-10-20', trimestre: 'T3 2026', caThese: 2749, caTheseAnPasse: 2698, ca: 11122, caAnPasse: 10423, cout: 7198 + 1572, op: 1269, opAnPasse: 1242, carnet: 109597, guidance: g(2026, 43750, 44250) },
+];
+
 // ── Séries ───────────────────────────────────────────────────────────────────
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -1415,6 +1477,14 @@ const LUES = [
     ca_these: { valeur: 'Ventes du segment « Space »', source: LMT_SRC['2026-10-22'] },
     indicateur_demande: { type: 'carnet', valeur: 'Carnet de commandes total', source: LMT_SRC['2024-04-23'] },
     publications: serie(LMT, LMT_SRC, { caThese: true, indicateurDemande: 'carnet' }),
+    evenements_commerciaux: [],
+  },
+  {
+    id: 'northrop-grumman', nom: 'Northrop Grumman', archetype: 'industriel',
+    recit: 'Spatial — satellites, lanceurs et propulsion',
+    ca_these: { valeur: 'Ventes du segment « Space Systems »', source: NOC_SRC['2026-10-20'] },
+    indicateur_demande: { type: 'carnet', valeur: 'Carnet de commandes total', source: NOC_SRC['2024-04-25'] },
+    publications: serie(NOC, NOC_SRC, { caThese: true, indicateurDemande: 'carnet' }),
     evenements_commerciaux: [],
   },
 ];
