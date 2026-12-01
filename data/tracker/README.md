@@ -18,6 +18,21 @@ La validation exécutable est dans [`tracker-modele.js`](../../tracker-modele.js
 | `<id>.json` | Un par société : ses publications et ses événements commerciaux. |
 | `_modele.json` | Gabarit d'un fichier société, vide et valide. Le préfixe `_` le sort du balayage des sociétés (même convention que `data/_meta.json`). |
 
+## La relecture du 1er décembre 2026
+
+Cinq fiches ont été relues avec les précisions 9 à 20 (partie A de la v1.4, validée par Flo) : Rocket Lab, IonQ, Vertiv, SentinelOne, Oklo. Chacune compte désormais **au moins huit publications** ; le catalogue en porte 52. Sept alertes changent de date ou apparaissent ; ce qui était affiché avant est dans [`_corrections.json`](_corrections.json), journal public repris sur chaque fiche, et dans `docs/tracker-v1.4-avant-apres.md`. **Le tableau et les paragraphes de la section suivante décrivent l'état du 21 novembre** : ils sont gardés comme trace.
+
+Deux champs facultatifs s'ajoutent à une publication :
+
+| Champ | Règle |
+|---|---|
+| `lecture_retrospective` | Jour `AAAA-MM-JJ` où la ligne a été relue après l'entrée de la société. Une alerte portée par la ligne s'affiche « date établie rétrospectivement le … » |
+| `remarques` | Tableau de `{ "texte": …, "source": {…} }` : ce que le lecteur doit savoir de la ligne (un sens qui tient à peu, une lecture retenue entre deux). Sans source, la remarque est invalide |
+
+Une troisième mention est **calculée, jamais saisie** (`basculeAuPlusTard` dans `tracker-modele.js`) : quand la première ligne d'une fiche a un solde positif, sa première Bascule s'affiche « au plus tard le … : régime peut-être ouvert avant le début de la fiche ».
+
+`_corrections.json` : `{ "corrections": [{ "date", "entreprise", "avant", "apres", "motif", "autre_lecture"? }] }`.
+
 ## La collecte du 21 novembre 2026
 
 Sept sociétés, sept thèmes, **35 publications** lues sur EDGAR. Les fichiers sont **engendrés** par [`scripts/tracker-collecte-2026-11-21.mjs`](../../scripts/tracker-collecte-2026-11-21.mjs), qui porte les montants bruts de chaque communiqué et calcule les sens devant vous : relancer le script reproduit les fichiers à l'identique (vérifié). Ne pas éditer les JSON à la main — corriger le script, puis le relancer.

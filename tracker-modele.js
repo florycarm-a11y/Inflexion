@@ -484,6 +484,20 @@ function validerPublication(p, c, erreurs) {
     exigerSource(d.source, cd + '.source', erreurs);
   });
 
+  // Deux champs facultatifs. `lecture_retrospective` : jour où la ligne a été relue après l'entrée
+  // de la société ; une alerte portée par cette ligne s'affiche « date établie rétrospectivement ».
+  // `remarques` : ce que le lecteur doit savoir de la ligne, chaque remarque avec sa source.
+  if ('lecture_retrospective' in p) exigerJour(p.lecture_retrospective, c + '.lecture_retrospective', erreurs);
+  if ('remarques' in p) {
+    if (!Array.isArray(p.remarques)) erreurs.push(c + '.remarques : tableau attendu');
+    else p.remarques.forEach(function (r, j) {
+      var cr = c + '.remarques[' + j + ']';
+      if (!r || typeof r !== 'object') { erreurs.push(cr + ' : objet {texte, source} attendu'); return; }
+      exigerChaine(r.texte, cr + '.texte', erreurs);
+      exigerSource(r.source, cr + '.source', erreurs);
+    });
+  }
+
   // Le solde et les alertes se calculent : les saisir serait les figer à la main.
   ['solde', 'alertes', 'score', 'phase'].forEach(function (interdit) {
     if (interdit in p) erreurs.push(c + '.' + interdit + ' : calculé, jamais saisi');
@@ -499,6 +513,51 @@ function validerEvenement(ev, c, erreurs) {
   if (!Number.isInteger(ev.barreau) || ev.barreau < 0 || ev.barreau > 5) {
     erreurs.push(c + '.barreau : entier de 0 à 5 attendu');
   }
+}
+
+// ── Mentions d'une alerte ─────────────────────────────────────────────────────
+// Deux réserves que la fiche doit écrire à côté d'une alerte. Elles ne changent ni le solde ni
+// l'alerte : ce sont des mentions d'affichage, calculées ici pour que la fiche et l'accueil
+// disent la même chose.
+
+var TRACKER_MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+
+/** « 2026-12-01 » → « 1er décembre 2026 ». */
+function jourEnClair(jour) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(jour);
+  if (!m) return String(jour);
+  var j = Number(m[3]);
+  return (j === 1 ? '1er' : String(j)) + ' ' + TRACKER_MOIS[Number(m[2]) - 1] + ' ' + m[1];
+}
+
+/**
+ * Rang de la première Bascule quand sa date n'est qu'une borne : la première ligne de la fiche a
+ * déjà un solde positif, donc un régime de bascule a pu s'ouvrir AVANT le début de la fiche — la
+ * première ligne n'émet jamais d'alerte (§6). Rend -1 si la réserve ne s'applique pas.
+ *
+ * Elle ne s'applique plus dès qu'un régime ouvert avant la fiche se serait de toute façon fermé
+ * avant cette Bascule : deux soldes de suite inférieurs ou égaux à zéro (§6), ou une Rechute.
+ */
+function basculeAuPlusTard(serie) {
+  if (!Array.isArray(serie) || !serie.length || serie[0].solde <= 0) return -1;
+  for (var i = 1; i < serie.length; i++) {
+    if (serie[i].alertes.indexOf('bascule') !== -1) return i;
+    if (serie[i].alertes.indexOf('rechute') !== -1) return -1;
+    if (serie[i].solde <= 0 && serie[i - 1].solde <= 0) return -1;
+  }
+  return -1;
+}
+
+/** Les mentions à écrire à côté de l'alerte `code` de la publication de rang `rang`. */
+function mentionsAlerte(publication, serie, rang, code) {
+  var mentions = [];
+  if (code === 'bascule' && basculeAuPlusTard(serie) === rang) {
+    mentions.push('au plus tard le ' + jourEnClair(publication.date) + ' : régime peut-être ouvert avant le début de la fiche');
+  }
+  if (publication.lecture_retrospective) {
+    mentions.push('date établie rétrospectivement le ' + jourEnClair(publication.lecture_retrospective));
+  }
+  return mentions;
 }
 
 // Export CommonJS pour les tests qui préfèrent require() ; le navigateur ignore la branche.
@@ -521,6 +580,9 @@ if (typeof module !== 'undefined' && module.exports) {
     soldeDe: soldeDe,
     moteurAlertes: moteurAlertes,
     moteurDepuisFichier: moteurDepuisFichier,
+    basculeAuPlusTard: basculeAuPlusTard,
+    mentionsAlerte: mentionsAlerte,
+    jourEnClair: jourEnClair,
     etatCatalogue: etatCatalogue,
     etatFiche: etatFiche,
     etatEvenements: etatEvenements,

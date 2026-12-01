@@ -1,6 +1,6 @@
 # Partie A de la v1.4 appliquée aux cinq fiches publiques — avant / après
 
-> **Aperçu du 1er décembre 2026. Rien n'est écrit dans `data/tracker/`.** Ce document attend la validation de Flo. Il se régénère par `node scripts/tracker-v14-apercu.mjs`, qui ne fait qu'afficher.
+> **Comparaison du 1er décembre 2026, validée par Flo le même jour : les cinq fiches sont écrites dans `data/tracker/`.** Ce document garde la trace de ce qui était affiché avant. Les fiches se régénèrent par `node scripts/tracker-collecte-2026-11-21.mjs`.
 >
 > Douze publications lues pour atteindre huit lignes par fiche : IonQ 2, Vertiv 3, SentinelOne 3, Oklo 4 — plus, pour chacune, le trimestre précédent comme point de comparaison, sans ligne. Rocket Lab reprend sa fiche de rejeu (douze publications). SentinelOne n'a pas encore publié son troisième trimestre fiscal 2027.
 
@@ -18,13 +18,15 @@ Sept alertes seraient datées par cette relecture et porteraient la mention « d
 
 **Lecture de marché.** La dernière alerte de chaque fiche reste de la même famille (Bascule pour quatre sociétés, aucune pour Oklo) : aucune étiquette ne change. Seule la note d'ancienneté change pour Rocket Lab, IonQ et Vertiv.
 
-## Cinq points de jugement, à trancher avant d'écrire
+## Les cinq points de jugement, tranchés par Flo
 
-1. **IonQ — quel indicateur de demande en 2024.** La fiche déclare les obligations de prestation restantes (RPO). Je les ai lues dans le rapport déposé le jour du communiqué (précision 13) : c'est ce qui rend D2 lisible sur six lignes au lieu d'une. Mais en 2024 IonQ publiait aussi ses commandes (« bookings » : 22,7 millions au quatrième trimestre), et les a abandonnées en 2025. Avec les commandes, D2 serait en hausse au T4 2024 puis muette ensuite : la Rechute du 7 mai 2025 tiendrait (solde −2 au lieu de −3), mais la Bascule resterait au 5 novembre 2025 au lieu du 6 août. J'ai gardé le RPO, indicateur fixé à l'entrée.
-2. **Oklo — barreau 3 au lieu de 2 (précision 16).** Un client a versé 25 millions de dollars en mars 2024 contre un droit de préemption et une remise sur l'électricité future ; le montant est au bilan de chaque rapport depuis. Je l'ai classé « prépaiement », barreau 3. Le barreau ne bouge pas dans la fenêtre : aucun sens ne change, seul le niveau affiché change.
-3. **Oklo — le jalon.** « 2027 » en novembre 2024. En mars 2025, le 10-K écrit « fin 2027 ou début 2028 » mais la lettre aux actionnaires du même jour écrit encore « fin 2027 » : deux lectures, donc « maintenue » avec le drapeau d'hésitation. En novembre 2025, « 2028 » seul : je l'ai lu comme un jalon repoussé, « abaissée ». Sans effet sur les alertes (solde −1).
-4. **SentinelOne — une Bascule qui tient à 0,17 point.** Au 12 mars 2025, D1 est en hausse parce que la croissance passe de 28,31 % à 29,48 %, soit 1,17 point pour un seuil d'un point. Calcul sur les montants, règle appliquée telle quelle. Sans cette hausse, pas de Bascule ce jour-là.
-5. **La première ligne d'une fiche n'émet jamais d'alerte.** Vertiv a un solde de +2 dès sa première ligne (12 février 2025) ; la Bascule ne part qu'au 30 juillet 2025. Remonter plus loin la déplacerait peut-être encore. C'est la limite de toute fenêtre, huit publications comprises.
+Règle commune : le texte de la méthode s'applique tel quel ; quand il ne tranche pas, la lecture la moins favorable à la société, et l'hésitation est écrite dans la fiche.
+
+1. **IonQ — obligations de prestation restantes.** Seul indicateur continu sur toute la fiche, lu dans le rapport déposé. L'autre lecture (les commandes, que la société a cessé de publier en 2025 : Bascule au 5 novembre 2025) est écrite au journal des corrections.
+2. **Oklo — barreau 2.** Le barreau 3 écrit « prépaiement » sous « accord définitif sous conditions » ; il ne couvre pas explicitement un versement fait au titre d'une lettre d'intention, sans engagement d'achat ferme. Le barreau reste à 2 ; l'ambiguïté est un candidat pour la v1.5.
+3. **Oklo — jalon « abaissé » deux fois**, en mars 2025 (la fourchette déborde sur 2028, avec le drapeau d'hésitation) et en novembre 2025. Solde de −1 les deux fois : aucune alerte.
+4. **SentinelOne — la Bascule du 12 mars 2025 est émise.** La fiche affiche les deux taux, 29,48 % et 28,31 %, calculés sur les montants déposés (225,521 sur 174,175 ; 210,648 sur 164,165), et la marge : 0,16 point au-delà du seuil (1,1648 point d'écart ; l'aperçu disait 0,17 pour avoir soustrait deux taux déjà arrondis). La même remarque s'écrit d'elle-même sur toute ligne dont D1 tient à moins d'un quart de point : deux autres lignes de la fiche, dont celle de la Bascule du 4 décembre 2025.
+5. **Première ligne — on s'en tient à huit publications.** Quand la première ligne a un solde positif, la première Bascule s'affiche « au plus tard le [date] : régime peut-être ouvert avant le début de la fiche ». Fiches publiques concernées : Rocket Lab, Vertiv, SentinelOne. Dans le rejeu spatial : Garmin, L3Harris, Planet Labs, Rocket Lab, RTX.
 
 ## Ce que la relecture a aussi vérifié
 
@@ -97,7 +99,7 @@ Sens : `+` hausse, `0` stable, `−` baisse, `·` non publié. ⚑ : drapeau d'h
 
 | Publication | Trimestre | Avant : D1 D2 D3 D4 | Solde | Alerte | Après : D1 D2 D3 D4 | Solde | Alerte | |
 |---|---|---|---:|---|---|---:|---|---|
-| 2025-03-24 | T4 2024 | — | — | — | 0 0 0 · | 0 | — ⚑ | ajoutée |
+| 2025-03-24 | T4 2024 | — | — | — | 0 0 − · | -1 | — ⚑ | ajoutée |
 | 2025-05-13 | T1 2025 | — | — | — | 0 0 0 · | 0 | — | ajoutée |
 | 2025-08-11 | T2 2025 | — | — | — | 0 0 0 · | 0 | — | ajoutée |
 | 2025-11-12 | T3 2025 | — | — | — | 0 0 − · | -1 | — | ajoutée |

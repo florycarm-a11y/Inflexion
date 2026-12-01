@@ -10,7 +10,19 @@
 
 **Le risque.** Choisir à la main un thème, c'est choisir un secteur dont on connaît déjà le parcours. La règle ci-dessous retire ce choix à Flo comme au lecteur.
 
-1. **La liste de départ.** Tous les fonds indiciels thématiques cotés aux États-Unis d'**une** source publique nommée au protocole, pris en entier. Un fonds n'est candidat que si sa composition est publiée dans un document daté (rapport N-PORT déposé à la SEC, ou composition archivée par l'émetteur).
+1. **La liste de départ.** Tous les fonds indiciels thématiques cotés aux États-Unis d'**une** source publique nommée au protocole, pris en entier — **y compris ceux qui ont fermé depuis**. Une liste des seuls fonds vivants écarterait justement les thèmes qui ont mal tourné, et viderait la strate « baisse ». Un fonds n'est candidat que si sa composition à la date se vérifie dans un document officiel daté.
+
+   **Trois sources possibles, à choisir par Flo.** Je les décris de mémoire, sans les avoir consultées : chacune est à vérifier avant d'être nommée au protocole.
+
+   | Source | Fonds fermés | Classement « thématique » | Composition à une date passée | Réserve |
+   |---|---|---|---|---|
+   | **A. La SEC seule** : la liste des séries de fonds enregistrées (EDGAR), filtrée par une règle de mots-clés sur le nom du fonds, écrite au protocole | Oui : une série liquidée reste dans EDGAR avec ses dépôts | Aucun classement officiel : c'est la règle de mots-clés qui le fait, et elle est grossière | Rapports N-PORT de chaque fonds, publics par trimestre | Gratuite et entièrement vérifiable, mais la règle de mots-clés devient un choix à part entière |
+   | **B. Un classement d'éditeur** (Morningstar, catégorie des fonds thématiques, fonds « obsolètes » compris) | Oui, selon l'éditeur | Fait par un tiers, avant et sans nous | N-PORT à la SEC, pour vérifier | Accès payant ; le classement peut avoir été révisé après coup |
+   | **C. Une base académique sans biais du survivant** (CRSP, fonds et ETF) | Oui : c'est sa raison d'être | Par objectif du fonds, moins fin qu'un classement thématique | N-PORT à la SEC, pour vérifier | Accès universitaire ; même besoin d'une règle pour isoler les thématiques |
+
+   Ma préférence va à **A** : tout y est public et rejouable par un tiers, ce qui est le critère de ce protocole. Son défaut (la règle de mots-clés) s'écrit et se publie ; celui de B et C (l'accès) ne se corrige pas.
+
+   Conséquence pour la date : les rapports N-PORT ne sont publics que pour la fin de chaque trimestre fiscal du fonds. La composition retenue est donc celle du **dernier rapport public dont la période s'achève au plus tard à la date candidate**.
 2. **Les dates candidates.** Le 31 janvier de chaque année, de 2020 à la dernière année qui laisse trente-six mois avant le jour de la mesure. Le fonds doit exister à cette date.
 3. **Deux strates de couples (thème, date).**
    - **Strate « baisse »** : les couples où le fonds a rendu moins de zéro sur les vingt-quatre mois qui suivent la date.
@@ -113,12 +125,24 @@ La société qui reçoit la Bascule n'est jamais dans son propre contrôle. Une 
 
 Plusieurs Bascules d'une même société ne sont pas indépendantes : Globalstar en compte deux dans les six succès du rejeu spatial. Le bilan porte donc une seconde mesure, **E₁**, calculée exactement comme E mais en ne gardant que la première Bascule mesurable de chaque société.
 
-> **À confirmer par Flo — la consigne reçue s'arrêtait à « Si elle contredit le ».** Je l'ai complétée ainsi, sans certitude que ce soit votre intention :
+> La règle :
 >
 > - E₁ ne peut jamais **améliorer** un verdict.
 > - **Si elle contredit le verdict principal, celui-ci devient « non concluant ».** Contredire veut dire : verdict principal favorable alors que E₁ ≤ 0 ; ou verdict principal défavorable alors que E₁ ≥ +20 points.
 > - Entre les deux, E₁ est publiée à côté de E, sans effet.
 > - Aucun effectif minimum propre : E₁ porte sur moins de cas que E, elle sert de garde-fou, pas de mesure.
+>
+> **Confirmé par Flo le 1er décembre 2026.**
+
+### Les Bascules « au plus tard »
+
+La première ligne d'une fiche n'émet jamais d'alerte. Quand elle a déjà un solde positif, un régime de bascule a pu s'ouvrir avant le début de la fiche : la première Bascule lue n'est alors qu'une borne, « au plus tard le [date] ». La réserve tombe si deux soldes de suite inférieurs ou égaux à zéro, ou une Rechute, précèdent cette Bascule — un régime ouvert avant se serait fermé.
+
+- Ces Bascules sont **signalées une à une dans le bilan**.
+- Elles comptent dans T et dans E, comme les autres.
+- Une **colonne secondaire** refait le calcul **sans elles**. Elle n'a pas d'effet sur le verdict.
+
+À titre d'ordre de grandeur, cinq des dix-huit fiches du rejeu spatial sont dans ce cas : Garmin, L3Harris, Planet Labs, Rocket Lab et RTX.
 
 ## 5. La seconde strate, facultative
 
@@ -130,8 +154,8 @@ La version de la méthode · la source de la liste des fonds, les dates candidat
 
 ## 7. Ce qui reste ouvert
 
-1. La fin de la consigne sur la colonne « première Bascule par société » (section 4).
-2. La source de la liste des fonds thématiques (section 0) : à nommer par Flo. Je n'en propose aucune ici, pour ne rien consulter avant que le protocole soit figé.
+1. La source de la liste des fonds thématiques (section 0) : trois sont proposées, à choisir par Flo, puis à vérifier.
+2. Si la source A est retenue : la règle de mots-clés, à écrire avant d'ouvrir la liste.
 3. L'ordre des opérations de la section 0 : les phrases de thèse ne peuvent être écrites qu'une fois les thèmes tirés, mais avant d'ouvrir la moindre composition.
 4. Un ou plusieurs lecteurs : le rejeu spatial n'en avait qu'un, et c'est une de ses sept limites.
 5. La source des cours, et la réserve sur les conditions d'utilisation du Nasdaq.

@@ -6,6 +6,10 @@
 > - **Toute alerte datée par cette relecture porte la mention « date établie rétrospectivement le [date] »**, et un journal public des corrections est tenu.
 > - **Partie B : inchangée.** Candidats pour une v1.5, rien n'est adopté.
 > - **Partie C : retenue pour le prochain protocole**, complétée dans `tracker-protocole-prochain-univers-proposition.md`.
+> - **Fiches écrites le 1er décembre 2026** sur `feat/tracker-v1.4-fiches` : avant/après dans `tracker-v1.4-avant-apres.md`, journal public dans `data/tracker/_corrections.json`.
+> - **Règle de lecture donnée par Flo** : le texte de la méthode s'applique tel quel ; quand il ne tranche pas, la lecture la moins favorable à la société, et l'hésitation est écrite dans la fiche.
+> - **Candidat v1.5 ajouté** : le barreau 3 de §8 écrit « prépaiement » sans dire s'il couvre un versement fait au titre d'une lettre d'intention, sans engagement d'achat ferme (Oklo, 25 millions de dollars). Tenu au barreau 2.
+> - **Mention « au plus tard »** : quand la première ligne d'une fiche a un solde positif, sa première Bascule s'affiche « au plus tard le [date] ». On ne remonte pas au-delà de huit publications.
 > - Le texte de `tracker-methode.md`, le moteur et les pages portent encore « v1.3 » : la transposition se fait avec l'application aux cinq fiches, pas avant, pour que le site n'annonce pas une version que ses fiches ne suivent pas encore.
 >
 > **Statut d'origine : proposée le 28 novembre 2026, non figée, non appliquée.** La seule source de vérité du calcul reste `tracker-methode.md`, v1.3 figée le 21 novembre 2026. Rien de ce document n'est dans le moteur, dans les fiches ni sur le site tant que Flo ne l'a pas validé, proposition par proposition.

@@ -63,7 +63,7 @@ Sondé sur les sept sociétés du tracker, et sur Eutelsat pour le cas non amér
 - **L'API Nasdaq flanche** : 4 appels sur 25 sans réponse le jour du sondage. Le collecteur réessaie trois fois, puis écrit n/d avec le motif.
 - **Cours non ajustés des dividendes**, et aucun contrôle de division du nominal : après un split, les performances à 6 et 12 mois seraient fausses jusqu'à ce que la source ajuste son historique.
 - **Chiffre d'affaires des douze derniers mois : dérivé, pas estimé.** Dernier exercice + cumul en cours − même cumul un an plus tôt ; les trois montants balisés sont conservés dans `detail`. S'il en manque un, n/d.
-- **Une alerte ancienne est croisée avec le marché d'aujourd'hui.** La Bascule de Rocket Lab date d'août 2025 : la page le signale, sans changer l'étiquette.
+- **Une alerte ancienne est croisée avec le marché d'aujourd'hui.** La Bascule de Rocket Lab date de mai 2024 (août 2025 avant la relecture du 1er décembre 2026) : la page le signale, sans changer l'étiquette.
 
 ## La grille
 

@@ -414,7 +414,7 @@ const publications=f.publications.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.
 let serie
 try{serie=TK.moteurDepuisFichier(e,f)}catch(_){continue}
 serie.forEach((r,i)=>{
-for(const code of r.alertes)sorties.push({id:e.id,nom:e.nom,date:publications[i].date,trimestre:publications[i].trimestre,code,solde:r.solde})
+for(const code of r.alertes)sorties.push({id:e.id,nom:e.nom,date:publications[i].date,trimestre:publications[i].trimestre,code,solde:r.solde,mentions:TK.mentionsAlerte(publications[i],serie,i,code)})
 })
 }
 return sorties.sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0)
@@ -430,7 +430,8 @@ return h('div',{className:'tk',style:{maxWidth:'none',padding:0}},
     h('a',{className:'tk-lien tk-barreau-libelle',href:'entreprise.html?id='+encodeURIComponent(a.id)},a.nom),
     h('span',null,a.trimestre),
     h('span',{className:'tk-donnee'},a.date),
-    h('span',{className:'tk-donnee'},'solde '+(a.solde>0?'+'+a.solde:a.solde<0?'−'+(-a.solde):'0'))
+    h('span',{className:'tk-donnee'},'solde '+(a.solde>0?'+'+a.solde:a.solde<0?'−'+(-a.solde):'0')),
+    ...a.mentions.map((m,j)=>h('span',{key:'m'+j,className:'tk-mention',style:{flexBasis:'100%'}},m))
    )
   )):
   h('div',{className:'tk-vide'},

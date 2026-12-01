@@ -78,11 +78,18 @@ const CENTRUS = [
 // ─────────────────────────────────────────────────────────────────────────────
 // ROCKET LAB (RKLB) — spatial — industriel
 // CA de la thèse : chiffre d'affaires total. Ne guide qu'un trimestre : §5, règle du trimestre seul.
-// Le carnet n'apparaît dans les communiqués qu'à partir du T4 2025 : D2 muet avant.
-// Montants en milliers de dollars ; carnet en milliers.
+// Carnet : obligations restantes du rapport déposé le jour du communiqué (précision 13). Seul le
+// 10-K de 2023 est tardif (28 février 2024, un jour après) : précédent seulement (précision 4).
+// Fiche relue le 1er décembre 2026 sur douze publications : c'est la lecture du rejeu spatial.
+// Montants en milliers de dollars.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const RKLB_SRC = {
+  '2023-11-08': src('8-K', '2023-11-08', `${ARCH}/1819994/000095017023061155/rklb-ex99_1.htm`),
+  '2024-02-27': src('8-K', '2024-02-27', `${ARCH}/1819994/000095017024021114/rklb-ex99_1.htm`),
+  '2024-05-06': src('8-K', '2024-05-06', `${ARCH}/1819994/000095017024053620/rklb-ex99_1.htm`),
+  '2024-08-08': src('8-K', '2024-08-08', `${ARCH}/1819994/000095017024094034/rklb-ex99_1.htm`),
+  '2024-11-12': src('8-K', '2024-11-12', `${ARCH}/1819994/000095017024125448/rklb-ex99_1.htm`),
   '2025-02-27': src('8-K', '2025-02-27', `${ARCH}/1819994/000162828025008658/rklb-ex99_1.htm`),
   '2025-05-08': src('8-K', '2025-05-08', `${ARCH}/1819994/000162828025023816/rklb-05082025ex991.htm`),
   '2025-08-07': src('8-K', '2025-08-07', `${ARCH}/1819994/000162828025038900/rklb-08072025ex991.htm`),
@@ -93,24 +100,33 @@ const RKLB_SRC = {
   '2026-11-09': src('8-K', '2026-11-09', `${ARCH}/1819994/000181999426000073/rklb-11092026ex991.htm`),
 };
 
+// carnet : obligations restantes du rapport déposé le jour du communiqué.
 const RKLB = [
-  { date: '2025-02-27', trimestre: 'T4 2024', ca: 132388, caAnPasse: 59991, cout: 95571, op: -51549, opAnPasse: -47883, carnet: null, guidanceT: [117000, 123000], horsSerie: true },
-  { date: '2025-05-08', trimestre: 'T1 2025', ca: 122569, caAnPasse: 92767, cout: 87322, op: -59188, opAnPasse: -43079, carnet: null, guidanceT: [130000, 140000] },
-  { date: '2025-08-07', trimestre: 'T2 2025', ca: 144498, caAnPasse: 106251, cout: 98110, op: -59639, opAnPasse: -43274, carnet: null, guidanceT: [145000, 155000] },
-  { date: '2025-11-10', trimestre: 'T3 2025', ca: 155080, caAnPasse: 104808, cout: 97766, op: -58969, opAnPasse: -51899, carnet: null, guidanceT: [170000, 180000] },
-  { date: '2026-02-26', trimestre: 'T4 2025', ca: 179652, caAnPasse: 132388, cout: 111420, op: -51042, opAnPasse: -51549, carnet: 1850000, guidanceT: [185000, 200000] },
-  { date: '2026-05-07', trimestre: 'T1 2026', ca: 200348, caAnPasse: 122569, cout: 123855, op: -55969, opAnPasse: -59188, carnet: 2200000, guidanceT: [225000, 240000] },
-  { date: '2026-08-10', trimestre: 'T2 2026', ca: 234066, caAnPasse: 144498, cout: 149490, op: -57514, opAnPasse: -59639, carnet: 2360000, guidanceT: [250000, 265000] },
-  { date: '2026-11-09', trimestre: 'T3 2026', ca: 267834, caAnPasse: 155080, cout: 177763, op: -79189, opAnPasse: -58969, carnet: 3570000, guidanceT: [270000, 290000] },
+  { date: '2023-11-08', trimestre: 'T3 2023', ca: 67661, caAnPasse: 63057, cout: 52694, op: -38859, opAnPasse: -32002, carnet: 582442, guidanceT: [65000, 69000], horsSerie: true },
+  // 10-K déposé le 28 février 2024, un jour après : non publié sur la ligne (précision 4).
+  { date: '2024-02-27', retro: true, trimestre: 'T4 2023', ca: 59991, caAnPasse: 51762, cout: 44499, op: -47883, opAnPasse: -37223, carnet: 1046126, carnetTardif: true, guidanceT: [92000, 98000] },
+  { date: '2024-05-06', retro: true, trimestre: 'T1 2024', ca: 92767, caAnPasse: 54895, cout: 68593, op: -43079, opAnPasse: -46017, carnet: 1015339, guidanceT: [105000, 110000] },
+  { date: '2024-08-08', retro: true, trimestre: 'T2 2024', ca: 106251, caAnPasse: 62045, cout: 79089, op: -43274, opAnPasse: -45159, carnet: 1066627, guidanceT: [100000, 105000] },
+  { date: '2024-11-12', retro: true, trimestre: 'T3 2024', ca: 104808, caAnPasse: 67661, cout: 76812, op: -51899, opAnPasse: -38859, carnet: 1047555, guidanceT: [125000, 135000] },
+  { date: '2025-02-27', retro: true, trimestre: 'T4 2024', ca: 132388, caAnPasse: 59991, cout: 95571, op: -51549, opAnPasse: -47883, carnet: 1067037, guidanceT: [117000, 123000] },
+  { date: '2025-05-08', trimestre: 'T1 2025', ca: 122569, caAnPasse: 92767, cout: 87322, op: -59188, opAnPasse: -43079, carnet: 1066946, guidanceT: [130000, 140000] },
+  { date: '2025-08-07', trimestre: 'T2 2025', ca: 144498, caAnPasse: 106251, cout: 98110, op: -59639, opAnPasse: -43274, carnet: 995410, guidanceT: [145000, 155000] },
+  { date: '2025-11-10', trimestre: 'T3 2025', ca: 155080, caAnPasse: 104808, cout: 97766, op: -58969, opAnPasse: -51899, carnet: 1095977, guidanceT: [170000, 180000] },
+  { date: '2026-02-26', trimestre: 'T4 2025', ca: 179652, caAnPasse: 132388, cout: 111420, op: -51042, opAnPasse: -51549, carnet: 1847322, guidanceT: [185000, 200000] },
+  { date: '2026-05-07', trimestre: 'T1 2026', ca: 200348, caAnPasse: 122569, cout: 123855, op: -55969, opAnPasse: -59188, carnet: 2219756, guidanceT: [225000, 240000] },
+  { date: '2026-08-10', trimestre: 'T2 2026', ca: 234066, caAnPasse: 144498, cout: 149490, op: -57514, opAnPasse: -59639, carnet: 2355949, guidanceT: [250000, 265000] },
+  { date: '2026-11-09', trimestre: 'T3 2026', ca: 267834, caAnPasse: 155080, cout: 177763, op: -79189, opAnPasse: -58969, carnet: 3572965, guidanceT: [270000, 290000] },
 ];
 
-// ─────────────────────────────────────────────────────────────────────────────
-// IONQ (IONQ) — quantique — industriel
-// Indicateur de demande : obligations de prestation restantes (RPO), publiées de façon
-// irrégulière — d'où des D2 non publiés. Montants en milliers de dollars.
-// ─────────────────────────────────────────────────────────────────────────────
+// Lignes marquées `retro` : relues le 1er décembre 2026 (v1.4, partie A), après l'entrée des
+// sociétés au tracker. Une alerte qu'elles portent s'affiche « date établie rétrospectivement ».
 
+// ── IONQ — montants en milliers. carnet : obligations de prestation restantes (RPO). ──────────
+// RPO lu dans le rapport déposé le jour du communiqué (précision 13) : 10-Q des 6 novembre 2024,
+// 7 mai, 6 août et 5 novembre 2025, 10-K des 26 février 2025 et 25 février 2026.
+// 2026-08-05 : 10-Q déposé le 10 août, cinq jours après — non publié sur la ligne, précédent ensuite.
 const IONQ_SRC = {
+  '2025-02-26': src('8-K', '2025-02-26', `${ARCH}/1824920/000095017025027713/ionq-ex99_1.htm`),
   '2025-05-07': src('8-K', '2025-05-07', `${ARCH}/1824920/000095017025065685/ionq-ex99_1.htm`),
   '2025-08-06': src('8-K', '2025-08-06', `${ARCH}/1824920/000095017025104021/ionq-ex99_1.htm`),
   '2025-11-05': src('8-K', '2025-11-05', `${ARCH}/1824920/000119312525266878/ionq-ex99_1.htm`),
@@ -119,25 +135,28 @@ const IONQ_SRC = {
   '2026-08-05': src('8-K', '2026-08-05', `${ARCH}/1824920/000119312526335040/ionq-ex99_1.htm`),
   '2026-11-05': src('8-K', '2026-11-05', `${ARCH}/1824920/000119312526449779/ionq-ex99_1.htm`),
 };
-
 const IONQ = [
-  { date: '2025-05-07', trimestre: 'T1 2025', ca: 7566, caAnPasse: 7582, cout: 4315, op: -75679, opAnPasse: -52876, carnet: null, guidance: g(2025, 75000, 95000), horsSerie: true },
-  { date: '2025-08-06', trimestre: 'T2 2025', ca: 20694, caAnPasse: 11381, cout: 8327, op: -160592, opAnPasse: -48941, carnet: null, guidance: g(2025, 82000, 100000) },
-  { date: '2025-11-05', trimestre: 'T3 2025', ca: 39866, caAnPasse: 12400, cout: 21253, op: -168813, opAnPasse: -53135, carnet: null, guidance: g(2025, 106000, 110000) },
-  { date: '2026-02-25', trimestre: 'T4 2025', ca: 61890, caAnPasse: 11710, cout: 43593, op: -228631, opAnPasse: -77503, carnet: null, guidance: g(2026, 225000, 245000) },
+  { date: '2024-11-06', trimestre: 'T3 2024', ca: 12400, caAnPasse: 6136, cout: 6515, op: -53135, opAnPasse: -42194, carnet: 110100, guidance: g(2024, 38500, 42500), horsSerie: true },
+  { date: '2025-02-26', retro: true, trimestre: 'T4 2024', ca: 11710, caAnPasse: 6106, cout: 5045, op: -77503, opAnPasse: -54448, carnet: 77200, guidance: g(2025, 75000, 95000) },
+  { date: '2025-05-07', retro: true, trimestre: 'T1 2025', ca: 7566, caAnPasse: 7582, cout: 4315, op: -75679, opAnPasse: -52876, carnet: 71900, guidance: g(2025, 75000, 95000) },
+  { date: '2025-08-06', retro: true, trimestre: 'T2 2025', ca: 20694, caAnPasse: 11381, cout: 8327, op: -160592, opAnPasse: -48941, carnet: 122300, guidance: g(2025, 82000, 100000) },
+  { date: '2025-11-05', trimestre: 'T3 2025', ca: 39866, caAnPasse: 12400, cout: 21253, op: -168813, opAnPasse: -53135, carnet: 141100, guidance: g(2025, 106000, 110000) },
+  { date: '2026-02-25', trimestre: 'T4 2025', ca: 61890, caAnPasse: 11710, cout: 43593, op: -228631, opAnPasse: -77503, carnet: 370000, guidance: g(2026, 225000, 245000) },
   { date: '2026-05-06', trimestre: 'T1 2026', ca: 64668, caAnPasse: 7566, cout: 49254, op: -271507, opAnPasse: -75679, carnet: 470000, guidance: g(2026, 260000, 270000) },
-  { date: '2026-08-05', trimestre: 'T2 2026', ca: 80050, caAnPasse: 20694, cout: 60110, op: -337243, opAnPasse: -160592, carnet: null, guidance: g(2026, 280000, 290000) },
+  { date: '2026-08-05', trimestre: 'T2 2026', ca: 80050, caAnPasse: 20694, cout: 60110, op: -337243, opAnPasse: -160592, carnet: 485000, carnetTardif: true, guidance: g(2026, 280000, 290000) },
   { date: '2026-11-05', trimestre: 'T3 2026', ca: 173831, caAnPasse: 39866, cout: 135804, op: -433075, opAnPasse: -168813, carnet: 1200000, guidance: g(2026, 505000, 515000) },
 ];
 
-// ─────────────────────────────────────────────────────────────────────────────
-// VERTIV (VRT) — refroidissement liquide et infrastructure de centre de données — industriel
-// Vertiv publie ses COMMANDES en pourcentage de croissance, jamais en montant, et son carnet
-// seulement par intermittence (ni dans les communiqués de 2026, ni dans les 10-Q du même jour) :
-// D2 reste muet dès que la variation du carnet n'est pas calculable. Montants en millions.
-// ─────────────────────────────────────────────────────────────────────────────
-
+// ── VERTIV — montants en millions. ───────────────────────────────────────────────────────────
+// organique : « Organic growth » du rapprochement imprimé (ligne Total, trois mois), rapporté au
+// chiffre d'affaires du même trimestre un an plus tôt (précision 10 : sur les montants).
+// carnet : 7 178,8 au 31 décembre 2024, lu dans le 10-K du 18 février 2025, six jours après le
+// communiqué — non publié sur la ligne, précédent pour la suivante. Ensuite arrondi au dixième
+// de milliard dans les communiqués (demi-arrondi : 50).
+const org = (croissanceOrganique, caAnPasse) => croissanceOrganique / caAnPasse * 100;
 const VRT_SRC = {
+  '2025-02-12': src('8-K', '2025-02-12', `${ARCH}/1674101/000162828025005006/exhibit991vrt02122025.htm`),
+  '2025-04-23': src('8-K', '2025-04-23', `${ARCH}/1674101/000162828025018915/q12025exhibit991vrt042325.htm`),
   '2025-07-30': src('8-K', '2025-07-30', `${ARCH}/1674101/000167410125000006/q22025exhibit991vrt7302025.htm`),
   '2025-10-22': src('8-K', '2025-10-22', `${ARCH}/1674101/000167410125000020/q32025exhibit991vrt10222025.htm`),
   '2026-02-11': src('8-K', '2026-02-11', `${ARCH}/1674101/000167410126000006/exhibit991vrt02112026.htm`),
@@ -145,25 +164,26 @@ const VRT_SRC = {
   '2026-07-29': src('8-K', '2026-07-29', `${ARCH}/1674101/000162828026050323/q22026exhibit991vrt07292026.htm`),
   '2026-10-28': src('8-K', '2026-10-28', `${ARCH}/1674101/000162828026067707/q32026exhibit991vrt10282026.htm`),
 };
-
 const VRT = [
-  { date: '2025-07-30', trimestre: 'T2 2025', ca: 2638.1, caAnPasse: 1952.8, cout: 1741.5, op: 442.4, opAnPasse: 336.0, carnet: 8500, guidance: g(2025, 9925, 10075), horsSerie: true },
-  { date: '2025-10-22', trimestre: 'T3 2025', ca: 2676, caAnPasse: 2073.5, cout: 1665.1, op: 517, opAnPasse: 371.6, carnet: 9500, guidance: g(2025, 10160, 10240) },
-  { date: '2026-02-11', trimestre: 'T4 2025', ca: 2880.0, caAnPasse: 2346.4, cout: 1758.6, op: 579.9, opAnPasse: 457.2, carnet: 15000, guidance: g(2026, 13250, 13750) },
-  { date: '2026-04-22', trimestre: 'T1 2026', ca: 2650, caAnPasse: 2036.0, cout: 1649.8, op: 440.1, opAnPasse: 290.7, carnet: null, guidance: g(2026, 13500, 14000) },
-  { date: '2026-07-29', trimestre: 'T2 2026', ca: 3274, caAnPasse: 2638, cout: 2039, op: 638, opAnPasse: 442, carnet: null, guidance: g(2026, 13800, 14200) },
-  { date: '2026-10-28', trimestre: 'T3 2026', ca: 4312.8, caAnPasse: 2675.8, cout: 2669.4, op: 983.8, opAnPasse: 516.7, carnet: null, guidance: g(2026, 14450, 14850) },
+  { date: '2024-10-23', trimestre: 'T3 2024', ca: 2073.5, caAnPasse: 1742.6, cout: 1317.1, op: 371.6, opAnPasse: 250.9, croissanceOrganique: org(335.1, 1742.6), carnet: null, guidance: g(2024, 7780, 7830), horsSerie: true },
+  { date: '2025-02-12', retro: true, trimestre: 'T4 2024', ca: 2346.4, caAnPasse: 1865.4, cout: 1476.2, op: 457.2, opAnPasse: 285.2, croissanceOrganique: org(505.2, 1865.4), carnet: 7178.8, carnetTardif: true, guidance: g(2025, 9125, 9275) },
+  { date: '2025-04-23', retro: true, trimestre: 'T1 2025', ca: 2036.0, caAnPasse: 1639.1, cout: 1349.5, op: 290.7, opAnPasse: 202.6, croissanceOrganique: org(414.3, 1639.1), carnet: 7900, guidance: g(2025, 9325, 9575) },
+  { date: '2025-07-30', retro: true, trimestre: 'T2 2025', ca: 2638.1, caAnPasse: 1952.8, cout: 1741.5, op: 442.4, opAnPasse: 336.0, croissanceOrganique: org(664.7, 1952.8), carnet: 8500, guidance: g(2025, 9925, 10075) },
+  { date: '2025-10-22', trimestre: 'T3 2025', ca: 2675.8, caAnPasse: 2073.5, cout: 1665.1, op: 516.7, opAnPasse: 371.6, croissanceOrganique: org(589.2, 2073.5), carnet: 9500, guidance: g(2025, 10160, 10240) },
+  { date: '2026-02-11', trimestre: 'T4 2025', ca: 2880.0, caAnPasse: 2346.4, cout: 1758.6, op: 579.9, opAnPasse: 457.2, croissanceOrganique: org(452.8, 2346.4), carnet: 15000, guidance: g(2026, 13250, 13750) },
+  { date: '2026-04-22', trimestre: 'T1 2026', ca: 2649.5, caAnPasse: 2036.0, cout: 1649.8, op: 440.1, opAnPasse: 290.7, croissanceOrganique: org(460.3, 2036.0), carnet: null, guidance: g(2026, 13500, 14000) },
+  { date: '2026-07-29', trimestre: 'T2 2026', ca: 3274.3, caAnPasse: 2638.1, cout: 2039.4, op: 637.9, opAnPasse: 442.4, croissanceOrganique: org(470.6, 2638.1), carnet: null, guidance: g(2026, 13800, 14200) },
+  { date: '2026-10-28', trimestre: 'T3 2026', ca: 4312.8, caAnPasse: 2675.8, cout: 2669.4, op: 983.8, opAnPasse: 516.7, croissanceOrganique: org(1471.0, 2675.8), carnet: null, guidance: g(2026, 14450, 14850) },
 ];
 
-// ─────────────────────────────────────────────────────────────────────────────
-// SENTINELONE (S) — cybersécurité — plateforme
-// Ni commandes ni carnet publiés : l'indicateur de demande est le NOMBRE DE CLIENTS à plus de
-// 100 000 $ d'ARR, dont la société imprime la croissance sur un an (§2, ordre de préférence).
-// Exercice fiscal décalé : l'exercice 2027 s'achève le 31 janvier 2027.
-// Montants en millions de dollars ; coût des ventes et résultat opérationnel en milliers.
-// ─────────────────────────────────────────────────────────────────────────────
-
+// ── SENTINELONE — montants en millions. ──────────────────────────────────────────────────────
+// croissanceClients : croissance des clients à plus de 100 000 $ d'ARR, telle qu'imprimée, arrondie
+// à l'unité. Le communiqué n'imprime pas le nombre de l'an passé : chaque ligne lit son propre
+// document (précision 8), donc le pourcentage. Précision 11 : un écart d'un point est indécidable
+// — le sens reste « stable » et la ligne porte le drapeau « hésitation ».
 const S_SRC = {
+  '2024-12-04': src('8-K', '2024-12-04', `${ARCH}/1583708/000158370824000123/sentineloneq325exhibit991.htm`),
+  '2025-03-12': src('8-K', '2025-03-12', `${ARCH}/1583708/000158370825000031/sentineloneq425exhibit991.htm`),
   '2025-05-28': src('8-K', '2025-05-28', `${ARCH}/1583708/000158370825000104/sentineloneq126exhibit991.htm`),
   '2025-08-28': src('8-K', '2025-08-28', `${ARCH}/1583708/000158370825000146/sentineloneq226exhibit991.htm`),
   '2025-12-04': src('8-K', '2025-12-04', `${ARCH}/1583708/000158370825000157/sentineloneq326exhibit991.htm`),
@@ -171,64 +191,96 @@ const S_SRC = {
   '2026-05-28': src('8-K', '2026-05-28', `${ARCH}/1583708/000158370826000039/sentineloneq127exhibit991.htm`),
   '2026-08-27': src('8-K', '2026-08-27', `${ARCH}/1583708/000158370826000052/sentineloneq227exhibit991.htm`),
 };
-
-// croissanceClients : croissance du nombre de clients à plus de 100 000 $ d'ARR, en %, telle qu'imprimée.
 const SENTINELONE = [
-  { date: '2025-05-28', trimestre: 'T1 FY2026', ca: 229.0, caAnPasse: 186.4, cout: null, op: null, opAnPasse: null, croissanceClients: 22, guidance: g(2026, 996, 1001), horsSerie: true },
-  { date: '2025-08-28', trimestre: 'T2 FY2026', ca: 242.2, caAnPasse: 198.9, cout: 60.474, op: -80.618, opAnPasse: -79.381, croissanceClients: 23, guidance: g(2026, 998, 1002) },
-  { date: '2025-12-04', trimestre: 'T3 FY2026', ca: 258.9, caAnPasse: 210.6, cout: 67.851, op: -73.311, opAnPasse: -89.120, croissanceClients: 20, guidance: g(2026, 1001, 1001) },
-  { date: '2026-03-12', trimestre: 'T4 FY2026', ca: 271.2, caAnPasse: 225.5, cout: 74.320, op: -79.897, opAnPasse: -80.258, croissanceClients: 18, guidance: g(2027, 1195, 1205) },
-  { date: '2026-05-28', trimestre: 'T1 FY2027', ca: 276.657, caAnPasse: 229.029, cout: 77.965, op: -79.718, opAnPasse: -87.483, croissanceClients: 17, guidance: g(2027, 1195, 1205) },
-  { date: '2026-08-27', trimestre: 'T2 FY2027', ca: 292.0, caAnPasse: 242.2, cout: 81.563, op: -90.761, opAnPasse: -80.618, croissanceClients: 13, guidance: g(2027, 1202, 1207) },
+  { date: '2024-08-27', trimestre: 'T2 FY2025', ca: 198.937, caAnPasse: 149.421, cout: 50.699, op: -79.381, opAnPasse: -100.357, croissanceClients: 24, guidance: g(2025, 815, 815), horsSerie: true },
+  { date: '2024-12-04', retro: true, trimestre: 'T3 FY2025', ca: 210.648, caAnPasse: 164.165, cout: 53.260, op: -89.120, opAnPasse: -81.468, croissanceClients: 24, guidance: g(2025, 818, 818) },
+  { date: '2025-03-12', retro: true, trimestre: 'T4 FY2025', ca: 225.521, caAnPasse: 174.175, cout: 57.010, op: -80.258, opAnPasse: -81.214, croissanceClients: 25, guidance: g(2026, 1007, 1012), hesitation: true },
+  { date: '2025-05-28', retro: true, trimestre: 'T1 FY2026', ca: 229.029, caAnPasse: 186.355, cout: 56.532, op: -87.483, opAnPasse: -80.600, croissanceClients: 22, guidance: g(2026, 996, 1001) },
+  { date: '2025-08-28', retro: true, trimestre: 'T2 FY2026', ca: 242.183, caAnPasse: 198.937, cout: 60.474, op: -80.618, opAnPasse: -79.381, croissanceClients: 23, guidance: g(2026, 998, 1002), hesitation: true },
+  { date: '2025-12-04', trimestre: 'T3 FY2026', ca: 258.913, caAnPasse: 210.648, cout: 67.851, op: -73.311, opAnPasse: -89.120, croissanceClients: 20, guidance: g(2026, 1001, 1001) },
+  { date: '2026-03-12', trimestre: 'T4 FY2026', ca: 271.153, caAnPasse: 225.521, cout: 74.320, op: -79.897, opAnPasse: -80.258, croissanceClients: 18, guidance: g(2027, 1195, 1205) },
+  { date: '2026-05-28', trimestre: 'T1 FY2027', ca: 276.657, caAnPasse: 229.029, cout: 77.965, op: -79.718, opAnPasse: -87.483, croissanceClients: 17, guidance: g(2027, 1195, 1205), hesitation: true },
+  { date: '2026-08-27', trimestre: 'T2 FY2027', ca: 291.981, caAnPasse: 242.183, cout: 81.563, op: -90.761, opAnPasse: -80.618, croissanceClients: 13, guidance: g(2027, 1202, 1207) },
 ];
 
-// ─────────────────────────────────────────────────────────────────────────────
-// OKLO (OKLO) — petits réacteurs — pré-revenus
-// Ne dépose plus de 8-K de résultats : la publication est le 10-Q (ou le 10-K) lui-même.
-// Barreau 2 : les accords clients (Switch, Meta) n'ont pas donné lieu à un 8-K rubrique 1.01
-// — les seuls 8-K 1.01 d'Oklo sont des accords de distribution d'actions — et §8 plafonne alors
-// au barreau 2. Montants en milliers de dollars ; `cout: undefined` = aucune ligne de coût des ventes.
-// ─────────────────────────────────────────────────────────────────────────────
-
+// ── OKLO — pré-revenus, montants en milliers. ────────────────────────────────────────────────
+// Barreau 2. Un client a versé 25 millions de dollars en mars 2024 contre un droit de préemption
+// sur 100 à 500 MWe et une remise sur l'électricité future, inscrits au bilan (« Right of first
+// refusal liability ») dans chaque rapport depuis. Le barreau 3 de §8 écrit « prépaiement » sous
+// le titre « accord définitif sous conditions » ; il ne dit pas s'il couvre un versement fait au
+// titre d'une lettre d'intention, sans engagement d'achat ferme. Le texte ne tranche pas : lecture
+// la moins favorable, barreau 2 (décision de Flo, 1er décembre 2026). Candidat pour une v1.5.
+// Jalon : « 2027 » (novembre 2024) ; « fin 2027 ou début 2028 » dans le 10-K de mars 2025, alors
+// que la lettre aux actionnaires du même jour écrit encore « fin 2027 » — la fourchette déborde
+// sur 2028 : « abaissée », avec le drapeau d'hésitation ; « 2028 » seul en novembre 2025 :
+// « abaissée ».
 const OKLO_SRC = {
+  '2025-03-24': src('10-K', '2025-03-24', `${ARCH}/1849056/000162828025014490/oklo-20241231.htm`),
+  '2025-05-13': src('10-Q', '2025-05-13', `${ARCH}/1849056/000162828025025166/oklo-20250331.htm`),
+  '2025-08-11': src('10-Q', '2025-08-11', `${ARCH}/1849056/000162828025039571/oklo-20250630.htm`),
   '2025-11-12': src('10-Q', '2025-11-12', `${ARCH}/1849056/000162828025051349/oklo-20250930.htm`),
   '2026-03-17': src('10-K', '2026-03-17', `${ARCH}/1849056/000162828026018698/oklo-20251231.htm`),
   '2026-05-12': src('10-Q', '2026-05-12', `${ARCH}/1849056/000162828026034095/oklo-20260331.htm`),
   '2026-08-07': src('10-Q', '2026-08-07', `${ARCH}/1849056/000162828026054571/oklo-20260630.htm`),
   '2026-11-06': src('10-Q', '2026-11-06', `${ARCH}/1849056/000162828026071319/oklo-20260930.htm`),
 };
-
 const OKLO = [
-  { date: '2025-11-12', trimestre: 'T3 2025', ca: 0, caAnPasse: 0, cout: undefined, op: -36300, opAnPasse: -12300, unites: 0, barreau: 2, jalon: 'maintenue', horsSerie: true },
+  { date: '2024-11-14', trimestre: 'T3 2024', ca: 0, caAnPasse: 0, cout: undefined, op: -12281, opAnPasse: -4664, unites: 0, barreau: 2, jalon: 'maintenue', horsSerie: true },
+  { date: '2025-03-24', retro: true, trimestre: 'T4 2024', ca: 0, caAnPasse: 0, cout: undefined, op: null, opAnPasse: null, unites: 0, barreau: 2, jalon: 'abaissee', hesitation: true, remarques: ['Jalon : le rapport annuel écrit « fin 2027 ou début 2028 », la lettre aux actionnaires du même jour « fin 2027 ». La fourchette déborde sur 2028 : lecture la moins favorable, « abaissée ».'] },
+  { date: '2025-05-13', retro: true, trimestre: 'T1 2025', ca: 0, caAnPasse: 0, cout: undefined, op: -17874, opAnPasse: -7370, unites: 0, barreau: 2, jalon: 'maintenue' },
+  { date: '2025-08-11', retro: true, trimestre: 'T2 2025', ca: 0, caAnPasse: 0, cout: undefined, op: -28015, opAnPasse: -17771, unites: 0, barreau: 2, jalon: 'maintenue' },
+  { date: '2025-11-12', retro: true, trimestre: 'T3 2025', ca: 0, caAnPasse: 0, cout: undefined, op: -36309, opAnPasse: -12282, unites: 0, barreau: 2, jalon: 'abaissee', remarques: ['Jalon : « 2028 », contre « fin 2027 ou début 2028 » à la publication précédente — repoussé.'] },
   { date: '2026-03-17', trimestre: 'T4 2025', ca: 0, caAnPasse: 0, cout: undefined, op: null, opAnPasse: null, unites: 0, barreau: 2, jalon: 'maintenue' },
   { date: '2026-05-12', trimestre: 'T1 2026', ca: 0, caAnPasse: 0, cout: undefined, op: -51200, opAnPasse: -17900, unites: 0, barreau: 2, jalon: 'maintenue' },
   { date: '2026-08-07', trimestre: 'T2 2026', ca: 1210, caAnPasse: 0, cout: 721, op: -73190, opAnPasse: -28015, unites: 0, barreau: 2, jalon: 'maintenue' },
-  // Le jalon « 2028 » n'a pas été retrouvé dans ce 10-Q alors qu'il figure dans les quatre
-  // publications précédentes : §3, entre deux lectures on retient la plus neutre (« maintenue »)
-  // et on inscrit l'hésitation au journal.
   { date: '2026-11-06', trimestre: 'T3 2026', ca: 1861, caAnPasse: 0, cout: 1089, op: -71017, opAnPasse: -36309, unites: 0, barreau: 2, jalon: 'maintenue', hesitation: true },
 ];
 
 // ── Construction des publications ────────────────────────────────────────────
 
+const RELECTURE = '2026-12-01'; // jour de la relecture v1.4 des cinq fiches
+
+/** Champs facultatifs d'une ligne : relecture rétrospective, remarques sourcées. */
+function completer(pub, l, source) {
+  if (l.retro) pub.lecture_retrospective = RELECTURE;
+  if (l.remarques) pub.remarques = l.remarques.map((texte) => ({ texte, source }));
+  return pub;
+}
+
+const pts = (n) => n.toFixed(2).replace('.', ',');
+
 /** Série d'un industriel ou d'une plateforme. indicateurDemande : §2, fixé à l'entrée. */
-function serie(lignes, sources, { caThese = false, indicateurDemande = 'carnet' }) {
+function serie(lignes, sources, { caThese = false, indicateurDemande = 'carnet', demiArrondiCarnet = 0 } = {}) {
   const out = [];
   let croissancePrecedente = null, carnetPrecedent = null, guidancePrecedente = null, clientsPrecedent = null;
   for (const l of lignes) {
-    const c = croissance(caThese ? l.caThese : l.ca, caThese ? l.caTheseAnPasse : l.caAnPasse);
-    const sensD1 = sensEcart(c, croissancePrecedente);
-    const sensD2 = sensDemandeEngagee(indicateurDemande, {
-      carnet: l.carnet, carnetPrecedent, ca: l.ca,
-      croissanceClients: l.croissanceClients, croissanceClientsPrecedente: clientsPrecedent,
-    });
-    const statut = statutPrevision(l, guidancePrecedente);
+    // Précision 10 : la croissance organique remplace la croissance publiée quand le communiqué
+    // l'imprime pour le chiffre d'affaires de la thèse.
+    const c = l.croissanceOrganique !== undefined
+      ? l.croissanceOrganique
+      : croissance(caThese ? l.caThese : l.ca, caThese ? l.caTheseAnPasse : l.caAnPasse);
     if (!l.horsSerie) {
-      out.push(publication({
+      const sensD1 = sensEcart(c, croissancePrecedente);
+      // Un sens de D1 obtenu à moins d'un quart de point du seuil est écrit sur la ligne, avec
+      // les deux taux : le lecteur doit voir qu'il tient à peu.
+      const ecart = c !== null && croissancePrecedente !== null ? Math.abs(c - croissancePrecedente) : null;
+      const remarques = (l.remarques || []).slice();
+      if (ecart !== null && sensD1 !== 'stable' && ecart - 1 < 0.25) {
+        remarques.push(`D1 : croissance de ${pts(c)} % contre ${pts(croissancePrecedente)} % à la publication précédente, soit ${pts(ecart)} point d’écart pour un seuil de 1 point : le sens tient à ${pts(ecart - 1)} point.`);
+      }
+      out.push(completer(publication({
         date: l.date, trimestre: l.trimestre, source: sources[l.date],
-        d1: sensD1, d2: sensD2, d4: sensMargeOperationnelle(l.op, l.ca, l.opAnPasse, l.caAnPasse),
-        statut, margeBrute: etatMargeBrute(l.ca, l.cout),
-      }));
+        d1: sensD1,
+        d2: sensDemandeEngagee(indicateurDemande, {
+          // Précision 4 : un rapport déposé APRÈS le communiqué ne compte pas sur la ligne, mais
+          // sert de précédent à la suivante (`carnetTardif`).
+          carnet: l.carnetTardif ? null : l.carnet, carnetPrecedent, demiArrondiCarnet, ca: l.ca,
+          croissanceClients: l.croissanceClients, croissanceClientsPrecedente: clientsPrecedent,
+        }),
+        d4: sensMargeOperationnelle(l.op, l.ca, l.opAnPasse, l.caAnPasse),
+        statut: statutPrevision(l, guidancePrecedente), margeBrute: etatMargeBrute(l.ca, l.cout),
+        drapeaux: l.hesitation ? [{ code: 'hesitation', source: sources[l.date] }] : [],
+      }), { ...l, remarques: remarques.length ? remarques : undefined }, sources[l.date]));
     }
     croissancePrecedente = c;
     carnetPrecedent = l.carnet;
@@ -248,12 +300,12 @@ function seriePreRevenus(lignes, sources) {
     // §4 : barreau gagné → hausse, barreau perdu → baisse ; sans publication précédente, non publié.
     const d2 = sensBarreau(l.barreau, barreauPrecedent);
     if (!l.horsSerie) {
-      out.push(publication({
+      out.push(completer(publication({
         date: l.date, trimestre: l.trimestre, source: sources[l.date],
         d1, d2, d4: sensMargeOperationnelle(l.op, l.ca, l.opAnPasse, l.caAnPasse),
         statut: l.jalon, margeBrute: etatMargeBrute(l.ca, l.cout),
         drapeaux: l.hesitation ? [{ code: 'hesitation', source: sources[l.date] }] : [],
-      }));
+      }), l, sources[l.date]));
     }
     unitesPrecedent = l.unites;
     barreauPrecedent = l.barreau;
@@ -272,17 +324,17 @@ const ENTREPRISES = [
   {
     id: 'rocket-lab', nom: 'Rocket Lab', recit: 'Spatial — lanceurs et systèmes spatiaux', archetype: 'industriel',
     ca_these: { valeur: 'Chiffre d’affaires total (lancement et systèmes spatiaux)', source: RKLB_SRC['2026-11-09'] },
-    indicateur_demande: { type: 'carnet', valeur: 'Carnet de commandes, publié depuis le quatrième trimestre 2025', source: RKLB_SRC['2026-11-09'] },
+    indicateur_demande: { type: 'carnet', valeur: 'Carnet de commandes (obligations restantes du rapport déposé le jour du communiqué)', source: RKLB_SRC['2026-11-09'] },
   },
   {
     id: 'ionq', nom: 'IonQ', recit: 'Informatique quantique — systèmes à ions piégés et accès infonuagique', archetype: 'industriel',
     ca_these: { valeur: 'Chiffre d’affaires total (informatique quantique)', source: IONQ_SRC['2026-11-05'] },
-    indicateur_demande: { type: 'carnet', valeur: 'Obligations de prestation restantes (RPO), publiées de façon irrégulière', source: IONQ_SRC['2026-11-05'] },
+    indicateur_demande: { type: 'carnet', valeur: 'Obligations de prestation restantes (RPO), lues dans le rapport déposé le jour du communiqué', source: IONQ_SRC['2026-11-05'] },
   },
   {
     id: 'vertiv', nom: 'Vertiv', recit: 'Refroidissement liquide et infrastructure de centre de données', archetype: 'industriel',
-    ca_these: { valeur: 'Chiffre d’affaires total (infrastructure de centre de données)', source: VRT_SRC['2026-10-28'] },
-    indicateur_demande: { type: 'carnet', valeur: 'Carnet de commandes, publié par intermittence ; les commandes ne le sont qu’en croissance', source: VRT_SRC['2026-02-11'] },
+    ca_these: { valeur: 'Chiffre d’affaires total (infrastructure de centre de données), en croissance organique', source: VRT_SRC['2026-10-28'] },
+    indicateur_demande: { type: 'carnet', valeur: 'Carnet de commandes, publié par intermittence et arrondi au dixième de milliard ; les commandes ne le sont qu’en croissance', source: VRT_SRC['2026-02-11'] },
   },
   {
     id: 'sentinelone', nom: 'SentinelOne', recit: 'Cybersécurité — protection des terminaux pilotée par l’IA', archetype: 'plateforme',
@@ -305,7 +357,7 @@ const FICHIERS = {
   'centrus-energy': { publications: serie(CENTRUS, CENTRUS_SRC, { caThese: true }), evenements_commerciaux: [] },
   'rocket-lab': { publications: serie(RKLB, RKLB_SRC, {}), evenements_commerciaux: [] },
   ionq: { publications: serie(IONQ, IONQ_SRC, {}), evenements_commerciaux: [] },
-  vertiv: { publications: serie(VRT, VRT_SRC, {}), evenements_commerciaux: [] },
+  vertiv: { publications: serie(VRT, VRT_SRC, { demiArrondiCarnet: 50 }), evenements_commerciaux: [] },
   sentinelone: { publications: serie(SENTINELONE, S_SRC, { indicateurDemande: 'clients' }), evenements_commerciaux: [] },
   // Les engagements d'Oklo (Switch, Meta) sont décrits dans les 10-Q mais leurs dates de signature
   // exactes ne figurent pas dans les documents lus : aucun événement n'est daté ici plutôt que d'en
