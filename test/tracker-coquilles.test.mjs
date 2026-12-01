@@ -172,6 +172,10 @@ test('la home n’invente rien : pas de solde affiché, pas d’alerte fabriqué
     assert.ok(SCRIPT_INDEX.includes(chiffre), `index.html : chiffre du backtest absent : ${chiffre}`);
   }
   assert.ok(SCRIPT_INDEX.includes('échecs compris'), 'index.html : la bande du backtest doit assumer les échecs');
+  // Le backtest d'origine n'y figure plus seul : le rejeu spatial y est cité, avec le chiffre du protocole.
+  assert.ok(SCRIPT_INDEX.includes('six Bascules mesurables sur quatorze'), 'index.html : le rejeu spatial doit figurer dans la bande');
+  assert.ok(SCRIPT_INDEX.includes("href:'methode.html#rejeu'"), 'index.html : lien vers le bilan du rejeu absent');
+  assert.ok(lire('methode.html').includes('id="rejeu"'), 'methode.html : ancre #rejeu absente');
 });
 
 // ─────────────────────────────────────────────────────────────────────────────

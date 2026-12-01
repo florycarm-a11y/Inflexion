@@ -1,6 +1,14 @@
 # Méthode Inflexion — v1.4, proposition
 
-> **Statut : proposée le 28 novembre 2026, non figée, non appliquée.** La seule source de vérité du calcul reste `tracker-methode.md`, v1.3 figée le 21 novembre 2026. Rien de ce document n'est dans le moteur, dans les fiches ni sur le site tant que Flo ne l'a pas validé, proposition par proposition.
+> **Décisions de Flo, 1er décembre 2026.**
+> - **Partie A : validée comme texte.** La v1.4, c'est la v1.3 plus les précisions 9 à 20. Rien d'autre.
+> - **Application aux fiches publiques : les cinq ensemble** (Rocket Lab, IonQ, Vertiv, SentinelOne, Oklo), pas Rocket Lab seule. D'abord lire les publications manquantes pour atteindre huit — douze publications : IonQ 2, Vertiv 3, SentinelOne 3, Oklo 4 ; Rocket Lab est déjà lue dans le rejeu. Puis montrer l'avant/après complet. Le tracker public n'est pas touché avant.
+> - **Toute alerte datée par cette relecture porte la mention « date établie rétrospectivement le [date] »**, et un journal public des corrections est tenu.
+> - **Partie B : inchangée.** Candidats pour une v1.5, rien n'est adopté.
+> - **Partie C : retenue pour le prochain protocole**, complétée dans `tracker-protocole-prochain-univers-proposition.md`.
+> - Le texte de `tracker-methode.md`, le moteur et les pages portent encore « v1.3 » : la transposition se fait avec l'application aux cinq fiches, pas avant, pour que le site n'annonce pas une version que ses fiches ne suivent pas encore.
+>
+> **Statut d'origine : proposée le 28 novembre 2026, non figée, non appliquée.** La seule source de vérité du calcul reste `tracker-methode.md`, v1.3 figée le 21 novembre 2026. Rien de ce document n'est dans le moteur, dans les fiches ni sur le site tant que Flo ne l'a pas validé, proposition par proposition.
 >
 > Origine : la lecture de dix-huit sociétés tirées par règle (`tracker-univers-spatial.md`) et son bilan (`tracker-bilan-rejeu-spatial.md`). La v1.3 n'a pas été modifiée pendant ce rejeu ; ce qui suit est ce qu'il a montré.
 
