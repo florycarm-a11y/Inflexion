@@ -151,14 +151,20 @@ function rendrePublications(fichier, entreprise) {
     var drapeauxSaisis = p.drapeaux.filter(function (d) { return sourceValide(d.source); });
     var codesSaisis = drapeauxSaisis.map(function (d) { return d.code; });
     var drapeauxCalcules = calcul.drapeaux.filter(function (code) { return codesSaisis.indexOf(code) === -1; });
+    var remarques = (p.remarques || []).filter(function (r) { return sourceValide(r.source); });
 
+    // Les réserves d'une alerte s'écrivent sous la ligne, sur toute la largeur — jamais à sa place.
+    var reserves = [];
+    calcul.alertes.forEach(function (code) {
+      mentionsAlerte(p, serie, rang, code, entreprise).forEach(function (m) { reserves.push(libelleAlerte(code) + ' — ' + m + '.'); });
+    });
     var cellulesAlertes = calcul.alertes.map(function (code) { return el('li', {}, libelleAlerte(code)); })
       .concat(calcul.retenues.map(function (code) { return el('li', {}, el('span', { class: 'tk-np' }, libelleAlerte(code) + ' retenue')); }));
 
     // Solde : signe toujours écrit, moins typographique (comme les suites de §13).
     var soldeTexte = calcul.solde > 0 ? '+' + calcul.solde : calcul.solde < 0 ? '−' + (-calcul.solde) : '0';
 
-    return el('tr', {}, [
+    var ligne = el('tr', (remarques.length || reserves.length) ? { class: 'tk-avec-remarque' } : {}, [
       el('th', { scope: 'row', class: 'tk-donnee' }, [p.date, el('br'), el('span', { class: 'tk-trimestre' }, p.trimestre), ' ', lienSource(p.source)]),
     ].concat(cellulesSens).concat([
       el('td', { class: 'tk-donnee' }, soldeTexte),
@@ -175,7 +181,16 @@ function rendrePublications(fichier, entreprise) {
         ? el('ul', { class: 'tk-alertes' }, cellulesAlertes)
         : el('span', { class: 'tk-np' }, 'Aucune alerte')),
     ]));
-  });
+    if (!remarques.length && !reserves.length) return [ligne];
+    // Réserves et remarques se lisent sur toute la largeur, sous la ligne qu'elles commentent :
+    // dans une colonne étroite, elles deviendraient illisibles.
+    return [ligne, el('tr', { class: 'tk-ligne-remarque' }, el('td', { colspan: String(TRACKER_DIMENSION_CLES.length + 6) },
+      el('ul', { class: 'tk-remarques' }, reserves.map(function (texte) {
+        return el('li', { class: 'tk-reserve' }, texte);
+      }).concat(remarques.map(function (r) {
+        return el('li', {}, [r.texte, ' ', lienSource(r.source)]);
+      })))))];
+  }).reduce(function (toutes, groupe) { return toutes.concat(groupe); }, []);
 
   return el('section', { class: 'tk-bloc' }, [
     el('h2', {}, 'Publications'),
@@ -218,6 +233,24 @@ function rendreEvenements(fichier) {
   ]);
 }
 
+/** Le journal public des corrections (data/tracker/_corrections.json), pour une société. */
+function rendreCorrections(journal, id) {
+  var entrees = ((journal && journal.corrections) || []).filter(function (c) { return c.entreprise === id; });
+  if (!entrees.length) return null;
+  return el('section', { class: 'tk-bloc', id: 'corrections' }, [
+    el('h2', {}, 'Corrections apportées à cette fiche'),
+    el('p', { class: 'tk-note' }, 'Une alerte publiée n’est jamais retirée en silence. Chaque changement est consigné ici, avec ce qui était affiché avant.'),
+    el('ul', { class: 'tk-corrections' }, entrees.map(function (c) {
+      return el('li', {}, [
+        el('span', { class: 'tk-donnee' }, c.date),
+        el('span', {}, [el('strong', {}, 'Avant : '), c.avant]),
+        el('span', {}, [el('strong', {}, 'Après : '), c.apres]),
+        el('span', {}, c.motif),
+      ].concat(c.autre_lecture ? [el('span', {}, [el('strong', {}, 'Autre lecture possible : '), c.autre_lecture])] : []));
+    })),
+  ]);
+}
+
 function rendreFiche(hote, catalogue, id) {
   hote.textContent = '';
 
@@ -256,6 +289,11 @@ function rendreFiche(hote, catalogue, id) {
     }
     hote.appendChild(rendrePublications(fichier, entreprise));
     hote.appendChild(rendreEvenements(fichier));
+    // Le journal est facultatif : une fiche jamais corrigée n'a rien à afficher.
+    charger(CORRECTIONS).then(function (journal) {
+      var bloc = rendreCorrections(journal, entreprise.id);
+      if (bloc) hote.appendChild(bloc);
+    }).catch(function () {});
   }).catch(function (erreur) {
     hote.appendChild(etatVide('Fichier de la société illisible', String(erreur.message || erreur)));
   });
@@ -264,6 +302,7 @@ function rendreFiche(hote, catalogue, id) {
 // ── Amorçage ──────────────────────────────────────────────────────────────────
 
 var CATALOGUE = 'data/tracker/entreprises.json';
+var CORRECTIONS = 'data/tracker/_corrections.json';
 
 document.addEventListener('DOMContentLoaded', function () {
   var fiche = document.getElementById('tracker-fiche');

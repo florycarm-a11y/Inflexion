@@ -1,7 +1,8 @@
 /**
  * tracker-modele.js — Vocabulaire et validation du tracker d'inflexions.
  *
- * Source de vérité du calcul : docs/tracker-methode.md (v1.3 figée le 21 novembre 2026).
+ * Source de vérité du calcul : docs/tracker-methode.md (v1.4 figée le 1er décembre 2026 : la v1.3
+ * plus les précisions 9 à 20 ; le pseudo-code de §6 est inchangé).
  * Ce fichier ne calcule RIEN : il nomme ce que la méthode nomme, il valide la forme des fichiers
  * de data/tracker/ et il dit quel état vide afficher. Le solde et les alertes sont dérivés des sens
  * par un moteur qui n'existe pas encore (v1.3 non validée, données de référence du backtest hors dépôt) :
@@ -15,11 +16,16 @@
 // ── Méthode de référence ──────────────────────────────────────────────────────
 
 var TRACKER_METHODE = {
-  version: '1.3',
+  version: '1.4',
   statut: 'figée',
   fige: true,
-  // Validée par Flo le 21 novembre 2026, les huit précisions de §11 comprises (dont les trois vrais choix 1, 2 et 6).
-  dateFige: '2026-11-21',
+  // v1.3 validée par Flo le 21 novembre 2026 (huit précisions de §11). v1.4 validée le 1er décembre
+  // 2026 : douze précisions de plus (9 à 20), sans toucher au moteur.
+  dateFige: '2026-12-01',
+  precisions: 20,
+  // Une fiche lue en v1.3 reste lisible : ni le schéma ni le moteur n'ont changé. Le rejeu spatial
+  // (data/rejeu-spatial/) garde cette version, celle sous laquelle il a été lu.
+  versionsLisibles: ['1.3', '1.4'],
   document: 'docs/tracker-methode.md',
   precisionsEnAttente: 0,
 };
@@ -29,10 +35,10 @@ var TRACKER_METHODE = {
 // (test/tracker-moteur.test.mjs : CrowdStrike, Plug Power, Fisker — 52 publications).
 var TRACKER_MOTEUR = {
   present: true,
-  version: '1.3',
+  version: '1.4',
   implemente: '2026-11-21',
   regle: 'docs/tracker-methode.md §6 (pseudo-code faisant foi)',
-  etat: 'Le moteur de la v1.3 (§6) est implémenté et vérifié contre les suites de référence de §13 : le solde et les alertes se calculent dès qu’une publication est saisie.',
+  etat: 'Le moteur de la v1.4 (§6, inchangé depuis la v1.3) est implémenté et vérifié contre les suites de référence de §13 : le solde et les alertes se calculent dès qu’une publication est saisie.',
 };
 
 // ── Les quatre sens (§4) ──────────────────────────────────────────────────────
@@ -356,8 +362,8 @@ function exigerJour(valeur, chemin, erreurs) {
 function validerCatalogue(json) {
   var erreurs = [];
   if (!json || typeof json !== 'object') return { valide: false, erreurs: ['catalogue : objet attendu'] };
-  if (json.methode_version !== TRACKER_METHODE.version) {
-    erreurs.push('methode_version : ' + TRACKER_METHODE.version + ' attendu');
+  if (TRACKER_METHODE.versionsLisibles.indexOf(json.methode_version) === -1) {
+    erreurs.push('methode_version : ' + TRACKER_METHODE.versionsLisibles.join(' ou ') + ' attendu');
   }
   if (json.methode_document !== TRACKER_METHODE.document) {
     erreurs.push('methode_document : ' + TRACKER_METHODE.document + ' attendu');
@@ -411,7 +417,7 @@ function validerFichierSociete(json, idAttendu) {
     if (!IDENTIFIANT.test(json.entreprise)) erreurs.push('entreprise : identifiant attendu, ou null pour le gabarit');
     else if (idAttendu && json.entreprise !== idAttendu) erreurs.push('entreprise : ' + idAttendu + ' attendu');
   }
-  if (json.methode_version !== TRACKER_METHODE.version) erreurs.push('methode_version : ' + TRACKER_METHODE.version + ' attendu');
+  if (TRACKER_METHODE.versionsLisibles.indexOf(json.methode_version) === -1) erreurs.push('methode_version : ' + TRACKER_METHODE.versionsLisibles.join(' ou ') + ' attendu');
 
   if (!Array.isArray(json.publications)) erreurs.push('publications : tableau attendu');
   else json.publications.forEach(function (p, i) { validerPublication(p, 'publications[' + i + ']', erreurs); });
@@ -484,6 +490,20 @@ function validerPublication(p, c, erreurs) {
     exigerSource(d.source, cd + '.source', erreurs);
   });
 
+  // Deux champs facultatifs. `lecture_retrospective` : jour où la ligne a été relue après l'entrée
+  // de la société ; une alerte portée par cette ligne s'affiche « date établie rétrospectivement ».
+  // `remarques` : ce que le lecteur doit savoir de la ligne, chaque remarque avec sa source.
+  if ('lecture_retrospective' in p) exigerJour(p.lecture_retrospective, c + '.lecture_retrospective', erreurs);
+  if ('remarques' in p) {
+    if (!Array.isArray(p.remarques)) erreurs.push(c + '.remarques : tableau attendu');
+    else p.remarques.forEach(function (r, j) {
+      var cr = c + '.remarques[' + j + ']';
+      if (!r || typeof r !== 'object') { erreurs.push(cr + ' : objet {texte, source} attendu'); return; }
+      exigerChaine(r.texte, cr + '.texte', erreurs);
+      exigerSource(r.source, cr + '.source', erreurs);
+    });
+  }
+
   // Le solde et les alertes se calculent : les saisir serait les figer à la main.
   ['solde', 'alertes', 'score', 'phase'].forEach(function (interdit) {
     if (interdit in p) erreurs.push(c + '.' + interdit + ' : calculé, jamais saisi');
@@ -499,6 +519,60 @@ function validerEvenement(ev, c, erreurs) {
   if (!Number.isInteger(ev.barreau) || ev.barreau < 0 || ev.barreau > 5) {
     erreurs.push(c + '.barreau : entier de 0 à 5 attendu');
   }
+}
+
+// ── Mentions d'une alerte ─────────────────────────────────────────────────────
+// Trois réserves que la fiche doit écrire à côté d'une alerte. Elles ne changent ni le solde ni
+// l'alerte : ce sont des mentions d'affichage, calculées ici pour que la fiche et l'accueil
+// disent la même chose.
+
+var TRACKER_MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+
+/** « 2026-12-01 » → « 1er décembre 2026 ». */
+function jourEnClair(jour) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(jour);
+  if (!m) return String(jour);
+  var j = Number(m[3]);
+  return (j === 1 ? '1er' : String(j)) + ' ' + TRACKER_MOIS[Number(m[2]) - 1] + ' ' + m[1];
+}
+
+/**
+ * Rang de la première Bascule quand sa date n'est qu'une borne : la première ligne de la fiche a
+ * déjà un solde positif, donc un régime de bascule a pu s'ouvrir AVANT le début de la fiche — la
+ * première ligne n'émet jamais d'alerte (§6). Rend -1 si la réserve ne s'applique pas.
+ *
+ * Elle ne s'applique plus dès qu'un régime ouvert avant la fiche se serait de toute façon fermé
+ * avant cette Bascule : deux soldes de suite inférieurs ou égaux à zéro (§6), ou une Rechute.
+ */
+function basculeAuPlusTard(serie) {
+  if (!Array.isArray(serie) || !serie.length || serie[0].solde <= 0) return -1;
+  for (var i = 1; i < serie.length; i++) {
+    if (serie[i].alertes.indexOf('bascule') !== -1) return i;
+    if (serie[i].alertes.indexOf('rechute') !== -1) return -1;
+    if (serie[i].solde <= 0 && serie[i - 1].solde <= 0) return -1;
+  }
+  return -1;
+}
+
+/**
+ * Les mentions à écrire à côté de l'alerte `code` de la publication de rang `rang`.
+ * `entreprise` est l'entrée du catalogue : son jour d'entrée dit si l'alerte a été émise en direct.
+ */
+function mentionsAlerte(publication, serie, rang, code, entreprise) {
+  var mentions = [];
+  // Une alerte datée d'avant l'entrée de la société n'a pas été émise en direct : elle a été
+  // établie à la lecture de publications déjà passées. Les jours AAAA-MM-JJ se comparent tels quels.
+  var entree = entreprise && entreprise.entree_tracker;
+  if (entree && publication.date < entree) {
+    mentions.push('établie après coup : société entrée au tracker le ' + jourEnClair(entree));
+  }
+  if (code === 'bascule' && basculeAuPlusTard(serie) === rang) {
+    mentions.push('au plus tard le ' + jourEnClair(publication.date) + ' : régime peut-être ouvert avant le début de la fiche');
+  }
+  if (publication.lecture_retrospective) {
+    mentions.push('date établie rétrospectivement le ' + jourEnClair(publication.lecture_retrospective));
+  }
+  return mentions;
 }
 
 // Export CommonJS pour les tests qui préfèrent require() ; le navigateur ignore la branche.
@@ -521,6 +595,9 @@ if (typeof module !== 'undefined' && module.exports) {
     soldeDe: soldeDe,
     moteurAlertes: moteurAlertes,
     moteurDepuisFichier: moteurDepuisFichier,
+    basculeAuPlusTard: basculeAuPlusTard,
+    mentionsAlerte: mentionsAlerte,
+    jourEnClair: jourEnClair,
     etatCatalogue: etatCatalogue,
     etatFiche: etatFiche,
     etatEvenements: etatEvenements,

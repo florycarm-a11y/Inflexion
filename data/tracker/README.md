@@ -1,6 +1,6 @@
 # Schéma des données du tracker d'inflexions
 
-Source de vérité du calcul : [`docs/tracker-methode.md`](../../docs/tracker-methode.md) — **v1.3 figée le 21 novembre 2026**. Si ce fichier dit autre chose que la méthode, la méthode fait foi.
+Source de vérité du calcul : [`docs/tracker-methode.md`](../../docs/tracker-methode.md) — **v1.4 figée le 1er décembre 2026** (la v1.3 plus les précisions 9 à 20). Si ce fichier dit autre chose que la méthode, la méthode fait foi.
 
 La validation exécutable est dans [`tracker-modele.js`](../../tracker-modele.js) (`validerCatalogue`, `validerFichierSociete`), couverte par `test/tracker-coquilles.test.mjs`. Ce document explique le schéma ; le validateur l'applique.
 
@@ -17,6 +17,21 @@ La validation exécutable est dans [`tracker-modele.js`](../../tracker-modele.js
 | `entreprises.json` | Catalogue des sociétés suivies. Seul point d'entrée des pages. |
 | `<id>.json` | Un par société : ses publications et ses événements commerciaux. |
 | `_modele.json` | Gabarit d'un fichier société, vide et valide. Le préfixe `_` le sort du balayage des sociétés (même convention que `data/_meta.json`). |
+
+## La relecture du 1er décembre 2026
+
+Cinq fiches ont été relues avec les précisions 9 à 20 (partie A de la v1.4, validée par Flo) : Rocket Lab, IonQ, Vertiv, SentinelOne, Oklo. Chacune compte désormais **au moins huit publications** ; le catalogue en porte 52. Sept alertes changent de date ou apparaissent ; ce qui était affiché avant est dans [`_corrections.json`](_corrections.json), journal public repris sur chaque fiche, et dans `docs/tracker-v1.4-avant-apres.md`. **Le tableau et les paragraphes de la section suivante décrivent l'état du 21 novembre** : ils sont gardés comme trace.
+
+Deux champs facultatifs s'ajoutent à une publication :
+
+| Champ | Règle |
+|---|---|
+| `lecture_retrospective` | Jour `AAAA-MM-JJ` où la ligne a été relue après l'entrée de la société. Une alerte portée par la ligne s'affiche « date établie rétrospectivement le … » |
+| `remarques` | Tableau de `{ "texte": …, "source": {…} }` : ce que le lecteur doit savoir de la ligne (un sens qui tient à peu, une lecture retenue entre deux). Sans source, la remarque est invalide |
+
+Une mention est **déduite du catalogue** : toute alerte datée d'avant `entree_tracker` s'affiche « établie après coup : société entrée au tracker le … ». Une autre est **calculée, jamais saisie** (`basculeAuPlusTard` dans `tracker-modele.js`) : quand la première ligne d'une fiche a un solde positif, sa première Bascule s'affiche « au plus tard le … : régime peut-être ouvert avant le début de la fiche ».
+
+`_corrections.json` : `{ "corrections": [{ "date", "entreprise", "avant", "apres", "motif", "autre_lecture"? }] }`.
 
 ## La collecte du 21 novembre 2026
 
@@ -68,7 +83,7 @@ Rappels de la méthode (§3) : un `10-Q`/`10-K` ne sert que s'il est déposé **
 
 ```json
 {
-  "methode_version": "1.3",
+  "methode_version": "1.4",
   "methode_document": "docs/tracker-methode.md",
   "entreprises": []
 }
@@ -94,7 +109,7 @@ Ces paramètres sont **fixés avant de lire les chiffres de la société** et ne
 ```json
 {
   "entreprise": null,
-  "methode_version": "1.3",
+  "methode_version": "1.4",
   "publications": [],
   "evenements_commerciaux": []
 }

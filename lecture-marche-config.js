@@ -6,7 +6,7 @@
  *
  * Statut des valeurs : HYPOTHÈSES DE DÉPART, NON BACKTESTÉES. Aucun de ces seuils n'a été mesuré
  * sur un historique. La couche marché est hors du protocole de test de la méthode du tracker
- * (docs/tracker-methode.md, v1.3 figée) et ne la modifie en rien.
+ * (docs/tracker-methode.md, v1.4 figée) et ne la modifie en rien.
  *
  * Globale `var` : le fichier se charge dans le navigateur et dans node:vm pour les tests.
  */

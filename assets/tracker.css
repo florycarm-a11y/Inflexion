@@ -397,3 +397,12 @@
   font-weight: 600;
   margin-bottom: 0.4rem;
 }
+
+/* Réserves écrites à côté d'une alerte, remarques de ligne, journal des corrections. */
+.tk-mention { display: block; font-size: 0.72rem; line-height: 1.35; color: var(--text-secondary, #4C5052); font-style: italic; }
+.tk-table tr.tk-avec-remarque > * { border-bottom: 0; }
+.tk-table tr.tk-ligne-remarque > td { padding-top: 0; }
+.tk-remarques { margin: 0; padding-left: 1rem; font-size: 0.8rem; line-height: 1.5; color: var(--text-secondary, #4C5052); max-width: 78ch; }
+.tk-remarques .tk-reserve { color: var(--text-primary, #101214); font-weight: 600; }
+.tk-corrections { list-style: none; margin: 0; padding: 0; }
+.tk-corrections li { display: grid; gap: 0.3rem; padding: 0.9rem 0; border-top: 1px solid var(--hairline-warm); font-size: 0.88rem; line-height: 1.5; }

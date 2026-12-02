@@ -1,6 +1,6 @@
 # Bilan du rejeu — univers spatial tiré par règle
 
-> **Écrit le 28 novembre 2026.** Repris sur le site dans `methode.html#rejeu` (titre, phrase « Ce que le site peut en dire », tableau des trente alertes, sept limites) ; les dix-huit fiches, elles, ne sont pas au tracker public. Bilan du rejeu enregistré le 22 novembre 2026 dans `tracker-univers-spatial.md`. Le protocole s'engageait à le publier « même s'il est mauvais ». Il décrit des publications passées et ne constitue pas un conseil en investissement.
+> **Écrit le 28 novembre 2026.** Repris sur le site dans `methode.html#rejeu` (titre, phrase « Ce que le site peut en dire », tableau des trente alertes, limites) ; les dix-huit fiches, elles, ne sont pas au tracker public. Bilan du rejeu enregistré le 22 novembre 2026 dans `tracker-univers-spatial.md`. Le protocole s'engageait à le publier « même s'il est mauvais ». Il décrit des publications passées et ne constitue pas un conseil en investissement.
 >
 > Tout se recalcule : `node scripts/tracker-rejeu-spatial.mjs` engendre les fiches, `node scripts/rejeu/bilan.mjs` mesure les alertes. Les rendements sont dans `data/rejeu-spatial/bilan.json`, cours arrêtés au 27 novembre 2026.
 
@@ -112,6 +112,7 @@ Du 1er février 2024 au 27 novembre 2026. S&P 500 : +54,2 %.
 5. **Les cours viennent de Yahoo Finance**, recoupés une fois avec le Nasdaq. Cinq sociétés ont connu une opération sur titres (scissions chez Honeywell et Comcast, regroupements d'actions chez Globalstar, Sirius XM et Virgin Galactic) ; la source ajuste ces opérations, ce qui n'a pas été vérifié à la main. **Recoupement fait le 28 novembre 2026** : sur les trente alertes mesurables, le rendement hors dividendes calculé sur les clôtures du Nasdaq est identique à celui de Yahoo, au dixième de point ; l'écart entre les deux colonnes de Yahoo (ajusté ou non) n'est que le dividende. Le témoin UFO concorde de même sur trois dates. EchoStar a changé de symbole (« ECHO ») : l'ancien, « SATS », désigne aujourd'hui une autre société, et le script contrôle désormais le nom rendu par la source.
 6. **Un seul lecteur.** Le backtest d'origine avait deux lecteurs indépendants ; celui-ci n'en a qu'un, et deux sociétés (RTX, Trimble) ont dû être relues après une erreur de lecture de la règle de D1.
 7. **Un seul secteur, une seule période, un marché porteur.** Rien ici ne dit ce que la méthode vaut dans un secteur qui baisse.
+8. **Cinq premières Bascules ne sont datées qu'« au plus tard »** (limite ajoutée le 1er décembre 2026). La première ligne d'une fiche n'émet jamais d'alerte ; quand elle a déjà un solde positif, un régime de bascule a pu s'ouvrir avant le début de la fiche, et la première Bascule lue n'est qu'une borne. C'est le cas de Garmin (2024-05-01), L3Harris (2024-10-24), Planet Labs (2025-06-04), Rocket Lab (2024-05-06) et RTX (2024-10-22). Sans ces cinq Bascules, il en reste neuf mesurables : quatre satisfont le critère du protocole, et sept font mieux que le seul S&P 500. Le résultat principal — six sur quatorze — ne change pas.
 
 ## Ce que la lecture a montré de la méthode — candidats à une v1.4
 
