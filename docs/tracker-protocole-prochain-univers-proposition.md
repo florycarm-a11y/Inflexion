@@ -10,20 +10,29 @@
 
 **Le risque.** Choisir à la main un thème, c'est choisir un secteur dont on connaît déjà le parcours. La règle ci-dessous retire ce choix à Flo comme au lecteur.
 
-1. **La liste de départ.** Tous les fonds indiciels thématiques cotés aux États-Unis d'**une** source publique nommée au protocole, pris en entier — **y compris ceux qui ont fermé depuis**. Une liste des seuls fonds vivants écarterait justement les thèmes qui ont mal tourné, et viderait la strate « baisse ». Un fonds n'est candidat que si sa composition à la date se vérifie dans un document officiel daté.
+1. **La liste de départ : la SEC seule** (source A, retenue par Flo le 1er décembre 2026, vérifiée le 2 décembre). La SEC publie chaque année la liste des séries de fonds enregistrées (« Investment Company Series and Class Information », un fichier par an depuis 2010). La liste de départ est **l'union des fichiers annuels**, de l'année de la plus ancienne date candidate à la dernière : un fonds fermé depuis y figure, puisqu'il était dans le fichier de son vivant.
 
-   **Trois sources possibles, à choisir par Flo.** Je les décris de mémoire, sans les avoir consultées : chacune est à vérifier avant d'être nommée au protocole.
+   **Ce qui a été vérifié sur deux cas connus, sans rien tirer :**
 
-   | Source | Fonds fermés | Classement « thématique » | Composition à une date passée | Réserve |
-   |---|---|---|---|---|
-   | **A. La SEC seule** : la liste des séries de fonds enregistrées (EDGAR), filtrée par une règle de mots-clés sur le nom du fonds, écrite au protocole | Oui : une série liquidée reste dans EDGAR avec ses dépôts | Aucun classement officiel : c'est la règle de mots-clés qui le fait, et elle est grossière | Rapports N-PORT de chaque fonds, publics par trimestre | Gratuite et entièrement vérifiable, mais la règle de mots-clés devient un choix à part entière |
-   | **B. Un classement d'éditeur** (Morningstar, catégorie des fonds thématiques, fonds « obsolètes » compris) | Oui, selon l'éditeur | Fait par un tiers, avant et sans nous | N-PORT à la SEC, pour vérifier | Accès payant ; le classement peut avoir été révisé après coup |
-   | **C. Une base académique sans biais du survivant** (CRSP, fonds et ETF) | Oui : c'est sa raison d'être | Par objectif du fonds, moins fin qu'un classement thématique | N-PORT à la SEC, pour vérifier | Accès universitaire ; même besoin d'une règle pour isoler les thématiques |
+   | Contrôle | Procure Space ETF (UFO), vivant | VanEck Vectors Coal ETF (KOL), fermé fin 2020 |
+   |---|---|---|
+   | Présent dans les fichiers annuels | 2019 à 2022 (série S000061584) | 2019 à 2022 (série S000020424) : il y reste deux ans après sa fermeture |
+   | Rapports N-PORT publics, par série | 26, de juin 2020 à septembre 2026 | 5, de novembre 2019 à novembre 2020 |
+   | Composition lisible | Oui : 33 lignes au 31 janvier 2024 — celle du rejeu spatial | Oui : 27 lignes au 30 septembre 2020, dernier rapport avant fermeture |
+   | Périodes publiques | Fin janvier, avril, juillet, octobre (exercice clos le 31 octobre) | Fin mars, juin, septembre (exercice clos le 31 décembre) |
 
-   Ma préférence va à **A** : tout y est public et rejouable par un tiers, ce qui est le critère de ce protocole. Son défaut (la règle de mots-clés) s'écrit et se publie ; celui de B et C (l'accès) ne se corrige pas.
+   **Trois réserves que la vérification a montrées.**
+   - Le fichier ne dit pas qu'un fonds est un ETF, ni quel est son thème : seuls le nom de la série et son symbole le laissent lire. C'est la règle de mots-clés qui fait le tri.
+   - Les fichiers changent de nom d'une année à l'autre ; ceux de 2019 à 2022 ont été téléchargés, l'adresse de ceux de 2024 à 2026 reste à relever sur la page de la SEC.
+   - UFO n'a aucun rapport N-PORT avant celui d'avril 2020 : les petits émetteurs n'y ont été tenus qu'à partir de 2020. D'où la première date candidate, ci-dessous.
 
-   Conséquence pour la date : les rapports N-PORT ne sont publics que pour la fin de chaque trimestre fiscal du fonds. La composition retenue est donc celle du **dernier rapport public dont la période s'achève au plus tard à la date candidate**.
-2. **Les dates candidates.** Le 31 janvier de chaque année, de 2020 à la dernière année qui laisse trente-six mois avant le jour de la mesure. Le fonds doit exister à cette date.
+   **L'ordre des opérations, sans exception.**
+   1. La **règle de mots-clés** (mots retenus, mots exclus, appliqués au nom de la série) est écrite et **committée avant** d'ouvrir un seul fichier annuel pour la filtrer.
+   2. Le filtre s'exécute par un script committé avec elle ; la **liste complète des fonds retenus est publiée avant le tirage**, fonds fermés compris, avec pour chacun l'identifiant de série et la date de son rapport retenu.
+   3. La règle ne se retouche pas après avoir vu la liste. Si elle retient un fonds manifestement hors sujet, il reste dans la liste et le motif est noté.
+
+   Les sources B (classement d'éditeur) et C (base académique) ne sont pas retenues : leur accès est payant ou réservé, et un tiers ne pourrait pas refaire le tirage.
+2. **Les dates candidates.** Le 31 janvier de chaque année, **de 2021** à la dernière année qui laisse trente-six mois avant le jour de la mesure. Pas 2020 : les rapports N-PORT n'existent pas encore pour tous les fonds à cette date. **La composition retenue est celle du rapport N-PORT public dont la fin de période est la plus proche du 31 janvier**, avant ou après ; à égalité, le plus ancien. Un fonds dont les trimestres finissent en janvier a son rapport du 31 janvier ; un fonds calé sur l'année civile a celui du 31 décembre. L'écart ne dépasse jamais un mois et demi. **La date de composition est donc propre à chaque fonds** : la lecture commence au lendemain de cette date, et le fonds doit exister à cette date. Un fonds sans rapport public à moins de quarante-six jours du 31 janvier n'est pas candidat pour cette année-là.
 3. **Deux strates de couples (thème, date).**
    - **Strate « baisse »** : les couples où le fonds a rendu moins de zéro sur les vingt-quatre mois qui suivent la date.
    - **Strate « autre »** : tous les autres.
@@ -154,8 +163,8 @@ La version de la méthode · la source de la liste des fonds, les dates candidat
 
 ## 7. Ce qui reste ouvert
 
-1. La source de la liste des fonds thématiques (section 0) : trois sont proposées, à choisir par Flo, puis à vérifier.
-2. Si la source A est retenue : la règle de mots-clés, à écrire avant d'ouvrir la liste.
+1. La règle de mots-clés (section 0) : à écrire et committer avant d'ouvrir la liste. Elle n'est pas écrite ici.
+2. L'adresse des fichiers annuels de 2024 à 2026, à relever sur la page de la SEC.
 3. L'ordre des opérations de la section 0 : les phrases de thèse ne peuvent être écrites qu'une fois les thèmes tirés, mais avant d'ouvrir la moindre composition.
-4. Un ou plusieurs lecteurs : le rejeu spatial n'en avait qu'un, et c'est une de ses sept limites.
+4. Un ou plusieurs lecteurs : le rejeu spatial n'en avait qu'un, et c'est une de ses limites.
 5. La source des cours, et la réserve sur les conditions d'utilisation du Nasdaq.

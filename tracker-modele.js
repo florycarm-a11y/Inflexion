@@ -1,7 +1,8 @@
 /**
  * tracker-modele.js — Vocabulaire et validation du tracker d'inflexions.
  *
- * Source de vérité du calcul : docs/tracker-methode.md (v1.3 figée le 21 novembre 2026).
+ * Source de vérité du calcul : docs/tracker-methode.md (v1.4 figée le 1er décembre 2026 : la v1.3
+ * plus les précisions 9 à 20 ; le pseudo-code de §6 est inchangé).
  * Ce fichier ne calcule RIEN : il nomme ce que la méthode nomme, il valide la forme des fichiers
  * de data/tracker/ et il dit quel état vide afficher. Le solde et les alertes sont dérivés des sens
  * par un moteur qui n'existe pas encore (v1.3 non validée, données de référence du backtest hors dépôt) :
@@ -15,11 +16,16 @@
 // ── Méthode de référence ──────────────────────────────────────────────────────
 
 var TRACKER_METHODE = {
-  version: '1.3',
+  version: '1.4',
   statut: 'figée',
   fige: true,
-  // Validée par Flo le 21 novembre 2026, les huit précisions de §11 comprises (dont les trois vrais choix 1, 2 et 6).
-  dateFige: '2026-11-21',
+  // v1.3 validée par Flo le 21 novembre 2026 (huit précisions de §11). v1.4 validée le 1er décembre
+  // 2026 : douze précisions de plus (9 à 20), sans toucher au moteur.
+  dateFige: '2026-12-01',
+  precisions: 20,
+  // Une fiche lue en v1.3 reste lisible : ni le schéma ni le moteur n'ont changé. Le rejeu spatial
+  // (data/rejeu-spatial/) garde cette version, celle sous laquelle il a été lu.
+  versionsLisibles: ['1.3', '1.4'],
   document: 'docs/tracker-methode.md',
   precisionsEnAttente: 0,
 };
@@ -29,10 +35,10 @@ var TRACKER_METHODE = {
 // (test/tracker-moteur.test.mjs : CrowdStrike, Plug Power, Fisker — 52 publications).
 var TRACKER_MOTEUR = {
   present: true,
-  version: '1.3',
+  version: '1.4',
   implemente: '2026-11-21',
   regle: 'docs/tracker-methode.md §6 (pseudo-code faisant foi)',
-  etat: 'Le moteur de la v1.3 (§6) est implémenté et vérifié contre les suites de référence de §13 : le solde et les alertes se calculent dès qu’une publication est saisie.',
+  etat: 'Le moteur de la v1.4 (§6, inchangé depuis la v1.3) est implémenté et vérifié contre les suites de référence de §13 : le solde et les alertes se calculent dès qu’une publication est saisie.',
 };
 
 // ── Les quatre sens (§4) ──────────────────────────────────────────────────────
@@ -356,8 +362,8 @@ function exigerJour(valeur, chemin, erreurs) {
 function validerCatalogue(json) {
   var erreurs = [];
   if (!json || typeof json !== 'object') return { valide: false, erreurs: ['catalogue : objet attendu'] };
-  if (json.methode_version !== TRACKER_METHODE.version) {
-    erreurs.push('methode_version : ' + TRACKER_METHODE.version + ' attendu');
+  if (TRACKER_METHODE.versionsLisibles.indexOf(json.methode_version) === -1) {
+    erreurs.push('methode_version : ' + TRACKER_METHODE.versionsLisibles.join(' ou ') + ' attendu');
   }
   if (json.methode_document !== TRACKER_METHODE.document) {
     erreurs.push('methode_document : ' + TRACKER_METHODE.document + ' attendu');
@@ -411,7 +417,7 @@ function validerFichierSociete(json, idAttendu) {
     if (!IDENTIFIANT.test(json.entreprise)) erreurs.push('entreprise : identifiant attendu, ou null pour le gabarit');
     else if (idAttendu && json.entreprise !== idAttendu) erreurs.push('entreprise : ' + idAttendu + ' attendu');
   }
-  if (json.methode_version !== TRACKER_METHODE.version) erreurs.push('methode_version : ' + TRACKER_METHODE.version + ' attendu');
+  if (TRACKER_METHODE.versionsLisibles.indexOf(json.methode_version) === -1) erreurs.push('methode_version : ' + TRACKER_METHODE.versionsLisibles.join(' ou ') + ' attendu');
 
   if (!Array.isArray(json.publications)) erreurs.push('publications : tableau attendu');
   else json.publications.forEach(function (p, i) { validerPublication(p, 'publications[' + i + ']', erreurs); });

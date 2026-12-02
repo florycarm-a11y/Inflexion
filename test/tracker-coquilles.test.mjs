@@ -2,7 +2,7 @@
 // 21 novembre 2026), entreprise.html, methode.html, tracker.html (pure redirection),
 // tracker-modele.js, tracker-vue.js, assets/tracker.css, nav-config.js et data/tracker/.
 //
-// Méthode de référence : docs/tracker-methode.md (v1.3 figée le 21 novembre 2026). Ces tests ne vérifient
+// Méthode de référence : docs/tracker-methode.md (v1.4 figée le 1er décembre 2026). Ces tests ne vérifient
 // AUCUN calcul — il n'y a pas de moteur — mais trois promesses :
 //   1. une valeur sans source ne s'affiche pas ;
 //   2. le solde, les alertes, le score et la phase ne sont jamais saisis ;
@@ -258,10 +258,11 @@ test('pas de Markdown brut dans le HTML (CLAUDE.md §9)', () => {
 // ─────────────────────────────────────────────────────────────────────────────
 
 test('le modèle se charge dans node:vm et expose le vocabulaire de la méthode', () => {
-  assert.equal(M.TRACKER_METHODE.version, '1.3');
-  assert.equal(M.TRACKER_METHODE.fige, true, 'la v1.3 est figée depuis le 21 novembre 2026');
-  assert.equal(M.TRACKER_METHODE.dateFige, '2026-11-21');
-  assert.equal(M.TRACKER_METHODE.precisionsEnAttente, 0, 'les huit précisions de §11 sont validées');
+  assert.equal(M.TRACKER_METHODE.version, '1.4');
+  assert.equal(M.TRACKER_METHODE.fige, true, 'la v1.4 est figée depuis le 1er décembre 2026');
+  assert.equal(M.TRACKER_METHODE.dateFige, '2026-12-01');
+  assert.equal(M.TRACKER_METHODE.precisions, 20, 'huit précisions en v1.3, douze de plus en v1.4');
+  assert.equal(M.TRACKER_METHODE.precisionsEnAttente, 0, 'les vingt précisions de §11 sont validées');
   assert.equal(M.TRACKER_METHODE.document, 'docs/tracker-methode.md');
   assert.deepEqual(rapatrier(M.TRACKER_DIMENSIONS).map((d) => d.code), ['D1', 'D2', 'D3', 'D4']);
   assert.deepEqual(rapatrier(M.TRACKER_ALERTES).map((a) => a.libelle), ['Bascule', 'Bascule commerciale', 'Signal faible', 'Rechute']);
@@ -558,11 +559,30 @@ test('entreprise.html charge le modèle avant la vue, et son conteneur existe', 
 
 const METHODE = lire('methode.html');
 
-test('methode.html annonce le statut figé de la v1.3 et l’absence de moteur', () => {
-  for (const mention of ['figée le 21 novembre 2026', 'huit précisions', 'docs/tracker-methode.md']) {
+test('methode.html annonce le statut figé de la v1.4 et l’état du moteur', () => {
+  for (const mention of ['Version 1.4, figée le 1<sup>er</sup> décembre 2026', 'figée le 21 novembre 2026', 'huit précisions', 'douze précisions', 'docs/tracker-methode.md']) {
     assert.ok(METHODE.includes(mention), `mention absente : ${mention}`);
   }
-  assert.ok(/Le moteur de la v1.3 est implémenté/.test(METHODE), 'le statut du moteur doit être dit');
+  assert.ok(/Le moteur de la v1.4 est implémenté/.test(METHODE), 'le statut du moteur doit être dit');
+});
+
+test('methode.html et la méthode portent les douze précisions de la v1.4, de 9 à 20', () => {
+  const DOC = lire('docs/tracker-methode.md');
+  assert.ok(DOC.startsWith('# Méthode Inflexion — v1.4'), 'le document de méthode annonce la v1.4');
+  const debut = METHODE.indexOf('id="precisions-v14"');
+  const bloc = METHODE.slice(debut, METHODE.indexOf('</table>', debut));
+  for (let n = 9; n <= 20; n++) {
+    assert.ok(bloc.includes(`<td class="tk-donnee">${n}</td>`), `précision ${n} absente de la page`);
+    assert.ok(new RegExp(`^\\| ${n} \\| \\*\\*`, 'm').test(DOC), `précision ${n} absente de la méthode`);
+  }
+});
+
+test('versions : le tracker public est en 1.4, le rejeu spatial reste en 1.3, les deux sont lisibles', () => {
+  assert.equal(lireJson('data/tracker/entreprises.json').methode_version, '1.4');
+  for (const e of lireJson('data/tracker/entreprises.json').entreprises) assert.equal(lireJson(e.fichier).methode_version, '1.4', e.id);
+  const rejeu = lireJson('data/rejeu-spatial/rocket-lab.json');
+  assert.equal(rejeu.methode_version, '1.3');
+  assert.ok(M.validerFichierSociete(rejeu, 'rocket-lab').valide);
 });
 
 test('methode.html porte les quatre dimensions et les quatre alertes', () => {
@@ -616,7 +636,7 @@ test('methode.html reprend la section 12 en entier, échecs compris', () => {
   assert.ok(METHODE.includes('Qu’une Bascule annonce une réussite, ni aucune promesse de performance'), 'l’interdit de §12 doit être écrit');
 });
 
-test('methode.html reprend le bilan du rejeu spatial : phrase mot pour mot, trente alertes, sept limites', () => {
+test('methode.html reprend le bilan du rejeu spatial : phrase mot pour mot, trente alertes, huit limites', () => {
   const BILAN = lire('docs/tracker-bilan-rejeu-spatial.md');
   const debut = METHODE.indexOf('<section class="tk-bloc" id="rejeu">');
   assert.ok(debut !== -1, 'section #rejeu absente');
@@ -638,7 +658,7 @@ test('methode.html reprend le bilan du rejeu spatial : phrase mot pour mot, tren
   for (const a of alertes) assert.ok(rangs.includes(a.replace(/^\| | \|$/g, '')), `alerte absente ou différente : ${a}`);
 
   const limites = lignes.filter((l) => /^\d\. \*\*/.test(l)).map((l) => texte(l.replace(/^\d\. /, '')));
-  assert.equal(limites.length, 7);
+  assert.equal(limites.length, 8);
   for (const l of limites) assert.ok(texte(section).replace(/1er/g, '1er').includes(l.replace(/`/g, '')), `limite absente : ${l.slice(0, 50)}`);
 });
 

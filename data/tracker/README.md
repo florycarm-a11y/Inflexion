@@ -1,6 +1,6 @@
 # Schéma des données du tracker d'inflexions
 
-Source de vérité du calcul : [`docs/tracker-methode.md`](../../docs/tracker-methode.md) — **v1.3 figée le 21 novembre 2026**. Si ce fichier dit autre chose que la méthode, la méthode fait foi.
+Source de vérité du calcul : [`docs/tracker-methode.md`](../../docs/tracker-methode.md) — **v1.4 figée le 1er décembre 2026** (la v1.3 plus les précisions 9 à 20). Si ce fichier dit autre chose que la méthode, la méthode fait foi.
 
 La validation exécutable est dans [`tracker-modele.js`](../../tracker-modele.js) (`validerCatalogue`, `validerFichierSociete`), couverte par `test/tracker-coquilles.test.mjs`. Ce document explique le schéma ; le validateur l'applique.
 
@@ -83,7 +83,7 @@ Rappels de la méthode (§3) : un `10-Q`/`10-K` ne sert que s'il est déposé **
 
 ```json
 {
-  "methode_version": "1.3",
+  "methode_version": "1.4",
   "methode_document": "docs/tracker-methode.md",
   "entreprises": []
 }
@@ -109,7 +109,7 @@ Ces paramètres sont **fixés avant de lire les chiffres de la société** et ne
 ```json
 {
   "entreprise": null,
-  "methode_version": "1.3",
+  "methode_version": "1.4",
   "publications": [],
   "evenements_commerciaux": []
 }

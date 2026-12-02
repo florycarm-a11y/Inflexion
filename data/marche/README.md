@@ -2,7 +2,7 @@
 
 Une couche **à côté** du tracker d'inflexions, qui aide à juger si un signal est déjà dans le cours. Page : [`marche.html`](../../marche.html). Explication publique : [`methode.html#lecture-marche`](../../methode.html).
 
-**Statut : hypothèses non backtestées.** Cette couche est hors du protocole de test de la méthode (`docs/tracker-methode.md`, v1.3 figée) et hors du rejeu en cours. Outil de lecture, pas un conseil en investissement.
+**Statut : hypothèses non backtestées.** Cette couche est hors du protocole de test de la méthode (`docs/tracker-methode.md`, v1.4 figée) et hors du rejeu spatial. Outil de lecture, pas un conseil en investissement.
 
 ## La règle d'or : un flux à sens unique
 

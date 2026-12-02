@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Méthode du tracker d’inflexions — Inflexion</title>
-    <meta name="description" content="Les quatre dimensions, les quatre alertes et les limites du tracker d’inflexions, y compris le bilan complet du backtest, échecs compris. Méthode v1.3, figée le 21 novembre 2026.">
+    <meta name="description" content="Les quatre dimensions, les quatre alertes et les limites du tracker d’inflexions, y compris le bilan complet du backtest, échecs compris. Méthode v1.4, figée le 21 novembre 2026.">
     <link rel="canonical" href="https://inflexionhub.com/methode.html">
     <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" type="image/png" sizes="192x192" href="android-chrome-192x192.png">
@@ -63,8 +63,8 @@
             <p style="margin:0 0 0.5rem"><a class="tk-lien" href="index.html#societes">← Sociétés suivies</a></p>
 
             <div class="tk-statut">
-                <p><strong>Version 1.3, figée le 21 novembre 2026.</strong> C’est la v1.2, figée le 17 novembre 2026, plus huit précisions de texte, toutes validées — dont trois vrais choix. Aucun seuil, aucun poids et aucune alerte ne change par rapport à la v1.2.</p>
-                <p style="margin:0">La seule source de vérité du calcul est le document <span class="tk-donnee">docs/tracker-methode.md</span>. Si cette page dit autre chose, le document fait foi. <strong>Le moteur de la v1.3 est implémenté</strong> — transcription du pseudo-code de la section 6, vérifiée contre les trois suites de référence de la section 13.</p>
+                <p><strong>Version 1.4, figée le 1<sup>er</sup> décembre 2026.</strong> C’est la v1.3, figée le 21 novembre 2026, plus <a class="tk-lien" href="#precisions-v14">douze précisions de texte</a>, numérotées 9 à 20, écrites après la lecture de dix-huit sociétés tirées par règle. Aucun seuil, aucun poids et aucune règle d’alerte ne change. La v1.3 était elle-même la v1.2 plus huit précisions de texte. Cinq fiches du tracker ont été relues avec la v1.4 : chaque changement est consigné sur la fiche concernée.</p>
+                <p style="margin:0">La seule source de vérité du calcul est le document <span class="tk-donnee">docs/tracker-methode.md</span>. Si cette page dit autre chose, le document fait foi. <strong>Le moteur de la v1.4 est implémenté</strong>, inchangé depuis la v1.3 — transcription du pseudo-code de la section 6, vérifiée contre les trois suites de référence de la section 13.</p>
             </div>
 
             <!-- ═══ CE QUE LA MÉTHODE MESURE ═══ -->
@@ -454,6 +454,97 @@
                     <li><strong>Précision 2 — une pré-annonce ne crée pas de ligne.</strong> Le choix inverse se défend pour un outil en direct : une ligne à la pré-annonce aurait signalé la coupe de ChargePoint vingt jours plus tôt. Il n’a pas été testé, et il faudrait écrire comment la ligne définitive se compare.</li>
                     <li><strong>Précision 6 — l’ordre entre plusieurs prévisions.</strong> Elle fixe une lecture parmi plusieurs possibles. Chez Plug Power, sept des dix lignes en désaccord entre les deux lecteurs venaient de la prévision.</li>
                 </ul>
+                <h3 id="precisions-v14">Les douze précisions de la v1.4</h3>
+                <p>Elles viennent de la lecture du <a class="tk-lien" href="#rejeu">rejeu spatial</a>. Chacune précise un texte que la v1.3 laissait ouvert et décrit la lecture déjà faite dans ce rejeu : aucune ne change une de ses alertes. Elles changent en revanche cinq fiches du tracker, relues le 1<sup>er</sup> décembre 2026.</p>
+                <div class="tk-table-defile">
+                    <table class="tk-table">
+                        <caption class="tk-note">Les précisions 9 à 20, leur cas d’origine et leur effet sur les fiches publiques</caption>
+                        <thead>
+                            <tr><th scope="col">N°</th><th scope="col">Ce que la précision tranche</th><th scope="col">Le cas qui l’a montrée</th><th scope="col">Effet sur les fiches publiques</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="tk-donnee">9</td>
+                                <td><strong>D1 se calcule sur le chiffre d’affaires de la thèse ; D2, D4 et le garde-fou de marge brute sur les totaux de la société.</strong> Un segment n’est retenu comme chiffre d’affaires de la thèse que s’il porte entièrement le récit</td>
+                                <td>Iridium, Lockheed Martin (« Space »), Northrop Grumman (« Space Systems ») ; L3Harris et Boeing, segments mixtes, lus sur le total</td>
+                                <td>Aucun : Centrus était déjà lue ainsi</td>
+                            </tr>
+                            <tr>
+                                <td class="tk-donnee">10</td>
+                                <td><strong>La croissance organique ne remplace la croissance publiée que si elle porte sur le chiffre d’affaires de la thèse.</strong> Elle se calcule sur les montants quand le communiqué imprime un rapprochement ; sinon le pourcentage imprimé sert tel quel</td>
+                                <td>RTX et Trimble, lues d’abord sur la croissance publiée, puis relues ; Northrop Grumman, dont l’organique ne porte que sur le total</td>
+                                <td>Vertiv : D1 passe à la croissance organique ; aucun sens ne change sur les lignes déjà publiées</td>
+                            </tr>
+                            <tr>
+                                <td class="tk-donnee">11</td>
+                                <td><strong>Entre deux pourcentages imprimés arrondis à l’unité</strong>, un écart de deux points ou plus donne le sens, un écart nul donne « stable », un écart d’un point est indécidable : sens « stable » et drapeau « hésitation ». Même raisonnement pour tout montant imprimé arrondi : le sens n’est publié que s’il tient aux deux bornes de l’arrondi</td>
+                                <td>Honeywell (six lignes sur douze), Trimble, RTX (carnet au milliard), L3Harris (commandes au dixième de milliard)</td>
+                                <td>SentinelOne : trois lignes portent le drapeau d’hésitation ; leur sens était déjà « stable »</td>
+                            </tr>
+                            <tr>
+                                <td class="tk-donnee">12</td>
+                                <td><strong>Un montant arrondi par la société reste un montant ; une borne n’en est pas un.</strong> « Approximately $1.7 billion » se lit, avec son intervalle. « Over $900 million » est non publié</td>
+                                <td>Trimble (carnet écarté à tort, puis rétabli), Planet Labs, Honeywell (« over $37 billion »)</td>
+                                <td>Aucun</td>
+                            </tr>
+                            <tr>
+                                <td class="tk-donnee">13</td>
+                                <td><strong>Un rapport trimestriel ou annuel déposé le jour même du communiqué fait partie de la publication</strong> : le carnet qu’il porte est publié sur la ligne, même si le communiqué ne l’imprime pas</td>
+                                <td>Trimble, Honeywell, Rocket Lab</td>
+                                <td>Rocket Lab : la Bascule passe du 7 août 2025 au 6 mai 2024. IonQ : la demande devient lisible sur sept lignes ; Rechute le 7 mai 2025, Bascule le 6 août 2025 au lieu du 5 novembre</td>
+                            </tr>
+                            <tr>
+                                <td class="tk-donnee">14</td>
+                                <td><strong>Un quatrième trimestre non imprimé peut se dériver</strong> (exercice moins neuf mois) si la même soustraction redonne au moins un montant trimestriel imprimé dans le même communiqué. Sinon il est non publié</td>
+                                <td>Northrop Grumman (dérivé, vérifié), EchoStar (non publié, rien à vérifier)</td>
+                                <td>Oklo : le quatrième trimestre n’est pas dérivé ; sans effet, le chiffre d’affaires étant nul</td>
+                            </tr>
+                            <tr>
+                                <td class="tk-donnee">15</td>
+                                <td><strong>Un trou dans la série de l’indicateur de demande donne « non publié » sur la ligne</strong>, sans repli sur un autre indicateur, et sans dérivation depuis un total annuel</td>
+                                <td>L3Harris (commandes annuelles seulement aux quatrièmes trimestres)</td>
+                                <td>Aucun</td>
+                            </tr>
+                            <tr>
+                                <td class="tk-donnee">16</td>
+                                <td><strong>Le plafond du barreau 2 ne vaut que pour les annonces.</strong> Un montant inscrit aux comptes (prépaiement reçu, obligation d’achat) se classe sur l’échelle quel que soit le dépôt d’un 8-K rubrique 1.01</td>
+                                <td>AST SpaceMobile</td>
+                                <td>Oklo : vérifié. Le versement de 25 millions de dollars reçu en 2024 est inscrit aux comptes, mais l’échelle ne dit pas si son barreau 3 couvre un versement sans engagement d’achat ferme : barreau tenu à 2</td>
+                            </tr>
+                            <tr>
+                                <td class="tk-donnee">17</td>
+                                <td><strong>La prévision principale est celle du chiffre d’affaires, quel que soit le titre du communiqué.</strong> « Raises guidance » pour le résultat ou la trésorerie ne relève pas le statut si la fourchette de ventes baisse</td>
+                                <td>Northrop Grumman, juillet et octobre 2025 ; L3Harris, avril 2024</td>
+                                <td>Aucun</td>
+                            </tr>
+                            <tr>
+                                <td class="tk-donnee">18</td>
+                                <td><strong>Une cadence de production et un jalon de certification ne sont pas une prévision</strong>, hors pré-revenus. Sans prévision chiffrée d’un exercice, D3 est non publié</td>
+                                <td>Boeing ; EchoStar et Comcast, sans aucun énoncé chiffré</td>
+                                <td>Aucun</td>
+                            </tr>
+                            <tr>
+                                <td class="tk-donnee">19</td>
+                                <td><strong>La liste des dépôts se contrôle dans les deux sens.</strong> Une publication de résultats peut être déposée sous une autre rubrique que 2.02 ; un 8-K rubrique 2.02 peut n’être qu’une pré-annonce ou une refonte de segments, sans ligne</td>
+                                <td>Garmin (rubrique 2.01), Honeywell (sept 8-K 2.02 sans ligne), Boeing</td>
+                                <td>Aucun</td>
+                            </tr>
+                            <tr>
+                                <td class="tk-donnee">20</td>
+                                <td><strong>Une fiche remonte au moins à huit publications</strong>, ou à la cotation si elle est plus récente</td>
+                                <td>Rocket Lab : sur sept publications la Bascule tombe quinze mois trop tard ; Centrus : une Rechute invisible sur quatre</td>
+                                <td>Cinq fiches remontées à huit publications au moins. Vertiv : Bascule le 30 juillet 2025 au lieu du 22 avril 2026. SentinelOne : Bascule le 12 mars 2025, Rechute le 28 mai 2025, Signal faible le 28 août 2025 ; celle du 4 décembre 2025 est inchangée</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <ul class="tk-retenir">
+                    <li><strong>Ce que la v1.4 ne peut pas prétendre.</strong> Ces précisions sont écrites en connaissant le résultat du rejeu spatial : il ne vaut donc pas comme test hors échantillon de la v1.4. Le prochain univers, tiré par règle après ce figement, le sera.</li>
+                    <li><strong>Une alerte relue le dit.</strong> Toute alerte datée par la relecture porte la mention « date établie rétrospectivement », et ce qui était affiché avant est consigné sur la fiche, dans un journal des corrections.</li>
+                    <li><strong>« Au plus tard ».</strong> La première ligne d’une fiche n’émet jamais d’alerte. Quand elle a déjà un solde positif, un régime de bascule a pu s’ouvrir avant le début de la fiche : la première Bascule est alors affichée « au plus tard le… ». La mention tombe si une Rechute, ou deux soldes de suite inférieurs ou égaux à zéro, la précèdent.</li>
+                    <li><strong>Ce qui n’y est pas.</strong> Six choix qui changeraient des alertes — périmètre après une cession, éléments exceptionnels dans la marge, retrait d’une prévision pour cause de rachat, régimes qui battent la mesure, demande qui s’érode sans à-coup, sociétés qui ne laissent que deux ou trois dimensions — restent des candidats pour une version suivante. Rien n’en est adopté.</li>
+                </ul>
+
                 <h3>État de test de la v1.3</h3>
                 <p>La v1.3 <strong>n’a pas de rejeu propre</strong>. Les précisions 3, 4, 5, 6 et 8 sont appliquées dans le rejeu corrigé du 18 novembre 2026, aux lignes où la comparaison a montré un écart ; elles n’ont pas été revérifiées sur les 146 lignes. Les précisions 1 et 2 décrivent ce que ce rejeu faisait déjà. La précision 7 n’a pas été rejouée. Aucune n’a été rejouée sur les sept premiers cas.</p>
                 <p style="margin:0">Un rejeu propre a depuis été <strong>mené</strong>, sur un univers que personne n’a choisi : les sociétés d’un fonds indiciel du spatial, prises à une date passée, filtres et règles publiés <em>avant</em> la première lecture. Il mesure ce que le backtest ne sait pas dire — la part des Bascules suivies d’un succès. Son bilan est <a class="tk-lien" href="#rejeu">publié plus bas</a>, tel qu’il est.</p>
@@ -522,7 +613,7 @@
                 <h3>Ce qu’il faut en retenir</h3>
                 <ul class="tk-retenir">
                     <li><strong>La Bascule ne trie pas les gagnants.</strong> Elle signale une amélioration des preuves. Elle apparaît chez tous les succès, et chez la majorité des échecs.</li>
-                    <li><strong>La Rechute est le signal le plus fiable.</strong> La Bascule se reproduit d’un lecteur à l’autre (10 dates sur 11). La Rechute moins bien (7 en commun, pour 9 et 11). Le Signal faible dépend du lecteur (7 en commun, pour 11 et 8).</li>
+                    <li><strong>La Rechute est le signal le plus fiable de ce backtest.</strong> Le <a class="tk-lien" href="#rejeu">rejeu spatial</a> ne le retrouve pas : trois Rechutes confirmées sur six. La Bascule se reproduit d’un lecteur à l’autre (10 dates sur 11). La Rechute moins bien (7 en commun, pour 9 et 11). Le Signal faible dépend du lecteur (7 en commun, pour 11 et 8).</li>
                     <li><strong>Deux des trois règles ajoutées en v1.2 n’ont rien montré.</strong> Les engagements nets n’ont changé aucune couleur sur 146 publications. La première prévision de bénéfice net ne s’est jamais déclenchée. Le garde-fou de marge brute a retenu deux Bascules chez Plug Power, l’une suivie de 296 points de mieux que le S&amp;P 500 en douze mois (7 mai 2020), l’autre de 102 points de moins (1<sup>er</sup> mars 2023).</li>
                     <li><strong>Les limites.</strong> La liste des dix a été dressée de mémoire, en connaissant le sort des sociétés. La prévision se lit à la main. Les cours de Fisker et de SunPower manquent. Les verdicts de GE Vernova et de Rocket Lab sont provisoires.</li>
                 </ul>
@@ -612,6 +703,7 @@
                     <li><strong>Les cours viennent de Yahoo Finance</strong>, recoupés une fois avec le Nasdaq. Cinq sociétés ont connu une opération sur titres (scissions chez Honeywell et Comcast, regroupements d’actions chez Globalstar, Sirius XM et Virgin Galactic) ; la source ajuste ces opérations, ce qui n’a pas été vérifié à la main. <strong>Recoupement fait le 28 novembre 2026</strong> : sur les trente alertes mesurables, le rendement hors dividendes calculé sur les clôtures du Nasdaq est identique à celui de Yahoo, au dixième de point ; l’écart entre les deux colonnes de Yahoo (ajusté ou non) n’est que le dividende. Le témoin UFO concorde de même sur trois dates. EchoStar a changé de symbole (« ECHO ») : l’ancien, « SATS », désigne aujourd’hui une autre société, et le script contrôle désormais le nom rendu par la source.</li>
                     <li><strong>Un seul lecteur.</strong> Le backtest d’origine avait deux lecteurs indépendants ; celui-ci n’en a qu’un, et deux sociétés (RTX, Trimble) ont dû être relues après une erreur de lecture de la règle de D1.</li>
                     <li><strong>Un seul secteur, une seule période, un marché porteur.</strong> Rien ici ne dit ce que la méthode vaut dans un secteur qui baisse.</li>
+                    <li><strong>Cinq premières Bascules ne sont datées qu’« au plus tard »</strong> (limite ajoutée le 1<sup>er</sup> décembre 2026). La première ligne d’une fiche n’émet jamais d’alerte ; quand elle a déjà un solde positif, un régime de bascule a pu s’ouvrir avant le début de la fiche, et la première Bascule lue n’est qu’une borne. C’est le cas de Garmin (2024-05-01), L3Harris (2024-10-24), Planet Labs (2025-06-04), Rocket Lab (2024-05-06) et RTX (2024-10-22). Sans ces cinq Bascules, il en reste neuf mesurables : quatre satisfont le critère du protocole, et sept font mieux que le seul S&amp;P 500. Le résultat principal — six sur quatorze — ne change pas.</li>
                 </ol>
             </section>
 
@@ -622,7 +714,7 @@
 
                 <h3>Une séparation tenue par la construction</h3>
                 <p>Le flux de données est <strong>à sens unique</strong>. La couche marché lit la dernière alerte émise par le moteur ; elle ne modifie ni un sens, ni un solde, ni une alerte, ni un fichier du tracker. Ses données vivent dans un dossier à part, ses seuils dans un fichier à part, et un test de non-régression vérifie que les soldes et les alertes sont identiques avec et sans elle. À l’écran, un double filet sépare ce que dit le tracker de ce que dit la couche marché.</p>
-                <p>Elle est aussi <strong>hors du protocole de test</strong> : ni le backtest ni le rejeu spatial ne la mesurent, et la v1.3 reste figée telle quelle.</p>
+                <p>Elle est aussi <strong>hors du protocole de test</strong> : ni le backtest ni le rejeu spatial ne la mesurent, et elle ne change rien à la méthode.</p>
 
                 <h3>Trois modules, une étiquette</h3>
                 <ul class="tk-retenir">

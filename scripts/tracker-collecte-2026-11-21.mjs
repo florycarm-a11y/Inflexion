@@ -1,6 +1,7 @@
 /**
  * scripts/tracker-collecte-2026-11-21.mjs — Génère data/tracker/ à partir des MONTANTS BRUTS
- * relevés sur EDGAR le 21 novembre 2026, en appliquant la méthode v1.3 (docs/tracker-methode.md).
+ * relevés sur EDGAR le 21 novembre 2026 et relus le 1er décembre 2026, en appliquant la méthode
+ * v1.4 (docs/tracker-methode.md : la v1.3 plus les précisions 9 à 20).
  *
  * Pourquoi un script plutôt que des JSON écrits à la main : les sens de §4 se DÉDUISENT des
  * montants (croissances, marges, ratios). Les écrire à la main, c'est recopier un calcul sans
@@ -371,7 +372,7 @@ const FICHIERS = {
 // ── Écriture ─────────────────────────────────────────────────────────────────
 
 const catalogue = {
-  methode_version: '1.3',
+  methode_version: '1.4',
   methode_document: 'docs/tracker-methode.md',
   entreprises: ENTREPRISES.map((e) => ({ ...e, entree_tracker: JOUR, fichier: `data/tracker/${e.id}.json` })),
 };
@@ -380,7 +381,7 @@ writeFileSync(new URL('data/tracker/entreprises.json', RACINE), JSON.stringify(c
 for (const e of ENTREPRISES) {
   const f = FICHIERS[e.id];
   writeFileSync(new URL(`data/tracker/${e.id}.json`, RACINE),
-    JSON.stringify({ entreprise: e.id, methode_version: '1.3', ...f }, null, 2) + '\n');
+    JSON.stringify({ entreprise: e.id, methode_version: '1.4', ...f }, null, 2) + '\n');
 }
 
 const total = ENTREPRISES.reduce((n, e) => n + FICHIERS[e.id].publications.length, 0);

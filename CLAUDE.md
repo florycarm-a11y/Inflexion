@@ -10,7 +10,7 @@
 
 **Inflexion** : plateforme d'intelligence financière automatisée (analyses géopolitiques + données de marché). Agrège **15 APIs**, **163 flux RSS** ; Claude Sonnet (briefing) + Claude Haiku (classification, alertes).
 **Production** : https://inflexionhub.com/
-**Tracker d'inflexions** : règles dans `docs/tracker-methode.md` (**v1.3 figée le 2026-11-21**, §6 fait foi, tests = suites §13) ; détail §10.
+**Tracker d'inflexions** : règles dans `docs/tracker-methode.md` (**v1.4 figée le 2026-12-01** = v1.3 + précisions 9 à 20, §6 fait foi, tests = suites §13) ; détail §10.
 
 ## 2. Structure
 

@@ -1,6 +1,8 @@
-# Méthode Inflexion — v1.3
+# Méthode Inflexion — v1.4
 
-> **Statut : figée le 21 novembre 2026.** Proposée le 19 novembre 2026 — la v1.2, figée le 17 novembre 2026, plus huit précisions de texte (section 11) — et validée par Flo le 21 novembre 2026, les huit précisions comprises, dont les trois vrais choix (1, 2 et 6). Aucun seuil, aucun poids et aucune alerte ne change par rapport à la v1.2. L'état de test reste celui de la section 11 : la v1.3 n'a pas de rejeu propre.
+> **Statut : v1.4, figée le 1er décembre 2026.** C'est la v1.3 plus douze précisions de texte, numérotées 9 à 20 (section 11), validées par Flo le 1er décembre 2026 après la lecture de dix-huit sociétés tirées par règle. Aucun seuil, aucun poids et aucune ligne du pseudo-code de la section 6 ne change. Les sections 1 à 10 et 13 sont celles de la v1.3, mot pour mot.
+>
+> **Statut de la v1.3 : figée le 21 novembre 2026.** Proposée le 19 novembre 2026 — la v1.2, figée le 17 novembre 2026, plus huit précisions de texte (section 11) — et validée par Flo le 21 novembre 2026, les huit précisions comprises, dont les trois vrais choix (1, 2 et 6). Aucun seuil, aucun poids et aucune alerte ne change par rapport à la v1.2. L'état de test reste celui de la section 11 : la v1.3 n'a pas de rejeu propre.
 >
 > **Ce fichier est la seule source de vérité du calcul.** Si une page, un script ou un autre document dit autre chose, ce fichier fait foi. En cas de doute sur une phrase, le pseudo-code de la section 6 l'emporte.
 >
@@ -224,6 +226,37 @@ Elles viennent de la comparaison de deux rejeux indépendants de la v1.2 sur dix
 
 **État de test.** La v1.3 n'a pas de rejeu propre. Les précisions 3, 4, 5, 6 et 8 sont appliquées dans le rejeu corrigé du 18 novembre 2026, aux lignes où la comparaison a montré un écart ; elles n'ont pas été revérifiées sur les 146 lignes. Les précisions 1 et 2 décrivent ce que ce rejeu faisait déjà. La précision 7 n'a pas été rejouée. Aucune n'a été rejouée sur les sept premiers cas.
 
+### Les douze précisions de la v1.4
+
+Elles viennent de la lecture du rejeu spatial (dix-huit sociétés, 209 publications, novembre 2026). Chacune précise un texte que la v1.3 laissait ouvert, et décrit la lecture déjà faite dans ce rejeu : **aucune ne change une de ses alertes**. Elles changent en revanche cinq fiches du tracker public, relues le 1er décembre 2026.
+
+| N° | Précision | Ce que disait la v1.3 | Cas qui l'a montrée | Effet sur les fiches publiques |
+|---|---|---|---|---|
+| 9 | **D1 se calcule sur le chiffre d'affaires de la thèse ; D2, D4 et le garde-fou de marge brute sur les totaux de la société.** Un segment n'est retenu comme chiffre d'affaires de la thèse que s'il porte entièrement le récit | D1 parle du « chiffre d'affaires de la thèse », D2 du « chiffre d'affaires du trimestre », sans qualificatif | Iridium, Lockheed Martin (« Space »), Northrop Grumman (« Space Systems ») ; L3Harris et Boeing, segments mixtes, lus sur le total | Aucun : Centrus était déjà lue ainsi |
+| 10 | **La croissance organique ne remplace la croissance publiée que si elle porte sur le chiffre d'affaires de la thèse.** Elle se calcule sur les montants quand le communiqué imprime un rapprochement ; sinon le pourcentage imprimé sert tel quel | « Si la société publie une croissance organique, c'est elle qu'on prend » | RTX et Trimble, lues d'abord sur la croissance publiée, puis relues ; Northrop Grumman, dont l'organique ne porte que sur le total | Vertiv : D1 passe à la croissance organique ; aucun sens ne change sur les lignes déjà publiées |
+| 11 | **Entre deux pourcentages imprimés arrondis à l'unité**, un écart de deux points ou plus donne le sens, un écart nul donne « stable », un écart d'un point est indécidable : sens « stable » et drapeau « hésitation ». Même raisonnement pour tout montant imprimé arrondi : le sens n'est publié que s'il tient aux deux bornes de l'arrondi | « Les seuils sont stricts », sans règle pour un montant arrondi | Honeywell (six lignes sur douze), Trimble, RTX (carnet au milliard), L3Harris (commandes au dixième de milliard) | SentinelOne : trois lignes portent le drapeau d'hésitation ; leur sens était déjà « stable » |
+| 12 | **Un montant arrondi par la société reste un montant ; une borne n'en est pas un.** « Approximately $1.7 billion » se lit, avec son intervalle. « Over $900 million » est non publié | Rien | Trimble (carnet écarté à tort, puis rétabli), Planet Labs, Honeywell (« over $37 billion ») | Aucun |
+| 13 | **Un rapport trimestriel ou annuel déposé le jour même du communiqué fait partie de la publication** : le carnet qu'il porte est publié sur la ligne, même si le communiqué ne l'imprime pas | Précision 4 : un rapport « sert s'il est déposé au plus tard le jour de la publication » | Trimble, Honeywell, Rocket Lab | Rocket Lab : la Bascule passe du 7 août 2025 au 6 mai 2024. IonQ : la demande devient lisible sur sept lignes ; Rechute le 7 mai 2025, Bascule le 6 août 2025 au lieu du 5 novembre |
+| 14 | **Un quatrième trimestre non imprimé peut se dériver** (exercice moins neuf mois) si la même soustraction redonne au moins un montant trimestriel imprimé dans le même communiqué. Sinon il est non publié | Rien | Northrop Grumman (dérivé, vérifié), EchoStar (non publié, rien à vérifier) | Oklo : le quatrième trimestre n'est pas dérivé ; sans effet, le chiffre d'affaires étant nul |
+| 15 | **Un trou dans la série de l'indicateur de demande donne « non publié » sur la ligne**, sans repli sur un autre indicateur, et sans dérivation depuis un total annuel | « On ne le remplace pas » vise l'arrêt définitif, pas le trou | L3Harris (commandes annuelles seulement aux quatrièmes trimestres) | Aucun |
+| 16 | **Le plafond du barreau 2 ne vaut que pour les annonces.** Un montant inscrit aux comptes (prépaiement reçu, obligation d'achat) se classe sur l'échelle quel que soit le dépôt d'un 8-K rubrique 1.01 | « Une annonce qui n'a pas donné lieu au dépôt d'un 8-K rubrique 1.01 ne dépasse pas le barreau 2 » | AST SpaceMobile | Oklo : vérifié. Le versement de 25 millions de dollars reçu en 2024 est inscrit aux comptes, mais l'échelle ne dit pas si son barreau 3 couvre un versement sans engagement d'achat ferme : barreau tenu à 2 |
+| 17 | **La prévision principale est celle du chiffre d'affaires, quel que soit le titre du communiqué.** « Raises guidance » pour le résultat ou la trésorerie ne relève pas le statut si la fourchette de ventes baisse | « La prévision principale est la prévision annuelle de chiffre d'affaires » | Northrop Grumman, juillet et octobre 2025 ; L3Harris, avril 2024 | Aucun |
+| 18 | **Une cadence de production et un jalon de certification ne sont pas une prévision**, hors pré-revenus. Sans prévision chiffrée d'un exercice, D3 est non publié | Le jalon daté vaut « pour un pré-revenus sans prévision chiffrée » | Boeing ; EchoStar et Comcast, sans aucun énoncé chiffré | Aucun |
+| 19 | **La liste des dépôts se contrôle dans les deux sens.** Une publication de résultats peut être déposée sous une autre rubrique que 2.02 ; un 8-K rubrique 2.02 peut n'être qu'une pré-annonce ou une refonte de segments, sans ligne | Précision 2, pour les pré-annonces seulement | Garmin (rubrique 2.01), Honeywell (sept 8-K 2.02 sans ligne), Boeing | Aucun |
+| 20 | **Une fiche remonte au moins à huit publications**, ou à la cotation si elle est plus récente | Rien | Rocket Lab : sur sept publications la Bascule tombe quinze mois trop tard ; Centrus : une Rechute invisible sur quatre | Cinq fiches remontées à huit publications au moins. Vertiv : Bascule le 30 juillet 2025 au lieu du 22 avril 2026. SentinelOne : Bascule le 12 mars 2025, Rechute le 28 mai 2025, Signal faible le 28 août 2025 ; celle du 4 décembre 2025 est inchangée |
+
+**Ce que la v1.4 ne peut pas prétendre.** Ces précisions sont écrites en connaissant le résultat du rejeu spatial : il ne vaut donc pas comme test hors échantillon de la v1.4. Le prochain univers, tiré par règle après ce figement, le sera.
+
+**Une règle de lecture, donnée le 1er décembre 2026 pour la relecture des cinq fiches.** Le texte de la méthode s'applique tel quel. Quand il ne tranche pas, c'est la lecture la moins favorable à la société qui est retenue, et l'hésitation est écrite dans la fiche. Elle a servi deux fois, chez Oklo (barreau tenu à 2 ; jalon de mars 2025 lu « abaissée »).
+
+**Trois mentions d'affichage, qui ne touchent ni au solde ni aux alertes.**
+
+- **« Date établie rétrospectivement le [date] »** : sur toute alerte datée par une relecture postérieure à l'entrée de la société. Ce qui était affiché avant est consigné dans un journal public des corrections.
+- **« Au plus tard le [date] »** : la première ligne d'une fiche n'émet jamais d'alerte (section 6). Quand elle a déjà un solde positif, un régime de bascule a pu s'ouvrir avant le début de la fiche, et la première Bascule lue n'est qu'une borne. La mention tombe si une Rechute, ou deux soldes de suite inférieurs ou égaux à zéro, précèdent cette Bascule : un régime ouvert avant se serait fermé.
+- **La marge au seuil** : quand un sens de D1 tient à moins d'un quart de point du seuil, la ligne écrit les deux taux et l'écart.
+
+**Ce qui n'est pas dans la v1.4.** Les six choix qui changeraient des alertes (périmètre, éléments exceptionnels, retrait d'une prévision pour rachat, hystérésis des régimes, érosion régulière, plancher de dimensions) et l'ambiguïté du barreau 3 sont des candidats pour une v1.5. Rien n'en est adopté.
+
 ## 12. Ce que le backtest a montré
 
 Dix-sept cas. Sept ont servi à construire la méthode : Palantir, Nvidia, Vertiv, Tesla (réussites), Nikola, WeWork, Cisco (échecs). Dix ont servi à la tester, règles figées : AppLovin, ChargePoint, Constellation Energy, CrowdStrike, Fisker, GE Vernova, Peloton, Plug Power, Rocket Lab, SunPower.
@@ -247,6 +280,25 @@ Ce qu'il faut en retenir :
 - **Les limites.** La liste des dix a été dressée de mémoire, en connaissant le sort des sociétés. La prévision se lit à la main. Les cours de Fisker et de SunPower manquent. Les verdicts de GE Vernova et de Rocket Lab sont provisoires.
 
 **Ce que le site peut écrire :** « les preuves s'améliorent » ou « se dégradent », avec la source de chaque chiffre, et le bilan complet du backtest, échecs compris. **Ce qu'il ne peut pas écrire :** qu'une Bascule annonce une réussite, ni aucune promesse de performance.
+
+### Le rejeu spatial, lu en v1.3 (novembre 2026)
+
+Dix-huit sociétés tirées de la composition d'un fonds indiciel du spatial au 31 janvier 2024, règles publiées avant la première lecture ; 209 publications, 40 alertes dont 30 mesurables. Critère fixé d'avance : rendement total à douze mois supérieur à celui du S&P 500 **et** à celui du secteur, la société jugée en étant exclue. Bilan complet, alerte par alerte, avec ses limites : `tracker-bilan-rejeu-spatial.md`.
+
+| Constat | Chiffre |
+|---|---|
+| Bascules conformes au critère | 6 sur 14 mesurables |
+| Rechutes conformes au critère | 3 sur 6 mesurables |
+| Signaux faibles conformes au critère | 1 sur 10 mesurables |
+| Sociétés gagnantes ayant reçu une Bascule | 6 sur 7 |
+| Autres sociétés ayant reçu une Bascule | 8 sur 11 |
+
+Ce qu'il faut en retenir :
+
+- **La Bascule ne trie pas, et le rejeu le confirme** sur un univers que personne n'a choisi.
+- **La Rechute n'y est pas « le signal le plus fiable »** : trois confirmées sur six. Le constat du backtest ne se retrouve pas.
+- **Le Signal faible n'y vaut rien** : un succès sur dix.
+- **Les six Bascules réussies sont des sociétés purement spatiales** ; aucune Bascule d'un conglomérat ne réussit. La méthode lit mieux une société portée tout entière par sa thèse.
 
 ## 13. Suites de référence
 

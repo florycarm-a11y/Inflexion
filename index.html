@@ -191,7 +191,7 @@ onTransitionEnd:e=>{enfant.props.onTransitionEnd?.(e);if(e.target===e.currentTar
 const MEGA_NAV=window.MEGA_NAV
 
 // ─── TRACKER — modèle (tracker-modele.js, chargé avant ce module) ────────────
-// Source de vérité du calcul : docs/tracker-methode.md (v1.3 figée le 21 novembre 2026).
+// Source de vérité du calcul : docs/tracker-methode.md (v1.4 figée le 1er décembre 2026).
 // La home ne réécrit aucune règle : elle consomme le vocabulaire et la validation du modèle.
 
 const TK=window
@@ -398,7 +398,7 @@ return h('section',{id:'societes',className:'py-20 md:py-24'},
 }
 
 // ─── BULLETIN DES ALERTES — Rechutes d'abord ─────────────────────────────────
-// Le solde et les alertes se calculent par le moteur de la v1.3 (TRACKER_MOTEUR, pseudo-code §6,
+// Le solde et les alertes se calculent par le moteur de la v1.4 (TRACKER_MOTEUR, pseudo-code §6,
 // vérifié contre les suites §13). Le bulletin déroule le moteur sur chaque société du catalogue :
 // il ne lit aucune alerte stockée — il n'y en a pas, elles sont dérivées des sens à l'affichage.
 
@@ -462,7 +462,7 @@ return h('section',{id:'alertes',className:'py-20 md:py-24',style:{backgroundCol
   h(Reveal,{delay:0},h('p',{className:'kicker mb-3'},'§ Bulletin — Alertes')),
   h(Reveal,{delay:0},h('h2',{className:'text-3xl md:text-[2.5rem] md:leading-[1.1] font-extrabold text-[#101214] mb-4'},'Rechutes, puis Bascules')),
   h(Reveal,{delay:0.15},h('p',{className:'text-sm text-[#4C5052] max-w-2xl mb-8 leading-relaxed'},
-   'La Rechute passe en premier : c\'est le signal le plus fiable du backtest. Une alerte décrit des publications passées — elle n\'est pas une prévision.'
+   'La Rechute passe en premier : c\'était le signal le plus fiable du backtest d\'origine ; le rejeu spatial ne l\'a confirmée que trois fois sur six. Une alerte décrit des publications passées — elle n\'est pas une prévision.'
   )),
   h('div',{className:'grid grid-cols-1 md:grid-cols-2 gap-6'},
    h(Reveal,{delay:0.3},h('div',null,h(ListeAlertes,{titre:'Rechutes',alertes:etat.rechutes,
