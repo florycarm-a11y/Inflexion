@@ -414,7 +414,7 @@ const publications=f.publications.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.
 let serie
 try{serie=TK.moteurDepuisFichier(e,f)}catch(_){continue}
 serie.forEach((r,i)=>{
-for(const code of r.alertes)sorties.push({id:e.id,nom:e.nom,date:publications[i].date,trimestre:publications[i].trimestre,code,solde:r.solde,mentions:TK.mentionsAlerte(publications[i],serie,i,code)})
+for(const code of r.alertes)sorties.push({id:e.id,nom:e.nom,date:publications[i].date,trimestre:publications[i].trimestre,code,solde:r.solde,mentions:TK.mentionsAlerte(publications[i],serie,i,code,e)})
 })
 }
 return sorties.sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0)
@@ -462,7 +462,7 @@ return h('section',{id:'alertes',className:'py-20 md:py-24',style:{backgroundCol
   h(Reveal,{delay:0},h('p',{className:'kicker mb-3'},'§ Bulletin — Alertes')),
   h(Reveal,{delay:0},h('h2',{className:'text-3xl md:text-[2.5rem] md:leading-[1.1] font-extrabold text-[#101214] mb-4'},'Rechutes, puis Bascules')),
   h(Reveal,{delay:0.15},h('p',{className:'text-sm text-[#4C5052] max-w-2xl mb-8 leading-relaxed'},
-   'La Rechute passe en premier : c\'était le signal le plus fiable du backtest d\'origine ; le rejeu spatial ne l\'a confirmée que trois fois sur six. Une alerte décrit des publications passées — elle n\'est pas une prévision.'
+   'La Rechute passe en premier : c\'était le signal le plus fiable du backtest d\'origine ; le rejeu spatial ne l\'a confirmée que trois fois sur six. Une alerte décrit des publications passées — elle n\'est pas une prévision. Le tracker est en ligne depuis le 21 novembre 2026 : seules les alertes postérieures à cette date sont émises en direct ; les autres ont été établies après coup, à la lecture de publications déjà passées.'
   )),
   h('div',{className:'grid grid-cols-1 md:grid-cols-2 gap-6'},
    h(Reveal,{delay:0.3},h('div',null,h(ListeAlertes,{titre:'Rechutes',alertes:etat.rechutes,

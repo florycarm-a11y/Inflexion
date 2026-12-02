@@ -156,7 +156,7 @@ function rendrePublications(fichier, entreprise) {
     // Les réserves d'une alerte s'écrivent sous la ligne, sur toute la largeur — jamais à sa place.
     var reserves = [];
     calcul.alertes.forEach(function (code) {
-      mentionsAlerte(p, serie, rang, code).forEach(function (m) { reserves.push(libelleAlerte(code) + ' — ' + m + '.'); });
+      mentionsAlerte(p, serie, rang, code, entreprise).forEach(function (m) { reserves.push(libelleAlerte(code) + ' — ' + m + '.'); });
     });
     var cellulesAlertes = calcul.alertes.map(function (code) { return el('li', {}, libelleAlerte(code)); })
       .concat(calcul.retenues.map(function (code) { return el('li', {}, el('span', { class: 'tk-np' }, libelleAlerte(code) + ' retenue')); }));

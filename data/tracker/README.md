@@ -29,7 +29,7 @@ Deux champs facultatifs s'ajoutent à une publication :
 | `lecture_retrospective` | Jour `AAAA-MM-JJ` où la ligne a été relue après l'entrée de la société. Une alerte portée par la ligne s'affiche « date établie rétrospectivement le … » |
 | `remarques` | Tableau de `{ "texte": …, "source": {…} }` : ce que le lecteur doit savoir de la ligne (un sens qui tient à peu, une lecture retenue entre deux). Sans source, la remarque est invalide |
 
-Une troisième mention est **calculée, jamais saisie** (`basculeAuPlusTard` dans `tracker-modele.js`) : quand la première ligne d'une fiche a un solde positif, sa première Bascule s'affiche « au plus tard le … : régime peut-être ouvert avant le début de la fiche ».
+Une mention est **déduite du catalogue** : toute alerte datée d'avant `entree_tracker` s'affiche « établie après coup : société entrée au tracker le … ». Une autre est **calculée, jamais saisie** (`basculeAuPlusTard` dans `tracker-modele.js`) : quand la première ligne d'une fiche a un solde positif, sa première Bascule s'affiche « au plus tard le … : régime peut-être ouvert avant le début de la fiche ».
 
 `_corrections.json` : `{ "corrections": [{ "date", "entreprise", "avant", "apres", "motif", "autre_lecture"? }] }`.
 

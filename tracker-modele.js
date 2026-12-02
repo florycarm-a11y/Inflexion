@@ -522,7 +522,7 @@ function validerEvenement(ev, c, erreurs) {
 }
 
 // ── Mentions d'une alerte ─────────────────────────────────────────────────────
-// Deux réserves que la fiche doit écrire à côté d'une alerte. Elles ne changent ni le solde ni
+// Trois réserves que la fiche doit écrire à côté d'une alerte. Elles ne changent ni le solde ni
 // l'alerte : ce sont des mentions d'affichage, calculées ici pour que la fiche et l'accueil
 // disent la même chose.
 
@@ -554,9 +554,18 @@ function basculeAuPlusTard(serie) {
   return -1;
 }
 
-/** Les mentions à écrire à côté de l'alerte `code` de la publication de rang `rang`. */
-function mentionsAlerte(publication, serie, rang, code) {
+/**
+ * Les mentions à écrire à côté de l'alerte `code` de la publication de rang `rang`.
+ * `entreprise` est l'entrée du catalogue : son jour d'entrée dit si l'alerte a été émise en direct.
+ */
+function mentionsAlerte(publication, serie, rang, code, entreprise) {
   var mentions = [];
+  // Une alerte datée d'avant l'entrée de la société n'a pas été émise en direct : elle a été
+  // établie à la lecture de publications déjà passées. Les jours AAAA-MM-JJ se comparent tels quels.
+  var entree = entreprise && entreprise.entree_tracker;
+  if (entree && publication.date < entree) {
+    mentions.push('établie après coup : société entrée au tracker le ' + jourEnClair(entree));
+  }
   if (code === 'bascule' && basculeAuPlusTard(serie) === rang) {
     mentions.push('au plus tard le ' + jourEnClair(publication.date) + ' : régime peut-être ouvert avant le début de la fiche');
   }

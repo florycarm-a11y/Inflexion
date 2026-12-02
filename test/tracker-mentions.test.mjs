@@ -46,6 +46,21 @@ test('mentions : « au plus tard » sur la seule première Bascule, « rétrospe
   assert.deepEqual([...M.mentionsAlerte({ date: '2025-03-12' }, s, 1, 'signal-faible')], []);
 });
 
+test('après coup : toute alerte datée d’avant l’entrée de la société le dit, et seulement celles-là', () => {
+  const s = serie([0], [2, 'bascule']);
+  const e = { entree_tracker: '2026-11-21' };
+  assert.deepEqual([...M.mentionsAlerte({ date: '2025-03-12' }, s, 1, 'bascule', e)],
+    ['établie après coup : société entrée au tracker le 21 novembre 2026']);
+  // Le jour de l'entrée et après : alerte émise en direct, aucune mention.
+  assert.deepEqual([...M.mentionsAlerte({ date: '2026-11-21' }, s, 1, 'bascule', e)], []);
+  assert.deepEqual([...M.mentionsAlerte({ date: '2026-12-03' }, s, 1, 'bascule', e)], []);
+  // Une alerte relue garde en plus sa mention de relecture.
+  assert.deepEqual([...M.mentionsAlerte({ date: '2025-03-12', lecture_retrospective: '2026-12-01' }, s, 1, 'bascule', e)], [
+    'établie après coup : société entrée au tracker le 21 novembre 2026',
+    'date établie rétrospectivement le 1er décembre 2026',
+  ]);
+});
+
 test('schéma : lecture_retrospective et remarques sont facultatifs, mais contrôlés', () => {
   const fiche = json('data/tracker/sentinelone.json');
   assert.ok(M.validerFichierSociete(fiche, 'sentinelone').valide);
@@ -130,4 +145,24 @@ test('journal des corrections : une entrée par fiche relue, avec avant, après 
   // L'autre lecture d'IonQ (les commandes, Bascule au 5 novembre 2025) est écrite, pas tue.
   const ionq = journal.find((c) => c.entreprise === 'ionq');
   assert.ok(ionq.autre_lecture.includes('5 novembre 2025') && ionq.autre_lecture.includes('commandes'));
+});
+
+test('aucune alerte publique n’est présentée comme émise en direct si elle date d’avant l’entrée', () => {
+  let total = 0;
+  for (const e of catalogue) {
+    assert.match(e.entree_tracker, /^\d{4}-\d{2}-\d{2}$/, `${e.id} : date d'entrée absente du catalogue`);
+    const { pubs, s } = alertesDe(e.id);
+    s.forEach((r, i) => r.alertes.forEach((code) => {
+      total++;
+      const apresCoup = [...M.mentionsAlerte(pubs[i], s, i, code, e)].some((m) => m.startsWith('établie après coup'));
+      assert.equal(apresCoup, pubs[i].date < e.entree_tracker, `${e.id} ${pubs[i].date}`);
+    }));
+  }
+  assert.equal(total, 11, 'onze alertes au catalogue');
+  // La page d'accueil et la page de méthode disent depuis quand le tracker est en ligne.
+  for (const page of ['index.html', 'methode.html']) {
+    const texte = lire(page);
+    assert.ok(texte.includes('en ligne depuis le 21 novembre 2026') && texte.includes('émises en direct'), `${page} : phrase absente`);
+  }
+  assert.ok(lire('methode.html').includes('Méthode v1.4, figée le 1er décembre 2026.'), 'meta description : version et date accordées');
 });

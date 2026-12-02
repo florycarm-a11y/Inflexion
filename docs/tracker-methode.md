@@ -247,9 +247,10 @@ Elles viennent de la lecture du rejeu spatial (dix-huit sociétés, 209 publicat
 
 **Ce que la v1.4 ne peut pas prétendre.** Ces précisions sont écrites en connaissant le résultat du rejeu spatial : il ne vaut donc pas comme test hors échantillon de la v1.4. Le prochain univers, tiré par règle après ce figement, le sera.
 
-**Trois mentions d'affichage, qui ne touchent ni au solde ni aux alertes.**
+**Quatre mentions d'affichage, qui ne touchent ni au solde ni aux alertes.**
 
-- **« Date établie rétrospectivement le [date] »** : sur toute alerte datée par une relecture postérieure à l'entrée de la société. Ce qui était affiché avant est consigné dans un journal public des corrections.
+- **« Établie après coup : société entrée au tracker le [date] »** : sur toute alerte datée d'avant le jour d'entrée de la société, inscrit au catalogue. Le tracker est en ligne depuis le 21 novembre 2026 ; seules les alertes postérieures à l'entrée d'une société sont émises en direct. Les autres ont été établies à la lecture de publications déjà passées.
+- **« Date établie rétrospectivement le [date] »** : en plus de la précédente, sur toute alerte datée par une relecture postérieure à l'entrée de la société. Ce qui était affiché avant est consigné dans un journal public des corrections.
 - **« Au plus tard le [date] »** : la première ligne d'une fiche n'émet jamais d'alerte (section 6). Quand elle a déjà un solde positif, un régime de bascule a pu s'ouvrir avant le début de la fiche, et la première Bascule lue n'est qu'une borne. La mention tombe si une Rechute, ou deux soldes de suite inférieurs ou égaux à zéro, précèdent cette Bascule : un régime ouvert avant se serait fermé.
 - **La marge au seuil** : quand un sens de D1 tient à moins d'un quart de point du seuil, la ligne écrit les deux taux et l'écart.
 
