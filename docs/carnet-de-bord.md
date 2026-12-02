@@ -53,6 +53,7 @@ Le moteur, déroulé sur la fiche publique de `main`, émet une seule alerte : *
 - Actions de classe A de Centrus et de SentinelOne à relever à chaque rapport trimestriel (`data/marche/saisie-manuelle.json`), sinon la ligne passe en « Lecture incomplète ».
 - Décompte du jour du Nasdaq contre sa série mensuelle : à trancher quand l'archive quotidienne aura quelques semaines.
 - Bilan du rejeu à refaire fin 2027, quand les dix alertes « non mesurables » auront leurs douze mois.
+- **Non urgent — nom réservé « Plex ».** La licence d'IBM réserve ce nom pour les versions modifiées ; nos fichiers IBM Plex sont des sous-ensembles renommés `font-NN.woff2`, qui portent toujours ce nom en interne. Savoir si un sous-ensemble est une version modifiée n'a pas été tranché. Deux sorties, un jour : remplacer les sous-ensembles par les fichiers distribués par IBM, ou charger la police par Google Fonts. Textes de licence et mentions de droits : `LICENCES.md` dans `assets/fonts/` et `delta-v2/assets/fonts/` (PR #173).
 
 ### Candidats v1.5 — rien d'adopté
 
