@@ -113,7 +113,7 @@ for (const page of REACT) {
   test(`${page} : en-tête partagé (lien, import, plus de copie ni de règle locale)`, () => {
     const { html, style, script } = partiesDe(page);
     assert.equal(html.split(LIEN).length - 1, 1, `${LIEN} doit apparaître exactement une fois`);
-    const precedent = page === 'briefing.html' ? '<link rel="stylesheet" href="styles.css"/>' : '<link href="assets/design-tokens-v2.css" rel="stylesheet"/>';
+    const precedent = '<link href="assets/design-tokens-v2.css" rel="stylesheet"/>'; // briefing.html aussi, depuis sa migration v2
     assert.ok(html.includes(precedent) && html.indexOf(precedent) < html.indexOf(LIEN), `le lien doit suivre ${precedent}`);
     assert.ok(html.indexOf(LIEN) < html.indexOf('<style>'), 'le lien doit précéder le <style> de la page');
     const locaux = [...style.matchAll(/(?:^|[}\n])((?:\.nav-link|\.mega-|\.nav-scrolled|\.site-header|\.hamburger|\.mobile-overlay|\.menu-item|body\.menu-open|\.nav-state|\.kicker|header :focus-visible|\.logo-scroll|@keyframes menu-item-in)[^{\n]*)\{/g)].map((m) => m[1]);
@@ -127,19 +127,30 @@ for (const page of REACT) {
     } else {
       assert.ok(!/\bNavigation\b/.test(script), 'un dossier ne manipule pas Navigation : renderArticle (coquille) la rend');
     }
-    if (page !== 'briefing.html') assert.ok(style.includes('.v2-chrome :focus-visible{outline-color:var(--editorial-accent-text)}'), 'focus des sections sombres aligné sur la home');
+    assert.ok(style.includes('.v2-chrome :focus-visible{outline-color:var(--editorial-accent-text)}'), 'focus des sections sombres aligné sur la home');
     for (const ancien of ['mega-icon', 'h-[65px]', 'h-[50px]', 'logo-scroll', 'nav-link px-3 py-2 text-sm font-medium', 'mega-trigger:hover', 'mega-menu bg-']) assert.ok(!html.includes(ancien), `${ancien} encore présent`);
   });
 }
 
-test('briefing.html : les 8 jetons de chrome consommés par l\'en-tête, posés localement, identiques au fichier de jetons', () => {
-  const { style } = partiesDe('briefing.html');
-  const jetons = lire('assets/design-tokens-v2.css').match(/\[data-design-regime="editorial"\]\s*\{([^}]*)\}/)[1];
-  for (const j of ['--chrome-ground', '--chrome-scrolled', '--chrome-border', '--chrome-text', '--chrome-text-1', '--chrome-text-2', '--editorial-accent', '--editorial-accent-text']) {
-    const ref = jetons.match(new RegExp(`${j}:\\s*([^;]+);`))[1].trim();
-    const local = style.match(new RegExp(`${j}:\\s*([^;}]+)`));
-    assert.ok(local, `${j} non posé localement (la page ne charge pas design-tokens-v2.css)`);
-    assert.equal(local[1].trim(), ref, `${j} local diverge du fichier de jetons`);
+test('briefing.html : régime editorial et jetons du fichier partagé, plus de jetons locaux ni de styles.css', () => {
+  // Avant sa migration v2, la page posait localement les 8 jetons de chrome consommés par l'en-tête : elle ne chargeait pas design-tokens-v2.css.
+  const { html, style } = partiesDe('briefing.html');
+  assert.ok(/<\/head>\s*<body data-design-regime="editorial">/.test(html), 'la balise <body> réelle (juste après </head>) doit porter data-design-regime="editorial"');
+  assert.ok(html.includes('<link href="assets/design-tokens-v2.css" rel="stylesheet"/>'), 'design-tokens-v2.css doit être lié');
+  assert.ok(!html.includes('styles.css'), 'styles.css (feuille legacy) ne doit plus être chargé : la page est React v2');
+  const locaux = style.match(/--(?:chrome|editorial|motion)-[\w-]+\s*:/g) || [];
+  assert.deepEqual(locaux, [], `jetons redéclarés localement : ${locaux.join(' ')} (ils viennent du fichier de jetons)`);
+});
+
+test('jetons consommés par l\'en-tête partagé et par briefing.html : tous déclarés dans le bloc editorial de design-tokens-v2.css', () => {
+  // Les pages en régime editorial ne reçoivent leurs jetons que de ce bloc : un jeton renommé ou retiré y viderait l'en-tête des 31 pages sans erreur.
+  const bloc = lire('assets/design-tokens-v2.css').match(/\[data-design-regime="editorial"\]\s*\{([^}]*)\}/)[1];
+  const declares = new Set([...bloc.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]));
+  for (const f of ['assets/header-shell.css', 'assets/header-shell.js', 'briefing.html']) {
+    const employes = [...new Set([...lire(f).matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]))];
+    assert.ok(employes.length > 3, `${f} : ${employes.length} jetons trouvés, l'extraction est cassée`);
+    const absents = employes.filter((j) => !declares.has(j));
+    assert.deepEqual(absents, [], `${f} consomme des jetons absents du bloc editorial : ${absents.join(' ')}`);
   }
 });
 

@@ -18,7 +18,7 @@ const DOSSIERS = ['analysis-template.html', 'analyse-ukraine-mer-noire-guerre-at
 const ARTICLES = ['analyse-arctique-groenland-grand-jeu-polaire.html', 'analyse-cloud-ia-pme-europeennes.html', 'analyse-corridor-defense-france-inde.html', 'analyse-cuba-crise-perspectives.html', 'analyse-fta-ue-inde-traite-fiscal.html', 'analyse-madagascar-fragilite-ressources.html', 'analyse-petrole-trump-iran-ormuz.html'];
 const AUTONOMES = [...ARTICLES, 'analyses.html', 'artifact-inflexion.html', 'briefing.html']; // embarquent leur propre copie de Reveal
 const PAGES = [...DOSSIERS, ...AUTONOMES];
-const HERO_DYNAMIQUE = new Set([...DOSSIERS, ...ARTICLES, 'briefing.html']);
+const HERO_DYNAMIQUE = new Set([...DOSSIERS, ...ARTICLES]); // briefing.html a perdu son hero en dégradé animé à sa migration v2
 
 function finDeBloc(css, debut) {
   let profondeur = 0;
@@ -43,7 +43,7 @@ function sansBlocs(css, requete) {
   }
 }
 // Une déclaration `animation:` en boucle (`infinite`) peut garder sa durée : hors de l'échelle à trois jetons (spec §3, boucles décoratives).
-// Une déclaration de jeton (`--motion-*: …`) n'est pas une durée écrite en dur : c'est le jeton lui-même (briefing.html, sans régime v2, les pose localement).
+// Une déclaration de jeton (`--motion-*: …`) n'est pas une durée écrite en dur : c'est le jeton lui-même (aucune page ne les pose plus localement ; garde conservée).
 const sansBoucles = (css) => css.replace(/animation:[^;{}]*\binfinite\b[^;{}]*/g, 'animation:BOUCLE').replace(/--motion-(?:fast|base|slow):[^;}]*/g, '--motion-JETON');
 
 function partiesDe(page) {
@@ -105,7 +105,8 @@ for (const page of PAGES) {
 
   test(`${page} : les :hover du <style> sont sous @media(hover:hover) (le méga-menu s'ouvre au clic : assets/header-shell.js)`, () => {
     const { style } = partiesDe(page);
-    assert.ok(blocMedia(style, 'hover:hover') !== null, 'aucun bloc @media(hover:hover) dans le <style>');
+    // Une page sans aucun :hover (briefing.html : ses cartes ne sont pas cliquables) n'a pas besoin du bloc.
+    if (/:hover/.test(style)) assert.ok(blocMedia(style, 'hover:hover') !== null, 'aucun bloc @media(hover:hover) dans le <style>');
     const horsBloc = (sansBlocs(style, 'hover:hover').match(/[^{}\n]*:hover[^{]*\{/g) || []).map((s) => s.trim());
     assert.deepEqual(horsBloc, [], `:hover hors de @media(hover:hover) : ${horsBloc.join(' ; ')}`);
   });
@@ -160,16 +161,11 @@ test('analyses.html : pastille en motion-safe:animate-pulse, zoom des cartes dan
 });
 
 test('briefing.html : boucles en classes (pulse-live, spin), sommaire en .toc-link, jauge et cartes en jetons', () => {
-  const { style, script } = partiesDe('briefing.html');
-  // Sans régime v2, la page ne reçoit pas assets/design-tokens-v2.css : ses jetons locaux doivent rester identiques au fichier de jetons.
-  const jetons = lire('assets/design-tokens-v2.css').match(/\[data-design-regime="editorial"\]\s*\{([^}]*)\}/)[1];
-  for (const jeton of ['--motion-fast', '--motion-base', '--motion-slow']) {
-    const ref = jetons.match(new RegExp(`${jeton}:\\s*([^;]+);`))[1].trim();
-    const local = style.match(new RegExp(`${jeton}:\\s*([^;}]+)`));
-    assert.ok(local, `${jeton} non posé localement dans briefing.html (la page ne charge pas design-tokens-v2.css)`);
-    assert.equal(local[1].trim(), ref, `${jeton} local diverge du fichier de jetons`);
-  }
-  assert.ok(script.includes("className:'pulse-live'"), 'pastille LIVE : classe .pulse-live attendue');
+  const { html, style, script } = partiesDe('briefing.html');
+  // Depuis sa migration v2, la page reçoit les jetons --motion-* de assets/design-tokens-v2.css (régime editorial) : plus de copie locale.
+  assert.ok(html.includes('<link href="assets/design-tokens-v2.css" rel="stylesheet"/>') && /<\/head>\s*<body data-design-regime="editorial">/.test(html), 'briefing.html doit recevoir les jetons --motion-* du fichier partagé (lien et régime editorial)');
+  assert.ok(!/--motion-(?:fast|base|slow)\s*:/.test(style), 'jetons --motion-* redéclarés localement : ils viennent du fichier de jetons');
+  assert.ok(script.includes("className:'pulse-live'"), 'pastille « En direct » : classe .pulse-live attendue');
   assert.ok(script.includes("className:'spin w-5 h-5"), 'spinner : classe .spin attendue');
   assert.ok(style.includes('@keyframes spin{'), '@keyframes spin manque (le spinner ne tournait pas)');
   assert.ok(style.includes('.toc-link{transition:background-color var(--motion-fast),color var(--motion-fast)}'), 'règle .toc-link attendue');
