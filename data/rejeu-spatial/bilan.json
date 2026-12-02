@@ -1,0 +1,572 @@
+{
+  "protocole": "docs/tracker-univers-spatial.md",
+  "publie": false,
+  "source_cours": "Yahoo Finance, clôtures quotidiennes ajustées",
+  "cours_jusqu_au": "2026-11-27",
+  "alertes": [
+    {
+      "id": "garmin",
+      "alerte": "bascule",
+      "date": "2024-05-01",
+      "fin_fenetre": "2025-05-01",
+      "non_mesurable": null,
+      "rendement": 16.1,
+      "sp500": 13.2,
+      "temoin": 49.2
+    },
+    {
+      "id": "trimble",
+      "alerte": "rechute",
+      "date": "2024-05-03",
+      "fin_fenetre": "2025-05-03",
+      "non_mesurable": null,
+      "rendement": 14.6,
+      "sp500": 11.7,
+      "temoin": 50.7
+    },
+    {
+      "id": "rocket-lab",
+      "alerte": "bascule",
+      "date": "2024-05-06",
+      "fin_fenetre": "2025-05-06",
+      "non_mesurable": null,
+      "rendement": 451,
+      "sp500": 9.7,
+      "temoin": 25
+    },
+    {
+      "id": "globalstar",
+      "alerte": "rechute",
+      "date": "2024-05-08",
+      "fin_fenetre": "2025-05-08",
+      "non_mesurable": null,
+      "rendement": 5.2,
+      "sp500": 10.7,
+      "temoin": 53.5
+    },
+    {
+      "id": "lockheed-martin",
+      "alerte": "signal-faible",
+      "date": "2024-07-23",
+      "fin_fenetre": "2025-07-23",
+      "non_mesurable": null,
+      "rendement": -14.1,
+      "sp500": 16,
+      "temoin": 88.3
+    },
+    {
+      "id": "honeywell",
+      "alerte": "signal-faible",
+      "date": "2024-07-25",
+      "fin_fenetre": "2025-07-25",
+      "non_mesurable": null,
+      "rendement": 13.1,
+      "sp500": 19.9,
+      "temoin": 80.7
+    },
+    {
+      "id": "northrop-grumman",
+      "alerte": "signal-faible",
+      "date": "2024-07-25",
+      "fin_fenetre": "2025-07-25",
+      "non_mesurable": null,
+      "rendement": 23.2,
+      "sp500": 19.9,
+      "temoin": 80.4
+    },
+    {
+      "id": "boeing",
+      "alerte": "rechute",
+      "date": "2024-07-31",
+      "fin_fenetre": "2025-07-31",
+      "non_mesurable": null,
+      "rendement": 16.4,
+      "sp500": 16.3,
+      "temoin": 69.4
+    },
+    {
+      "id": "trimble",
+      "alerte": "signal-faible",
+      "date": "2024-08-06",
+      "fin_fenetre": "2025-08-06",
+      "non_mesurable": null,
+      "rendement": 63.3,
+      "sp500": 22.7,
+      "temoin": 92.2
+    },
+    {
+      "id": "globalstar",
+      "alerte": "signal-faible",
+      "date": "2024-08-08",
+      "fin_fenetre": "2025-08-08",
+      "non_mesurable": null,
+      "rendement": 58.2,
+      "sp500": 21.7,
+      "temoin": 77.9
+    },
+    {
+      "id": "echostar",
+      "alerte": "signal-faible",
+      "date": "2024-08-09",
+      "fin_fenetre": "2025-08-09",
+      "non_mesurable": null,
+      "rendement": 64,
+      "sp500": 20.9,
+      "temoin": 78.2
+    },
+    {
+      "id": "rtx",
+      "alerte": "bascule",
+      "date": "2024-10-22",
+      "fin_fenetre": "2025-10-22",
+      "non_mesurable": null,
+      "rendement": 44.6,
+      "sp500": 16,
+      "temoin": 95.8
+    },
+    {
+      "id": "lockheed-martin",
+      "alerte": "signal-faible",
+      "date": "2024-10-22",
+      "fin_fenetre": "2025-10-22",
+      "non_mesurable": null,
+      "rendement": -13.2,
+      "sp500": 16,
+      "temoin": 97
+    },
+    {
+      "id": "l3harris",
+      "alerte": "bascule",
+      "date": "2024-10-24",
+      "fin_fenetre": "2025-10-24",
+      "non_mesurable": null,
+      "rendement": 22.4,
+      "sp500": 18.4,
+      "temoin": 106.9
+    },
+    {
+      "id": "sirius-xm",
+      "alerte": "rechute",
+      "date": "2024-10-31",
+      "fin_fenetre": "2025-10-31",
+      "non_mesurable": null,
+      "rendement": -14.8,
+      "sp500": 21.5,
+      "temoin": 108.2
+    },
+    {
+      "id": "trimble",
+      "alerte": "bascule",
+      "date": "2024-11-06",
+      "fin_fenetre": "2025-11-06",
+      "non_mesurable": null,
+      "rendement": 8.5,
+      "sp500": 14.8,
+      "temoin": 70.4
+    },
+    {
+      "id": "globalstar",
+      "alerte": "bascule",
+      "date": "2024-11-07",
+      "fin_fenetre": "2025-11-07",
+      "non_mesurable": null,
+      "rendement": 81.9,
+      "sp500": 14.1,
+      "temoin": 68.1
+    },
+    {
+      "id": "boeing",
+      "alerte": "signal-faible",
+      "date": "2025-01-28",
+      "fin_fenetre": "2026-01-28",
+      "non_mesurable": null,
+      "rendement": 35.9,
+      "sp500": 16.5,
+      "temoin": 97.4
+    },
+    {
+      "id": "viasat",
+      "alerte": "bascule",
+      "date": "2025-02-06",
+      "fin_fenetre": "2026-02-06",
+      "non_mesurable": null,
+      "rendement": 338,
+      "sp500": 15.4,
+      "temoin": 63.3
+    },
+    {
+      "id": "iridium",
+      "alerte": "rechute",
+      "date": "2025-02-13",
+      "fin_fenetre": "2026-02-13",
+      "non_mesurable": null,
+      "rendement": -25.6,
+      "sp500": 13.2,
+      "temoin": 75.6
+    },
+    {
+      "id": "boeing",
+      "alerte": "bascule",
+      "date": "2025-04-23",
+      "fin_fenetre": "2026-04-23",
+      "non_mesurable": null,
+      "rendement": 35.8,
+      "sp500": 33.9,
+      "temoin": 153.3
+    },
+    {
+      "id": "globalstar",
+      "alerte": "rechute",
+      "date": "2025-05-08",
+      "fin_fenetre": "2026-05-08",
+      "non_mesurable": null,
+      "rendement": 306.6,
+      "sp500": 32.3,
+      "temoin": 127
+    },
+    {
+      "id": "planet-labs",
+      "alerte": "bascule",
+      "date": "2025-06-04",
+      "fin_fenetre": "2026-06-04",
+      "non_mesurable": null,
+      "rendement": 991,
+      "sp500": 28.6,
+      "temoin": 115.4
+    },
+    {
+      "id": "rtx",
+      "alerte": "bascule",
+      "date": "2025-07-22",
+      "fin_fenetre": "2026-07-22",
+      "non_mesurable": null,
+      "rendement": 32.7,
+      "sp500": 20.3,
+      "temoin": 43.4
+    },
+    {
+      "id": "garmin",
+      "alerte": "bascule",
+      "date": "2025-07-30",
+      "fin_fenetre": "2026-07-30",
+      "non_mesurable": null,
+      "rendement": 36.5,
+      "sp500": 18.3,
+      "temoin": 47.3
+    },
+    {
+      "id": "globalstar",
+      "alerte": "bascule",
+      "date": "2025-08-07",
+      "fin_fenetre": "2026-08-07",
+      "non_mesurable": null,
+      "rendement": 231.2,
+      "sp500": 23.8,
+      "temoin": 50.3
+    },
+    {
+      "id": "lockheed-martin",
+      "alerte": "bascule",
+      "date": "2025-10-21",
+      "fin_fenetre": "2026-10-21",
+      "non_mesurable": null,
+      "rendement": 15.6,
+      "sp500": 16.5,
+      "temoin": 6
+    },
+    {
+      "id": "northrop-grumman",
+      "alerte": "signal-faible",
+      "date": "2025-10-21",
+      "fin_fenetre": "2026-10-21",
+      "non_mesurable": null,
+      "rendement": -8.6,
+      "sp500": 16.5,
+      "temoin": 6.6
+    },
+    {
+      "id": "sirius-xm",
+      "alerte": "bascule",
+      "date": "2025-10-30",
+      "fin_fenetre": "2026-10-30",
+      "non_mesurable": null,
+      "rendement": 30.8,
+      "sp500": 12.4,
+      "temoin": 7.2
+    },
+    {
+      "id": "echostar",
+      "alerte": "signal-faible",
+      "date": "2025-11-06",
+      "fin_fenetre": "2026-11-06",
+      "non_mesurable": null,
+      "rendement": 33.9,
+      "sp500": 11.1,
+      "temoin": 13.2
+    },
+    {
+      "id": "northrop-grumman",
+      "alerte": "bascule",
+      "date": "2026-01-27",
+      "fin_fenetre": "2027-01-27",
+      "non_mesurable": "fenêtre non close",
+      "rendement": null,
+      "sp500": null,
+      "temoin": null
+    },
+    {
+      "id": "l3harris",
+      "alerte": "rechute",
+      "date": "2026-01-29",
+      "fin_fenetre": "2027-01-29",
+      "non_mesurable": "fenêtre non close",
+      "rendement": null,
+      "sp500": null,
+      "temoin": null
+    },
+    {
+      "id": "ast-spacemobile",
+      "alerte": "bascule",
+      "date": "2026-03-02",
+      "fin_fenetre": "2027-03-02",
+      "non_mesurable": "fenêtre non close",
+      "rendement": null,
+      "sp500": null,
+      "temoin": null
+    },
+    {
+      "id": "iridium",
+      "alerte": "signal-faible",
+      "date": "2026-04-23",
+      "fin_fenetre": "2027-04-23",
+      "non_mesurable": "fenêtre non close",
+      "rendement": null,
+      "sp500": null,
+      "temoin": null
+    },
+    {
+      "id": "l3harris",
+      "alerte": "bascule",
+      "date": "2026-04-30",
+      "fin_fenetre": "2027-04-30",
+      "non_mesurable": "fenêtre non close",
+      "rendement": null,
+      "sp500": null,
+      "temoin": null
+    },
+    {
+      "id": "ast-spacemobile",
+      "alerte": "bascule-commerciale",
+      "date": "2026-05-11",
+      "fin_fenetre": "2027-05-11",
+      "non_mesurable": "fenêtre non close",
+      "rendement": null,
+      "sp500": null,
+      "temoin": null
+    },
+    {
+      "id": "comcast",
+      "alerte": "rechute",
+      "date": "2026-07-23",
+      "fin_fenetre": "2027-07-23",
+      "non_mesurable": "fenêtre non close",
+      "rendement": null,
+      "sp500": null,
+      "temoin": null
+    },
+    {
+      "id": "globalstar",
+      "alerte": "rechute",
+      "date": "2026-08-06",
+      "fin_fenetre": "2027-08-06",
+      "non_mesurable": "fenêtre non close",
+      "rendement": null,
+      "sp500": null,
+      "temoin": null
+    },
+    {
+      "id": "honeywell",
+      "alerte": "bascule",
+      "date": "2026-10-22",
+      "fin_fenetre": "2027-10-22",
+      "non_mesurable": "fenêtre non close",
+      "rendement": null,
+      "sp500": null,
+      "temoin": null
+    },
+    {
+      "id": "trimble",
+      "alerte": "rechute",
+      "date": "2026-11-04",
+      "fin_fenetre": "2027-11-04",
+      "non_mesurable": "fenêtre non close",
+      "rendement": null,
+      "sp500": null,
+      "temoin": null
+    }
+  ],
+  "societes": [
+    {
+      "id": "echostar",
+      "ticker": "ECHO",
+      "jusqu_au": "2026-11-27",
+      "rendement": 560,
+      "sp500": 54.2,
+      "temoin": 100.1,
+      "succes": true
+    },
+    {
+      "id": "trimble",
+      "ticker": "TRMB",
+      "jusqu_au": "2026-11-27",
+      "rendement": 6.5,
+      "sp500": 54.2,
+      "temoin": 146.1,
+      "succes": false
+    },
+    {
+      "id": "globalstar",
+      "ticker": "GSAT",
+      "jusqu_au": "2026-11-27",
+      "rendement": 243.7,
+      "sp500": 54.2,
+      "temoin": 132.9,
+      "succes": true
+    },
+    {
+      "id": "sirius-xm",
+      "ticker": "SIRI",
+      "jusqu_au": "2026-11-27",
+      "rendement": -28.7,
+      "sp500": 54.2,
+      "temoin": 148,
+      "succes": false
+    },
+    {
+      "id": "rocket-lab",
+      "ticker": "RKLB",
+      "jusqu_au": "2026-11-27",
+      "rendement": 1165.7,
+      "sp500": 54.2,
+      "temoin": 84.6,
+      "succes": true
+    },
+    {
+      "id": "garmin",
+      "ticker": "GRMN",
+      "jusqu_au": "2026-11-27",
+      "rendement": 148.6,
+      "sp500": 54.2,
+      "temoin": 138.2,
+      "succes": true
+    },
+    {
+      "id": "viasat",
+      "ticker": "VSAT",
+      "jusqu_au": "2026-11-27",
+      "rendement": 187.2,
+      "sp500": 54.2,
+      "temoin": 136.3,
+      "succes": true
+    },
+    {
+      "id": "iridium",
+      "ticker": "IRDM",
+      "jusqu_au": "2026-11-27",
+      "rendement": 30,
+      "sp500": 54.2,
+      "temoin": 143.7,
+      "succes": false
+    },
+    {
+      "id": "virgin-galactic",
+      "ticker": "SPCE",
+      "jusqu_au": "2026-11-27",
+      "rendement": -96.8,
+      "sp500": 54.2,
+      "temoin": 148.2,
+      "succes": false
+    },
+    {
+      "id": "rtx",
+      "ticker": "RTX",
+      "jusqu_au": "2026-11-27",
+      "rendement": 127.8,
+      "sp500": 54.2,
+      "temoin": 139,
+      "succes": false
+    },
+    {
+      "id": "comcast",
+      "ticker": "CMCSA",
+      "jusqu_au": "2026-11-27",
+      "rendement": -33.4,
+      "sp500": 54.2,
+      "temoin": 143.4,
+      "succes": false
+    },
+    {
+      "id": "planet-labs",
+      "ticker": "PL",
+      "jusqu_au": "2026-11-27",
+      "rendement": 384.8,
+      "sp500": 54.2,
+      "temoin": 132,
+      "succes": true
+    },
+    {
+      "id": "l3harris",
+      "ticker": "LHX",
+      "jusqu_au": "2026-11-27",
+      "rendement": 33.7,
+      "sp500": 54.2,
+      "temoin": 141.5,
+      "succes": false
+    },
+    {
+      "id": "honeywell",
+      "ticker": "HON",
+      "jusqu_au": "2026-11-27",
+      "rendement": 24.3,
+      "sp500": 54.2,
+      "temoin": 141.5,
+      "succes": false
+    },
+    {
+      "id": "lockheed-martin",
+      "ticker": "LMT",
+      "jusqu_au": "2026-11-27",
+      "rendement": 51.6,
+      "sp500": 54.2,
+      "temoin": 140.8,
+      "succes": false
+    },
+    {
+      "id": "northrop-grumman",
+      "ticker": "NOC",
+      "jusqu_au": "2026-11-27",
+      "rendement": 31.8,
+      "sp500": 54.2,
+      "temoin": 141.2,
+      "succes": false
+    },
+    {
+      "id": "boeing",
+      "ticker": "BA",
+      "jusqu_au": "2026-11-27",
+      "rendement": -20.3,
+      "sp500": 54.2,
+      "temoin": 142.2,
+      "succes": false
+    },
+    {
+      "id": "ast-spacemobile",
+      "ticker": "ASTS",
+      "jusqu_au": "2026-11-27",
+      "rendement": 825.9,
+      "sp500": 54.2,
+      "temoin": 127.5,
+      "succes": true
+    }
+  ]
+}

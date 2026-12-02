@@ -18,6 +18,146 @@ Entrées **les plus récentes en premier**. Titre = dates réelles de la session
 
 ---
 
+## 2026-11-28 — Bilan du rejeu spatial
+
+**Branche `feat/rejeu-spatial-lot4`, NON POUSSÉE.** Bilan écrit dans `docs/tracker-bilan-rejeu-spatial.md`, calculé par `scripts/rejeu/bilan.mjs`, rendements dans `data/rejeu-spatial/bilan.json`. **Non publié sur le site** ; la règle d'hygiène (aucune société de l'univers au tracker public) reste à lever par Flo.
+
+### Résultat, cours arrêtés au 27 novembre 2026
+
+- 40 alertes : 19 Bascules, 10 Rechutes, 11 Signaux faibles ; 30 mesurables.
+- **Bascule : 6 succès sur 14** au critère du protocole (12 sur 14 contre le seul S&P 500). **Rechute : 3 confirmées sur 6. Signal faible : 1 sur 10.**
+- Rappel : 6 des 7 sociétés qui battent les deux repères ont reçu une Bascule (EchoStar non) ; 8 des 11 autres aussi.
+- Les six Bascules réussies sont toutes sur des sociétés purement spatiales ; aucune Bascule de conglomérat ne réussit.
+
+### Décisions et conventions
+
+- **Même méthode de mesure que le backtest d'origine** (décision de Flo) : clôtures ajustées de Yahoo Finance, cours du jour de l'alerte, cours douze mois plus tard. Yahoo répond de nouveau (point d'accès `v8/finance/chart`), alors qu'il rendait 429 le 25 novembre.
+- **Alertes sans douze mois de recul : « non mesurables »**, comme le protocole l'écrit. Dix sur quarante. Bilan à refaire fin 2027.
+- Deux conventions absentes du protocole, écrites au moment de mesurer et signalées dans le bilan : témoin hors société par le poids fixe du 31 janvier 2024 (ne change aucun verdict) ; société « à succès » = bat les deux repères sur toute la période.
+- Seuls les rendements calculés sont écrits dans le dépôt, pas les séries de cours.
+
+### Pièges déjà payés
+
+- **Un ticker se contrôle.** « SATS » désigne depuis le 20 octobre 2026 une autre société ; EchoStar cote sous « ECHO ». Le premier passage du bilan affichait trois rendements faux pour EchoStar. Le script affiche désormais le nom rendu par la source.
+- **« Première séance à partir de la date » sans borne** rend la première séance d'une série qui commence tard, pour n'importe quelle date antérieure. Tolérance de sept jours, sinon « cours manquants ».
+
+### Rocket Lab complétée — et un écart avec le tracker public
+
+- **Fiche de rejeu propre**, `data/rejeu-spatial/rocket-lab.json`, douze publications (27 février 2024 – 9 novembre 2026). `data/tracker/` n'est pas touché.
+- **La Bascule tombe le 6 mai 2024**, la date du backtest d'origine (précision 4, §11), et le régime tient ensuite sans interruption. La fiche publique l'affiche le **7 août 2025** : elle commence en mai 2025 et tient le carnet pour non publié jusqu'au T4 2025.
+- **Cause, à trancher par Flo** : le communiqué n'imprime le carnet en montant qu'à partir du T4 2025, mais le 10-Q ou le 10-K déposé LE MÊME JOUR porte les obligations restantes, qui sont ce carnet. Précision 4 : utilisable. C'est la lecture de Trimble et de Honeywell. Corriger la fiche publique demande de modifier `scripts/tracker-collecte-2026-11-21.mjs` (jamais le JSON) : non fait, non demandé.
+- Le bilan compte toujours 6 Bascules réussies sur 14 : celle de Rocket Lab change de date, pas de verdict.
+
+### Cours recoupés avec le Nasdaq (demande de Flo)
+
+Lecture ponctuelle du point d'accès `quote/<ticker>/historical`, rien d'écrit dans le dépôt. Sur les trente alertes mesurables, le rendement hors dividendes est **identique** chez Nasdaq et chez Yahoo ; l'écart avec la série ajustée de Yahoo est le dividende. La réserve sur les conditions d'utilisation du Nasdaq (entrée du 26 novembre) vaut pour cette lecture comme pour la collecte.
+
+### Reste à faire
+
+- Décider avec Flo : correction de la fiche publique de Rocket Lab ; levée de la règle d'hygiène pour les dix-huit fiches (le bilan, lui, est repris sur le site, voir ci-dessous).
+- **Bilan repris dans `methode.html#rejeu`** (consigne de Flo du 2026-11-28) : la phrase « Ce que le site peut en dire » mot pour mot, le tableau des trente alertes, les sept limites. Le titre porte le critère du protocole (6 sur 14) ; « 12 sur 14 contre le seul S&P 500 » n'est qu'une colonne, jamais un titre. Un test de `tracker-coquilles` verrouille la section sur le document du bilan : corriger le document d'abord, la page ensuite. La bande du backtest de `index.html` n'a pas été touchée.
+- **Aucun point de comparaison supplémentaire à calculer** (Flo, même jour) : le témoin sectoriel et le rappel suffisent.
+- **Proposition v1.4 complétée** : partie C, règle d'éligibilité à écrire dans le PROCHAIN protocole avant tout tirage — son effet sur ce rejeu n'est pas mesuré, exprès ; et une section sur la couche « lecture de marché », qui ne lit que la dernière alerte d'une fiche (Rocket Lab : étiquette inchangée ; IonQ, Vertiv, SentinelOne, Oklo : inconnu tant que la précision 20 n'est pas lue).
+- **Décisions de Flo du 2026-12-01.** Partie A validée comme texte : la v1.4 = v1.3 + précisions 9 à 20. Partie B : candidats v1.5, rien d'adopté. Partie C : retenue, protocole proposé dans `docs/tracker-protocole-prochain-univers-proposition.md` (rien tiré, rien lu ; 32 sociétés éligibles, 25 Bascules attendues, verdict à ±20 points — à valider).
+- **Point de reprise : application de la partie A aux CINQ fiches publiques ensemble.** Lire d'abord douze publications (IonQ 2, Vertiv 3, SentinelOne 3, Oklo 4 ; Rocket Lab déjà lue), montrer l'avant/après complet à Flo, et seulement ensuite toucher `data/tracker/`. Toute alerte ainsi datée porte « date établie rétrospectivement le [date] », avec un journal public des corrections. La transposition « v1.4 » (méthode, moteur, pages, tests) se fait dans la même livraison, pas avant.
+- Bande backtest de `index.html` : cite le rejeu (6 sur 14) avec lien vers `methode.html#rejeu`.
+- **Piège payé** : les ports 4399 et 4411 sont tenus par des serveurs d'autres worktrees (`lecture-marche`, `tracker-coquilles`). Vérifier le dossier servi (`lsof -a -p <pid> -d cwd`) avant de juger une page, et prendre un port libre.
+- **v1.4 ouverte** : `docs/tracker-methode-v1.4-proposition.md`. Proposition seulement ; `tracker-methode.md` reste la v1.3 figée tant que Flo n'a pas validé.
+
+---
+
+## 2026-11-27 → 2026-11-28 — Rejeu spatial : lecture TERMINÉE (Comcast, L3Harris, Honeywell, Lockheed Martin, Northrop Grumman, Boeing)
+
+**Branche `feat/rejeu-spatial-lot4`, depuis `main` (`70faa381`), NON POUSSÉE.** Worktree : `.claude/worktrees/rejeu-lot4`. La couche « lecture de marché » est dans `main` depuis le 27 novembre (PR #169, fusionnée par Flo) ; sa collecte quotidienne tourne.
+
+### Comcast — plateforme, 11 lignes, une Rechute (2026-07-23)
+
+- **Paramètres de §2** : chiffre d'affaires total (aucun segment spatial) ; indicateur de demande = « Total Connectivity & Platforms Customer Relationships », celui que la société place en tête à l'entrée.
+- **L'indicateur cesse d'être publié au T1 2026** (seules les relations « Residential » restent, série internationale retraitée de Sky Allemagne) : D2 muette sur les trois lignes de 2026, sans remplacement (§2).
+- **D3 muette sur les onze lignes** : aucune prévision chiffrée dans les treize communiqués ni dans leur seconde annexe. Deuxième société du rejeu dans ce cas, après EchoStar.
+- **Garde-fou de marge brute sans objet** : aucune ligne de coût des ventes au compte de résultat.
+- La première ligne passe D1 en baisse à 0,06 point du seuil (écart de −1,058) : montants au million tels qu'imprimés, l'arrondi ne peut pas la renverser.
+
+### Constats à verser au bilan
+
+- **La Rechute de Comcast vient en partie d'un changement de périmètre.** Versant est séparée le 2 janvier 2026 ; à partir du T2 2026, le chiffre d'affaires se compare à un trimestre de 2025 qui la contenait encore. D1 recule, la marge aussi, et la Rechute part avec deux dimensions seulement (D2 et D3 muettes). Même défaut que DISH TV chez EchoStar : la méthode n'a aucune règle de périmètre.
+- **Une Rechute peut partir sur deux dimensions.** Avec D2 et D3 muettes, il suffit que D1 et D4 baissent ensemble. Troisième société à ne laisser que deux ou trois dimensions à la méthode.
+- **D2 muette par régularité, une deuxième fois** : les relations clients de Comcast s'érodent de 0,6 % à 1,6 % par an sans jamais varier de plus d'un point d'une publication à l'autre. Huit lignes « stable » d'affilée, comme Sirius XM.
+
+### Décision de Flo du 27 novembre 2026 — le chiffre d'affaires de la thèse des cinq dernières
+
+Prise **avant toute lecture** des cinq sociétés : un segment n'est retenu comme « chiffre d'affaires de la thèse » que s'il est **entièrement spatial**. Donc : segment pour Lockheed Martin (« Space ») et Northrop Grumman (« Space Systems ») ; chiffre d'affaires total pour L3Harris et Boeing (segment mixte) et pour Honeywell (aucun).
+
+### L3Harris — industriel, 11 lignes : Bascule (2024-10-24), Rechute (2026-01-29), Bascule (2026-04-30)
+
+- **D1 lue sur la croissance organique**, calculée sur les deux montants du tableau de rapprochement du communiqué (précision 3). Une ligne sans croissance organique imprimée (T2 2026) : croissance publiée. `serie()` accepte désormais `croissanceOrganique` par ligne.
+- **Commandes** imprimées au dixième de milliard, lues en intervalle. Trois trous : les quatrièmes trimestres ne donnent que les commandes de l'exercice, le T1 2025 n'en donne aucune → D2 muette, sans repli sur le carnet.
+- **La Rechute du 29 janvier 2026 tient à ce trou.** D1 et D4 baissent, D3 est « nouvelle », D2 est muette : solde −2. Si les commandes du trimestre avaient été imprimées au-dessus de 1,05 fois les ventes (l'exercice affiche 1,3), le solde aurait été −1 et aucune Rechute ne serait partie. À verser au bilan.
+- La prévision est abaissée le 24 avril 2025 « for divestiture » : lue « abaissée », au critère de §5. Encore un effet de périmètre.
+
+### CORRIGÉ le 28 novembre 2026 — la croissance organique de RTX et de Trimble
+
+§4 écrit pour D1 : « si la société publie une croissance organique, c'est elle qu'on prend ». Contrôle sur un communiqué de chacune des douze sociétés lues avant L3Harris : **RTX et Trimble en impriment une, et avaient été lues sur leur croissance publiée.** Les dix autres n'en impriment pas (EchoStar n'emploie le mot que dans une description de marché). Les deux séries ont été relues, D1 seulement.
+
+- **RTX : la Rechute du 28 janvier 2025 disparaît.** Elle venait du comparatif exceptionnel du T3 2023, que la croissance organique neutralise : D1 passe de hausse à baisse au T3 2024 (la Bascule du 22 octobre 2024 tient, solde +2 au lieu de +4), puis de baisse à hausse au T4 2024 (solde 0 au lieu de −2). Restent deux Bascules : 2024-10-22 et 2025-07-22. Source : tableau « Organic Sales Reconciliation » (montants) à partir du T3 2024, pourcentage entier imprimé pour les T1 et T2 2024.
+- **Trimble : aucune alerte ne change** (Rechute 2024-05-03, Signal faible 2024-08-06, Bascule 2024-11-06, Rechute 2026-11-04), bien que la croissance publiée et l'organique diffèrent de douze points certains trimestres : D1 mesure une VARIATION de croissance, et les deux séries bougent ensemble. Deux sens changent (T2 2024 et T2 2026), sans effet. Pourcentages entiers : un écart d'un point entre deux arrondis est indécidable → neutre et drapeau d'hésitation (T2 2024).
+- **Le constat « un comparatif exceptionnel fabrique deux alertes » (RTX) est à réviser au bilan** : avec la croissance organique que la méthode prescrit, D1 n'est plus touchée ; seule D4 reste en hausse au T3 2024 par le même comparatif, et il n'y a plus qu'une alerte.
+- **Leçon** : relire le texte de la dimension avant d'ouvrir une société, pas seulement celui des paramètres.
+
+### Honeywell — industriel, 12 lignes : Signal faible (2024-07-25), Bascule (2026-10-22)
+
+- **Paramètres** : chiffre d'affaires total lu en croissance organique (pourcentage entier, six lignes en hésitation pour un écart d'un point) ; carnet (communiqué, ou obligations restantes du 10-Q déposé le même jour).
+- **Deux scissions en cours de série** (Solstice, 30 octobre 2025 ; Honeywell Aerospace, 29 juin 2026). Lecture décidée avec Flo le 28 novembre 2026 (« l'option la plus logique »), **avant de calculer les soldes** : la prévision se compare à l'ancienne fourchette que la société rebase elle-même dans le communiqué, et se lit « maintenue » avec hésitation quand ventes et croissance organique bougent en sens contraire (23 octobre 2025, 23 juillet 2026) ; le carnet est « non publié » sur la seule ligne de rupture (22 octobre 2026), faute de carnet précédent imprimé sur le nouveau périmètre.
+- **Sensibilité, à verser au bilan** : la Bascule du 22 octobre 2026 ne dépend pas du choix sur le carnet (lue « tel quel », D2 en baisse, le solde serait +2 : Bascule aussi). Elle dépend en revanche de l'hésitation du 23 juillet 2026 : lue « relevée », la Bascule partait un trimestre plus tôt.
+- **Piège** : le fait XBRL `OperatingIncomeLoss` du 10-Q de Honeywell est le profit des SEGMENTS (2 021 contre 1 860 de résultat d'exploitation GAAP au T1 2024). Le résultat d'exploitation se lit dans le tableau de rapprochement du communiqué.
+- **Sept 8-K rubrique 2.02 ne sont pas des publications de résultats** : la liste des dépôts se contrôle dans les deux sens, en trop comme en moins.
+
+### Lockheed Martin — industriel, 11 lignes : Signaux faibles (2024-07-23, 2024-10-22), Bascule (2025-10-21)
+
+- **Première société lue sur un segment** : D1 sur les ventes du segment « Space », D2, D4 et le garde-fou sur les totaux (carnet total, résultat d'exploitation consolidé). Tout est imprimé au million ; aucune hésitation sur la série.
+- **Constat pour le bilan** : trois charges sur programmes classifiés (T4 2024, T2 2025) font baisser D4, puis la font remonter un an plus tard quand ces trimestres servent de comparatif. Même mécanisme que chez RTX ; ici il ne décide d'aucune alerte (la Bascule du 21 octobre 2025 a D4 stable).
+- Extracteur : `scripts/rejeu/lmt.py`. Les libellés changent en 2025 (« Net sales » devient « Sales ») : s'ancrer sur « Total … sales », « Gross profit », « Total consolidated operating profit », « Total backlog ».
+
+### Northrop Grumman — industriel, 11 lignes : Signaux faibles (2024-07-25, 2025-10-21), Bascule (2026-01-27)
+
+- D1 sur les ventes du segment « Space Systems », avec le comparatif que chaque communiqué retraite lui-même (deux redécoupages de segments dans la série). D2, D4 et garde-fou sur les totaux.
+- **Coût des ventes des quatrièmes trimestres dérivé** (exercice moins neuf mois) : le communiqué annuel n'imprime que l'exercice. Dérivation vérifiée au million contre les ventes et le résultat d'exploitation du trimestre, qui sont imprimés. **La Bascule du 27 janvier 2026 tombe sur une de ces lignes** : sans la dérivation, la marge brute aurait été « non calculable » et la Bascule retenue. À dire au bilan.
+- **Le titre dit « raises guidance », la prévision principale baisse** (22 juillet et 21 octobre 2025) : le relèvement porte sur le résultat et la trésorerie, la fourchette de ventes est abaissée deux fois. §5 : la prévision principale est celle de chiffre d'affaires.
+- La croissance organique n'est imprimée que deux fois, pour la société entière : elle ne porte pas sur le chiffre d'affaires de la thèse (le segment) et ne sert pas à D1.
+- Extracteur : `scripts/rejeu/noc.py`.
+
+### Boeing — industriel, 11 lignes : Rechute (2024-07-31), Signal faible (2025-01-28), Bascule (2025-04-23)
+
+- Chiffre d'affaires total, carnet total au million. Le 8-K rubrique 2.02 du 11 octobre 2024 est une pré-annonce : aucune ligne (précision 2).
+- **D3 muette sur les onze lignes** : aucune prévision chiffrée d'exercice depuis janvier 2024, seulement des cadences mensuelles et des jalons de certification. Troisième société sans D3, après EchoStar et Comcast. **Lecture alternative, non retenue** : lire le report de la première livraison du 777-9 (de 2026 à 2027, 29 octobre 2025) comme un abaissement ; le solde de cette ligne passerait de +1 à 0, sans changer aucune alerte.
+- **Le garde-fou de marge brute joue pour la première fois hors pré-revenus** : le coût des ventes dépasse les ventes aux T3 2024, T4 2024 et T3 2025. Aucune Bascule n'était candidate sur ces lignes.
+- La Rechute du 31 juillet 2024 passe D4 à 0,96 point du seuil de cinq points (marge de −6,46 % contre −0,50 %), au million exact.
+
+### LECTURE TERMINÉE le 28 novembre 2026 — dix-huit sociétés sur dix-huit
+
+Dix-sept fiches dans `data/rejeu-spatial/` (197 publications), plus Rocket Lab, dont la série est dans le tracker public. **Rien n'est publié** : `publie: false`, et la règle d'hygiène tient jusqu'au bilan.
+
+Alertes des six dernières sociétés et des deux relues :
+
+| Société | Archétype | Lignes | Résultat |
+|---|---|---:|---|
+| Comcast | plateforme | 11 | Rechute (2026-07-23) |
+| L3Harris | industriel | 11 | Bascule (2024-10-24), Rechute (2026-01-29), Bascule (2026-04-30) |
+| Honeywell | industriel | 12 | Signal faible (2024-07-25), Bascule (2026-10-22) |
+| Lockheed Martin | industriel | 11 | Signaux faibles (2024-07-23, 2024-10-22), Bascule (2025-10-21) |
+| Northrop Grumman | industriel | 11 | Signaux faibles (2024-07-25, 2025-10-21), Bascule (2026-01-27) |
+| Boeing | industriel | 11 | Rechute (2024-07-31), Signal faible (2025-01-28), Bascule (2025-04-23) |
+| RTX (relue) | industriel | 11 | Bascule (2024-10-22), Bascule (2025-07-22) |
+| Trimble (relue) | plateforme | 12 | inchangé |
+
+### Reste à faire
+
+- **Le bilan**, et lui seul : précision et rappel de la Bascule et de la Rechute, sociétés sans alerte, alertes « non mesurables » (fenêtre de douze mois non close : toutes celles postérieures à novembre 2025). Rendement total à douze mois contre le S&P 500 **et** contre UFO, la société jugée en étant exclue — règle fixée au protocole. Il faut une source de cours ; **ne pas réutiliser la couche « lecture de marché »** (hors protocole, et source Nasdaq contestée).
+- Verser au bilan les constats de cette entrée et des précédentes : périmètre (EchoStar, Viasat, Comcast, L3Harris, Honeywell), comparatifs exceptionnels (RTX, Lockheed Martin, Northrop Grumman, Boeing), dimensions muettes (EchoStar, Garmin, Comcast, Boeing), alertes sensibles à une lecture (L3Harris, Honeywell, Northrop Grumman).
+- Honeywell a été relevée par une sonde de bac à sable, non conservée, comme L3Harris et Boeing ; les adresses des communiqués sont dans le générateur.
+
+---
+
 ## 2026-11-26 — Lecture de marché : essai depuis GitHub, dénominateur, publié vs consensus
 
 **Branche `feat/lecture-marche` POUSSÉE sur `origin` (pas `main`), non fusionnée, sans PR.** Décisions de Flo du 26 novembre, appliquées dans l'ordre 3A, 2A, 1A.
@@ -125,7 +265,7 @@ Ce qui invaliderait le rejeu, et donc ce qu'il ne faut pas faire : changer un fi
 | Garmin | 4,662 % | industriel | 12 | 2 Bascules (T1 2024, T2 2025) |
 | Viasat | 4,611 % | plateforme | 12 | 1 Bascule (2025-02-06) |
 | Iridium | 4,426 % | plateforme | 12 | Rechute (2025-02-13), Signal faible (2026-04-23) |
-| RTX | 2,713 % | industriel | 11 | Bascule (2024-10-22), Rechute (2025-01-28), Bascule (2025-07-22) |
+| RTX | 2,713 % | industriel | 11 | Bascule (2024-10-22), Bascule (2025-07-22) — Rechute du 2025-01-28 retirée le 2026-11-28 (D1 organique) |
 | Virgin Galactic | 3,874 % | pré-revenus | 12 | aucune alerte |
 | Planet Labs | 2,642 % | plateforme | 11 | 1 Bascule (2025-06-04) |
 | AST SpaceMobile | 1,605 % | pré-revenus | 12 | Bascule (T4 2025) + **Bascule commerciale** (T1 2026) |

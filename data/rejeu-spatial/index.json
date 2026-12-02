@@ -3,7 +3,7 @@
   "protocole": "docs/tracker-univers-spatial.md",
   "methode_version": "1.3",
   "univers_total": 18,
-  "lues": 11,
+  "lues": 18,
   "publie": false,
   "societes": [
     {
@@ -280,6 +280,181 @@
       },
       "publications": 11,
       "fichier": "data/rejeu-spatial/rtx.json"
+    },
+    {
+      "id": "comcast",
+      "nom": "Comcast",
+      "archetype": "plateforme",
+      "recit": "Spatial — accès à internet, télévision et médias ; diffusion par satellite via Sky",
+      "ca_these": {
+        "valeur": "Chiffre d’affaires total — aucun segment n’est spatial",
+        "source": {
+          "type": "8-K",
+          "date": "2026-10-22",
+          "url": "https://www.sec.gov/Archives/edgar/data/1166691/000162828026066783/ex991-9302026.htm"
+        }
+      },
+      "indicateur_demande": {
+        "type": "clients",
+        "valeur": "Relations clients Connectivity & Platforms, particuliers et entreprises, fin de période",
+        "source": {
+          "type": "8-K",
+          "date": "2024-04-25",
+          "url": "https://www.sec.gov/Archives/edgar/data/1166691/000116669124000028/ex991-3312024.htm"
+        }
+      },
+      "publications": 11,
+      "fichier": "data/rejeu-spatial/comcast.json"
+    },
+    {
+      "id": "l3harris",
+      "nom": "L3Harris",
+      "archetype": "industriel",
+      "recit": "Spatial — électronique de défense, charges utiles et propulsion spatiales",
+      "ca_these": {
+        "valeur": "Chiffre d’affaires total, lu en croissance organique — aucun segment entièrement spatial",
+        "source": {
+          "type": "8-K",
+          "date": "2026-10-29",
+          "url": "https://www.sec.gov/Archives/edgar/data/202058/000020205826000084/exhibit991q3cy26earnings.htm"
+        }
+      },
+      "indicateur_demande": {
+        "type": "commandes",
+        "valeur": "Commandes du trimestre (« orders »), imprimées au dixième de milliard",
+        "source": {
+          "type": "8-K",
+          "date": "2024-04-25",
+          "url": "https://www.sec.gov/Archives/edgar/data/202058/000020205824000102/exhibit991q1cy24earnings.htm"
+        }
+      },
+      "publications": 11,
+      "fichier": "data/rejeu-spatial/l3harris.json"
+    },
+    {
+      "id": "honeywell",
+      "nom": "Honeywell",
+      "archetype": "industriel",
+      "recit": "Spatial — équipements aéronautiques et spatiaux, automatisation industrielle",
+      "ca_these": {
+        "valeur": "Chiffre d’affaires total, lu en croissance organique — aucun segment entièrement spatial",
+        "source": {
+          "type": "8-K",
+          "date": "2026-10-22",
+          "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000141/exhibit99-q32026earningsre.htm"
+        }
+      },
+      "indicateur_demande": {
+        "type": "carnet",
+        "valeur": "Carnet de commandes (communiqué, ou obligations restantes du 10-Q du jour)",
+        "source": {
+          "type": "8-K",
+          "date": "2024-02-01",
+          "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384024000007/exhibit99-q42023earningsre.htm"
+        }
+      },
+      "publications": 12,
+      "fichier": "data/rejeu-spatial/honeywell.json"
+    },
+    {
+      "id": "lockheed-martin",
+      "nom": "Lockheed Martin",
+      "archetype": "industriel",
+      "recit": "Spatial — satellites, lanceurs et missiles stratégiques",
+      "ca_these": {
+        "valeur": "Ventes du segment « Space »",
+        "source": {
+          "type": "8-K",
+          "date": "2026-10-22",
+          "url": "https://www.sec.gov/Archives/edgar/data/936468/000162828026066780/ex991q32026.htm"
+        }
+      },
+      "indicateur_demande": {
+        "type": "carnet",
+        "valeur": "Carnet de commandes total",
+        "source": {
+          "type": "8-K",
+          "date": "2024-04-23",
+          "url": "https://www.sec.gov/Archives/edgar/data/936468/000093646824000050/ex991q12024.htm"
+        }
+      },
+      "publications": 11,
+      "fichier": "data/rejeu-spatial/lockheed-martin.json"
+    },
+    {
+      "id": "northrop-grumman",
+      "nom": "Northrop Grumman",
+      "archetype": "industriel",
+      "recit": "Spatial — satellites, lanceurs et propulsion",
+      "ca_these": {
+        "valeur": "Ventes du segment « Space Systems »",
+        "source": {
+          "type": "8-K",
+          "date": "2026-10-20",
+          "url": "https://www.sec.gov/Archives/edgar/data/1133421/000113342126000037/noc-09302026xearningsrelea.htm"
+        }
+      },
+      "indicateur_demande": {
+        "type": "carnet",
+        "valeur": "Carnet de commandes total",
+        "source": {
+          "type": "8-K",
+          "date": "2024-04-25",
+          "url": "https://www.sec.gov/Archives/edgar/data/1133421/000113342124000025/noc-03312024xearningsrelea.htm"
+        }
+      },
+      "publications": 11,
+      "fichier": "data/rejeu-spatial/northrop-grumman.json"
+    },
+    {
+      "id": "boeing",
+      "nom": "Boeing",
+      "archetype": "industriel",
+      "recit": "Spatial — avions civils, défense, satellites et lanceurs",
+      "ca_these": {
+        "valeur": "Chiffre d’affaires total — « Defense, Space & Security » est un segment mixte",
+        "source": {
+          "type": "8-K",
+          "date": "2026-10-27",
+          "url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067411/a202609sep308kprex991.htm"
+        }
+      },
+      "indicateur_demande": {
+        "type": "carnet",
+        "valeur": "Carnet de commandes total",
+        "source": {
+          "type": "8-K",
+          "date": "2024-04-24",
+          "url": "https://www.sec.gov/Archives/edgar/data/12927/000001292724000022/a202403mar318kprex991.htm"
+        }
+      },
+      "publications": 11,
+      "fichier": "data/rejeu-spatial/boeing.json"
+    },
+    {
+      "id": "rocket-lab",
+      "nom": "Rocket Lab",
+      "archetype": "industriel",
+      "recit": "Spatial — lanceurs et systèmes spatiaux",
+      "ca_these": {
+        "valeur": "Chiffre d’affaires total (lancement et systèmes spatiaux)",
+        "source": {
+          "type": "8-K",
+          "date": "2026-11-09",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000073/rklb-11092026ex991.htm"
+        }
+      },
+      "indicateur_demande": {
+        "type": "carnet",
+        "valeur": "Carnet de commandes (obligations restantes du rapport déposé le jour du communiqué)",
+        "source": {
+          "type": "8-K",
+          "date": "2024-05-06",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819994/000095017024053620/rklb-ex99_1.htm"
+        }
+      },
+      "publications": 12,
+      "fichier": "data/rejeu-spatial/rocket-lab.json"
     }
   ]
 }

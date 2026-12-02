@@ -492,6 +492,13 @@ return h('div',{className:'v2-chrome py-16 md:py-20',style:{backgroundColor:'var
     ))
    )
   ),
+  // Le rejeu spatial (docs/tracker-bilan-rejeu-spatial.md) : même chiffre que le titre de methode.html#rejeu.
+  h(Reveal,{delay:0.3},h('p',{className:'text-base text-[var(--chrome-text-1)] leading-relaxed max-w-3xl mb-10'},
+   'Depuis, la méthode a été rejouée sur dix-huit sociétés du spatial tirées par règle, que personne n\'a choisies\u00a0: ',
+   h('strong',null,'six Bascules mesurables sur quatorze'),
+   ' ont fait mieux que le marché et que leur secteur. ',
+   h('a',{href:'methode.html#rejeu',className:'font-semibold text-[var(--editorial-accent-text)] hover:underline'},'Le bilan du rejeu, alerte par alerte →')
+  )),
   h('div',{className:'grid grid-cols-1 md:grid-cols-2 gap-6'},
    h(Reveal,{delay:0.3},h('div',{className:'border border-[var(--chrome-border)] p-6'},
     h('p',{className:'text-xs font-semibold uppercase tracking-[0.14em] text-[var(--chrome-text-2)] mb-3',style:{fontFamily:"'IBM Plex Mono',monospace"}},'Ce que le site peut écrire'),

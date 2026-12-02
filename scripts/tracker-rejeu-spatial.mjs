@@ -445,6 +445,13 @@ const SATS = [
 // Montants en MILLIONS de dollars, à la décimale qu'imprime le communiqué.
 // ═════════════════════════════════════════════════════════════════════════════
 
+// CORRECTION DU 28 NOVEMBRE 2026 — D1 SE LIT SUR LA CROISSANCE ORGANIQUE (§4). La première lecture
+// avait pris la croissance publiée, que les cessions de 2024 font plonger (« down 12 percent on a
+// year-over-year basis, up 1 percent on an organic basis »). Trimble n'imprime qu'un pourcentage
+// ENTIER, sans tableau de montants : c'est le cas que la précision 3 admet. Entre deux arrondis,
+// un écart de deux points ou plus est sûr, un écart nul est « stable », un écart d'un point est
+// indécidable → lecture neutre et drapeau d'hésitation (une ligne : le T2 2024).
+
 const TRMB_SRC = {
   '2024-02-12': src('8-K', '2024-02-12', `${ARCH}/864749/000086474924000034/a2023q4-8kex991.htm`),
   '2024-05-03': src('8-K', '2024-05-03', `${ARCH}/864749/000086474924000126/a2024q1-8kex991.htm`),
@@ -461,18 +468,19 @@ const TRMB_SRC = {
 };
 
 const TRMB = [
-  { date: '2024-02-12', trimestre: 'T4 2023', ca: 932.4, caAnPasse: 856.5, cout: 355.1, op: 96.9, opAnPasse: 96.7, carnet: 1800, carnetTardif: true, guidance: g(2024, 3570, 3670) },
-  { date: '2024-05-03', trimestre: 'T1 2024', ca: 953.3, caAnPasse: 915.4, cout: 359.7, op: 109.2, opAnPasse: 137.0, carnet: 1700, carnetTardif: true, guidance: g(2024, 3570, 3670) },
-  { date: '2024-08-06', trimestre: 'T2 2024', ca: 870.8, caAnPasse: 993.6, cout: 324.9, op: 61.6, opAnPasse: 93.6, carnet: 1700, carnetTardif: true, guidance: g(2024, 3590, 3670) },
-  { date: '2024-11-06', trimestre: 'T3 2024', ca: 875.8, caAnPasse: 957.3, cout: 300.2, op: 116.4, opAnPasse: 121.3, carnet: 1500, carnetTardif: true, guidance: g(2024, 3625, 3665) },
-  { date: '2025-02-19', trimestre: 'T4 2024', ca: 983.4, caAnPasse: 932.4, cout: 302.2, op: 173.5, opAnPasse: 96.9, carnet: 1700, carnetTardif: true, guidance: g(2025, 3370, 3470) },
-  { date: '2025-05-07', trimestre: 'T1 2025', ca: 840.6, caAnPasse: 953.3, cout: 279.8, op: 97.5, opAnPasse: 109.2, carnet: 1700, carnetTardif: true, guidance: g(2025, 3370, 3470) },
-  { date: '2025-08-06', trimestre: 'T2 2025', ca: 875.7, caAnPasse: 870.8, cout: 277.8, op: 127.8, opAnPasse: 61.6, carnet: 1700, guidance: g(2025, 3480, 3560) },
-  { date: '2025-11-05', trimestre: 'T3 2025', ca: 901.2, caAnPasse: 875.8, cout: 280.1, op: 150.5, opAnPasse: 116.4, carnet: 1700, guidance: g(2025, 3545, 3585) },
-  { date: '2026-02-10', trimestre: 'T4 2025', ca: 969.8, caAnPasse: 983.4, cout: 271.7, op: 216.2, opAnPasse: 173.5, carnet: 2000, carnetTardif: true, guidance: g(2026, 3810, 3910) },
-  { date: '2026-05-06', trimestre: 'T1 2026', ca: 939.9, caAnPasse: 840.6, cout: 293.6, op: 144.0, opAnPasse: 97.5, carnet: 2000, guidance: g(2026, 3835, 3915) },
-  { date: '2026-08-12', trimestre: 'T2 2026', ca: 972.0, caAnPasse: 875.7, cout: 297.1, op: 132.0, opAnPasse: 127.8, carnet: 2000, guidance: g(2026, 3900, 3950) },
-  { date: '2026-11-04', trimestre: 'T3 2026', ca: 966.8, caAnPasse: 901.2, cout: 307.7, op: 142.0, opAnPasse: 150.5, carnet: 2000, guidance: g(2026, 3910, 3940) },
+  { date: '2024-02-12', trimestre: 'T4 2023', ca: 932.4, caAnPasse: 856.5, croissanceOrganique: 3, cout: 355.1, op: 96.9, opAnPasse: 96.7, carnet: 1800, carnetTardif: true, guidance: g(2024, 3570, 3670) },
+  { date: '2024-05-03', trimestre: 'T1 2024', ca: 953.3, caAnPasse: 915.4, croissanceOrganique: 0, cout: 359.7, op: 109.2, opAnPasse: 137.0, carnet: 1700, carnetTardif: true, guidance: g(2024, 3570, 3670) },
+  // Organique de « flat » à « up 1 percent » : un point d'écart entre deux arrondis, indécidable → neutre.
+  { date: '2024-08-06', trimestre: 'T2 2024', ca: 870.8, caAnPasse: 993.6, croissanceOrganique: 1, cout: 324.9, op: 61.6, opAnPasse: 93.6, carnet: 1700, carnetTardif: true, guidance: g(2024, 3590, 3670), hesitation: true },
+  { date: '2024-11-06', trimestre: 'T3 2024', ca: 875.8, caAnPasse: 957.3, croissanceOrganique: 3, cout: 300.2, op: 116.4, opAnPasse: 121.3, carnet: 1500, carnetTardif: true, guidance: g(2024, 3625, 3665) },
+  { date: '2025-02-19', trimestre: 'T4 2024', ca: 983.4, caAnPasse: 932.4, croissanceOrganique: 17, cout: 302.2, op: 173.5, opAnPasse: 96.9, carnet: 1700, carnetTardif: true, guidance: g(2025, 3370, 3470) },
+  { date: '2025-05-07', trimestre: 'T1 2025', ca: 840.6, caAnPasse: 953.3, croissanceOrganique: 2, cout: 279.8, op: 97.5, opAnPasse: 109.2, carnet: 1700, carnetTardif: true, guidance: g(2025, 3370, 3470) },
+  { date: '2025-08-06', trimestre: 'T2 2025', ca: 875.7, caAnPasse: 870.8, croissanceOrganique: 8, cout: 277.8, op: 127.8, opAnPasse: 61.6, carnet: 1700, guidance: g(2025, 3480, 3560) },
+  { date: '2025-11-05', trimestre: 'T3 2025', ca: 901.2, caAnPasse: 875.8, croissanceOrganique: 10, cout: 280.1, op: 150.5, opAnPasse: 116.4, carnet: 1700, guidance: g(2025, 3545, 3585) },
+  { date: '2026-02-10', trimestre: 'T4 2025', ca: 969.8, caAnPasse: 983.4, croissanceOrganique: 4, cout: 271.7, op: 216.2, opAnPasse: 173.5, carnet: 2000, carnetTardif: true, guidance: g(2026, 3810, 3910) },
+  { date: '2026-05-06', trimestre: 'T1 2026', ca: 939.9, caAnPasse: 840.6, croissanceOrganique: 12, cout: 293.6, op: 144.0, opAnPasse: 97.5, carnet: 2000, guidance: g(2026, 3835, 3915) },
+  { date: '2026-08-12', trimestre: 'T2 2026', ca: 972.0, caAnPasse: 875.7, croissanceOrganique: 10, cout: 297.1, op: 132.0, opAnPasse: 127.8, carnet: 2000, guidance: g(2026, 3900, 3950) },
+  { date: '2026-11-04', trimestre: 'T3 2026', ca: 966.8, caAnPasse: 901.2, croissanceOrganique: 7, cout: 307.7, op: 142.0, opAnPasse: 150.5, carnet: 2000, guidance: g(2026, 3910, 3940) },
 ];
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -807,6 +815,17 @@ const IRDM = [
 // communiqué annuel.
 // ═════════════════════════════════════════════════════════════════════════════
 
+// CORRECTION DU 28 NOVEMBRE 2026 — D1 SE LIT SUR LA CROISSANCE ORGANIQUE. §4 : « si la société
+// publie une croissance organique, c'est elle qu'on prend ». La première lecture avait pris la
+// croissance publiée. RTX imprime un tableau « Organic Sales Reconciliation » à partir du T3 2024 :
+// la croissance est calculée sur ses deux montants (variation organique / ventes ajustées de
+// l'année précédente, précision 3). Les T1 et T2 2024 n'impriment que le pourcentage entier
+// (« up 12 percent […] on an organic basis », « up 10 percent ») : non recalculable, donc lu tel
+// quel ; les deux écarts tiennent aux bornes de l'arrondi. Le communiqué hors série du T4 2023
+// n'imprime aucune croissance organique du trimestre : croissance publiée.
+// Effet : le comparatif exceptionnel du T3 2023 ne gonfle plus D1 ; la Bascule du 22 octobre 2024
+// tient avec un solde de +2 au lieu de +4, et la Rechute du 28 janvier 2025 DISPARAÎT.
+
 const RTX_SRC = {
   '2024-01-23': src('8-K', '2024-01-23', `${ARCH}/101829/000010182924000005/a2024-01x238xkerexhibit99.htm`),
   '2024-04-23': src('8-K', '2024-04-23', `${ARCH}/101829/000010182924000011/a2024-04x238xkerexhibit99.htm`),
@@ -826,18 +845,482 @@ const RTX = [
   // Prévision 2024 initiale de 78,0 à 79,0 milliards : imprimée comme fourchette précédente dans
   // le communiqué du 25 juillet 2024, et « réaffirmée » dans celui du 23 avril.
   { date: '2024-01-23', trimestre: 'T4 2023', ca: 19927, caAnPasse: 18093, cout: 15918, op: 1777, opAnPasse: 1491, carnet: 196000, guidance: g(2024, 78000, 79000), horsSerie: true },
-  { date: '2024-04-23', trimestre: 'T1 2024', ca: 19305, caAnPasse: 17214, cout: 15744, op: 1870, opAnPasse: 1687, carnet: 202000, guidance: g(2024, 78000, 79000) },
-  { date: '2024-07-25', trimestre: 'T2 2024', ca: 19721, caAnPasse: 18315, cout: 16141, op: 529, opAnPasse: 1493, carnet: 206000, guidance: g(2024, 78750, 79500) },
-  { date: '2024-10-22', trimestre: 'T3 2024', ca: 20089, caAnPasse: 13464, cout: 16055, op: 2028, opAnPasse: -1396, carnet: 221000, guidance: g(2024, 79250, 79750) },
-  { date: '2025-01-28', trimestre: 'T4 2024', ca: 21623, caAnPasse: 19927, cout: 17388, op: 2111, opAnPasse: 1777, carnet: 218000, guidance: g(2025, 83000, 84000) },
+  { date: '2024-04-23', trimestre: 'T1 2024', ca: 19305, caAnPasse: 17214, croissanceOrganique: 12, cout: 15744, op: 1870, opAnPasse: 1687, carnet: 202000, guidance: g(2024, 78000, 79000) },
+  { date: '2024-07-25', trimestre: 'T2 2024', ca: 19721, caAnPasse: 18315, croissanceOrganique: 10, cout: 16141, op: 529, opAnPasse: 1493, carnet: 206000, guidance: g(2024, 78750, 79500) },
+  { date: '2024-10-22', trimestre: 'T3 2024', ca: 20089, caAnPasse: 13464, croissanceOrganique: 1555 / 18952 * 100, cout: 16055, op: 2028, opAnPasse: -1396, carnet: 221000, guidance: g(2024, 79250, 79750) },
+  { date: '2025-01-28', trimestre: 'T4 2024', ca: 21623, caAnPasse: 19927, croissanceOrganique: 2227 / 19824 * 100, cout: 17388, op: 2111, opAnPasse: 1777, carnet: 218000, guidance: g(2025, 83000, 84000) },
   // Carnet de 218 à 217 milliards : baisse ou stable selon l'arrondi → lecture neutre.
-  { date: '2025-04-22', trimestre: 'T1 2025', ca: 20306, caAnPasse: 19305, cout: 16190, op: 2035, opAnPasse: 1870, carnet: 217000, guidance: g(2025, 83000, 84000), hesitation: true },
-  { date: '2025-07-22', trimestre: 'T2 2025', ca: 21581, caAnPasse: 19721, cout: 17205, op: 2146, opAnPasse: 529, carnet: 236000, guidance: g(2025, 84750, 85500) },
-  { date: '2025-10-21', trimestre: 'T3 2025', ca: 22478, caAnPasse: 20089, cout: 17898, op: 2523, opAnPasse: 2028, carnet: 251000, guidance: g(2025, 86500, 87000) },
-  { date: '2026-01-27', trimestre: 'T4 2025', ca: 24238, caAnPasse: 21623, cout: 19521, op: 2596, opAnPasse: 2111, carnet: 268000, guidance: g(2026, 92000, 93000) },
-  { date: '2026-04-21', trimestre: 'T1 2026', ca: 22076, caAnPasse: 20306, cout: 17482, op: 2555, opAnPasse: 2035, carnet: 271000, guidance: g(2026, 92500, 93500) },
-  { date: '2026-07-23', trimestre: 'T2 2026', ca: 24708, caAnPasse: 21581, cout: 19575, op: 2811, opAnPasse: 2146, carnet: 289000, guidance: g(2026, 95000, 96000) },
-  { date: '2026-10-20', trimestre: 'T3 2026', ca: 24965, caAnPasse: 22478, cout: 19160, op: 3337, opAnPasse: 2523, carnet: 340000, guidance: g(2026, 97000, 97500) },
+  { date: '2025-04-22', trimestre: 'T1 2025', ca: 20306, caAnPasse: 19305, croissanceOrganique: 1521 / 19305 * 100, cout: 16190, op: 2035, opAnPasse: 1870, carnet: 217000, guidance: g(2025, 83000, 84000), hesitation: true },
+  { date: '2025-07-22', trimestre: 'T2 2025', ca: 21581, caAnPasse: 19721, croissanceOrganique: 1783 / 19791 * 100, cout: 17205, op: 2146, opAnPasse: 529, carnet: 236000, guidance: g(2025, 84750, 85500) },
+  { date: '2025-10-21', trimestre: 'T3 2025', ca: 22478, caAnPasse: 20089, croissanceOrganique: 2618 / 20089 * 100, cout: 17898, op: 2523, opAnPasse: 2028, carnet: 251000, guidance: g(2025, 86500, 87000) },
+  { date: '2026-01-27', trimestre: 'T4 2025', ca: 24238, caAnPasse: 21623, croissanceOrganique: 2972 / 21623 * 100, cout: 19521, op: 2596, opAnPasse: 2111, carnet: 268000, guidance: g(2026, 92000, 93000) },
+  { date: '2026-04-21', trimestre: 'T1 2026', ca: 22076, caAnPasse: 20306, croissanceOrganique: 2077 / 20306 * 100, cout: 17482, op: 2555, opAnPasse: 2035, carnet: 271000, guidance: g(2026, 92500, 93500) },
+  { date: '2026-07-23', trimestre: 'T2 2026', ca: 24708, caAnPasse: 21581, croissanceOrganique: 3511 / 21581 * 100, cout: 19575, op: 2811, opAnPasse: 2146, carnet: 289000, guidance: g(2026, 95000, 96000) },
+  { date: '2026-10-20', trimestre: 'T3 2026', ca: 24965, caAnPasse: 22478, croissanceOrganique: 2611 / 22478 * 100, cout: 19160, op: 3337, opAnPasse: 2523, carnet: 340000, guidance: g(2026, 97000, 97500) },
+];
+
+// ═════════════════════════════════════════════════════════════════════════════
+// COMCAST (CMCSA) — plateforme
+//
+// ONZE LIGNES. Le communiqué du quatrième trimestre 2023 date du 25 janvier 2024, avant
+// l'ouverture de la fenêtre de lecture au 1er février : HORS SÉRIE, il ne fournit que les valeurs
+// précédentes de la première ligne (précision 7), comme chez RTX.
+//
+// ARCHÉTYPE : plateforme — services déjà vendus, revenus récurrents (accès à internet, télévision,
+// mobile). CA DE LA THÈSE : le chiffre d'affaires TOTAL, par le repli de §2. Aucun des segments
+// (Residential Connectivity & Platforms, Business Services Connectivity, Media, Studios, Theme
+// Parks) n'est spatial ; la télévision par satellite de Sky n'est pas isolée.
+//
+// INDICATEUR DE DEMANDE : ni commandes ni carnet → nombre de clients. Celui que la société place
+// en tête à l'entrée (communiqué du 25 avril 2024) : « Total Connectivity & Platforms Customer
+// Relationships », particuliers et entreprises réunis. À PARTIR DU T1 2026 LA SOCIÉTÉ CESSE DE LE
+// PUBLIER : la table ne porte plus que les relations « Residential », et la série internationale
+// est retraitée de la cession de Sky Allemagne. §2 : « la dimension devient non publié à partir
+// de là. On ne le remplace pas » → D2 muette sur les trois lignes de 2026. La sous-série des
+// particuliers aux États-Unis est continue, mais la retenir aujourd'hui serait fixer un paramètre
+// en connaissant la suite.
+//
+// D3 EST MUET SUR LES ONZE LIGNES. Les treize communiqués et leur seconde annexe (une notice sur
+// les mesures non GAAP) ont été balayés : aucune prévision chiffrée, d'aucune grandeur. Seules
+// occurrences prospectives : le dividende annualisé, un remboursement d'impôt attendu, la
+// suspension des rachats d'actions. Aucune n'est une prévision au sens de §5.
+//
+// GARDE-FOU DE MARGE BRUTE SANS OBJET : le compte de résultat ne présente aucune ligne de coût
+// des ventes (« Programming and production », « Marketing and promotion », « Other operating and
+// administrative », amortissements) → `cout` absent, §6.
+//
+// PÉRIMÈTRE : Versant est séparée le 2 janvier 2026, mais le communiqué du T1 2026 imprime le
+// comparatif du T1 2025 tel que publié à l'origine (29 887). Lu tel quel (précision 8) ; les
+// agrégats « pro forma » de la société sont non GAAP et ne servent à rien ici.
+//
+// Montants en MILLIONS de dollars, clients en milliers, tels qu'imprimés dans l'annexe 99.1.
+// Les trimestres hors clôture recoupent le balisage du 10-Q déposé le même jour.
+// ═════════════════════════════════════════════════════════════════════════════
+
+const CMCSA_SRC = {
+  '2024-01-25': src('8-K', '2024-01-25', `${ARCH}/1166691/000116669124000005/ex991-12312023.htm`),
+  '2024-04-25': src('8-K', '2024-04-25', `${ARCH}/1166691/000116669124000028/ex991-3312024.htm`),
+  '2024-07-23': src('8-K', '2024-07-23', `${ARCH}/1166691/000116669124000046/ex991-6302024.htm`),
+  '2024-10-31': src('8-K', '2024-10-31', `${ARCH}/1166691/000116669124000054/ex991-9302024.htm`),
+  '2025-01-30': src('8-K', '2025-01-30', `${ARCH}/1166691/000116669125000006/ex991-12312024.htm`),
+  '2025-04-24': src('8-K', '2025-04-24', `${ARCH}/1166691/000116669125000018/ex991-3312025.htm`),
+  '2025-07-31': src('8-K', '2025-07-31', `${ARCH}/1166691/000116669125000034/ex991-6302025.htm`),
+  '2025-10-30': src('8-K', '2025-10-30', `${ARCH}/1166691/000116669125000052/ex991-9302025.htm`),
+  '2026-01-29': src('8-K', '2026-01-29', `${ARCH}/1166691/000162828026003964/ex991-12312025.htm`),
+  '2026-04-23': src('8-K', '2026-04-23', `${ARCH}/1166691/000162828026026685/ex991-3312026.htm`),
+  '2026-07-23': src('8-K', '2026-07-23', `${ARCH}/1166691/000162828026049274/ex991-6302026.htm`),
+  '2026-10-22': src('8-K', '2026-10-22', `${ARCH}/1166691/000162828026066783/ex991-9302026.htm`),
+};
+
+const CMCSA = [
+  { date: '2024-01-25', trimestre: 'T4 2023', ca: 31253, caAnPasse: 30552, op: 4484, opAnPasse: 4530, croissanceClients: croissance(52136, 52425), guidance: null, horsSerie: true },
+  { date: '2024-04-25', trimestre: 'T1 2024', ca: 30058, caAnPasse: 29691, op: 5810, opAnPasse: 5646, croissanceClients: croissance(51971, 52507), guidance: null },
+  { date: '2024-07-23', trimestre: 'T2 2024', ca: 29688, caAnPasse: 30513, op: 6635, opAnPasse: 6709, croissanceClients: croissance(51696, 52280), guidance: null },
+  { date: '2024-10-31', trimestre: 'T3 2024', ca: 32070, caAnPasse: 30115, op: 5859, opAnPasse: 6475, croissanceClients: croissance(51667, 52320), guidance: null },
+  { date: '2025-01-30', trimestre: 'T4 2024', ca: 31915, caAnPasse: 31253, op: 4993, opAnPasse: 4484, croissanceClients: croissance(51609, 52136), guidance: null },
+  { date: '2025-04-24', trimestre: 'T1 2025', ca: 29887, caAnPasse: 30058, op: 5658, opAnPasse: 5810, croissanceClients: croissance(51381, 51971), guidance: null },
+  { date: '2025-07-31', trimestre: 'T2 2025', ca: 30313, caAnPasse: 29688, op: 5992, opAnPasse: 6635, croissanceClients: croissance(51156, 51696), guidance: null },
+  { date: '2025-10-30', trimestre: 'T3 2025', ca: 31198, caAnPasse: 32070, op: 5534, opAnPasse: 5859, croissanceClients: croissance(50947, 51667), guidance: null },
+  { date: '2026-01-29', trimestre: 'T4 2025', ca: 32310, caAnPasse: 31915, op: 3488, opAnPasse: 4993, croissanceClients: croissance(50766, 51609), guidance: null },
+  // L'indicateur fixé à l'entrée n'est plus imprimé : D2 non publié (§2).
+  { date: '2026-04-23', trimestre: 'T1 2026', ca: 31457, caAnPasse: 29887, op: 4135, opAnPasse: 5658, croissanceClients: null, guidance: null },
+  { date: '2026-07-23', trimestre: 'T2 2026', ca: 29940, caAnPasse: 30313, op: 5160, opAnPasse: 5992, croissanceClients: null, guidance: null },
+  { date: '2026-10-22', trimestre: 'T3 2026', ca: 29298, caAnPasse: 31198, op: 5320, opAnPasse: 5534, croissanceClients: null, guidance: null },
+];
+
+// ═════════════════════════════════════════════════════════════════════════════
+// L3HARRIS (LHX) — industriel
+//
+// ONZE LIGNES. Le communiqué du quatrième trimestre 2023 date du 25 janvier 2024 : HORS SÉRIE,
+// il ne fournit que les valeurs précédentes de la première ligne (précision 7).
+//
+// CA DE LA THÈSE : le chiffre d'affaires TOTAL. Décision de Flo du 27 novembre 2026, prise avant
+// toute lecture : un segment n'est retenu que s'il est ENTIÈREMENT spatial. « Space & Airborne
+// Systems » mêle le spatial à l'aéronautique militaire ; il est d'ailleurs refondu en 2026.
+//
+// D1 SE LIT SUR LA CROISSANCE ORGANIQUE (§4 : « si la société publie une croissance organique,
+// c'est elle qu'on prend »). L3Harris imprime un tableau de rapprochement — chiffre d'affaires
+// GAAP, ajustements de périmètre, chiffre d'affaires organique, pour le trimestre et pour son
+// comparatif. La croissance est donc CALCULÉE sur ces deux montants (précision 3), pas lue dans
+// le pourcentage arrondi du titre. Une ligne n'en imprime pas : le T2 2026 (« up 8% », aucun
+// ajustement, aucun tableau) ; la croissance publiée y reprend sa place.
+// PREMIÈRE SOCIÉTÉ DU REJEU LUE AINSI. RTX et Trimble publient aussi une croissance organique et
+// ont été lues sur leur croissance publiée : à revoir, consigné au carnet de bord.
+//
+// INDICATEUR DE DEMANDE : LES COMMANDES (« orders »), première branche de §2. Imprimées au
+// dixième de milliard → intervalle [basse, haute]. Trois trous : les communiqués des quatrièmes
+// trimestres ne donnent que les commandes de l'EXERCICE, et celui du T1 2025 n'en donne aucune.
+// Le quatrième trimestre serait calculable par soustraction, mais rien d'imprimé ne permet de
+// vérifier la dérivation : non publié, et pas de repli sur le carnet (§2).
+// Au T1 2024, 5,5 milliards pour 5 211 millions de ventes enjambe le seuil de 1,05 ; le
+// communiqué imprime lui-même « book-to-bill of 1.06x », ce qui borne les commandes à
+// [1,055 ; 1,065[ fois les ventes : l'intervalle retenu est l'intersection des deux arrondis.
+//
+// D3 : prévision annuelle de chiffre d'affaires, avec l'ancienne fourchette imprimée à côté de
+// la nouvelle. Le 25 avril 2024, la borne basse passe de 20,7 à 20,8 milliards alors que le
+// dirigeant dit « reaffirming revenue » : le milieu monte, critère de §5 → « relevée » (première
+// ligne, aucune alerte n'en dépend). Le 24 avril 2025, la fourchette est abaissée « for
+// divestiture » (cession de l'aviation commerciale) : le milieu baisse → « abaissée », telle que
+// §5 la définit. La méthode n'a pas de règle de périmètre ; constat versé au bilan.
+//
+// Montants en MILLIONS de dollars, tels qu'imprimés dans l'annexe 99.1. Coût des ventes =
+// « Cost of revenue ». Les trimestres hors clôture recoupent le balisage du 10-Q.
+// ═════════════════════════════════════════════════════════════════════════════
+
+const LHX_SRC = {
+  '2024-01-25': src('8-K', '2024-01-25', `${ARCH}/202058/000020205824000010/exhibit991q4cy23earnings.htm`),
+  '2024-04-25': src('8-K', '2024-04-25', `${ARCH}/202058/000020205824000102/exhibit991q1cy24earnings.htm`),
+  '2024-07-25': src('8-K', '2024-07-25', `${ARCH}/202058/000020205824000139/exhibit991q2cy24earnings.htm`),
+  '2024-10-24': src('8-K', '2024-10-24', `${ARCH}/202058/000020205824000166/exhibit991q3cy24earnings.htm`),
+  '2025-01-30': src('8-K', '2025-01-30', `${ARCH}/202058/000020205825000011/exhibit991q4cy24earnings.htm`),
+  '2025-04-24': src('8-K', '2025-04-24', `${ARCH}/202058/000020205825000098/exhibit991q1cy25earnings.htm`),
+  '2025-07-24': src('8-K', '2025-07-24', `${ARCH}/202058/000020205825000147/exhibit991q2cy25earnings.htm`),
+  '2025-10-30': src('8-K', '2025-10-30', `${ARCH}/202058/000020205825000169/exhibit991q3cy25earnings.htm`),
+  '2026-01-29': src('8-K', '2026-01-29', `${ARCH}/202058/000020205826000008/exhibit991q4cy25earnings.htm`),
+  '2026-04-30': src('8-K', '2026-04-30', `${ARCH}/202058/000020205826000032/exhibit991q1cy26earnings.htm`),
+  '2026-07-29': src('8-K', '2026-07-29', `${ARCH}/202058/000020205826000054/exhibit991q2cy26earnings.htm`),
+  '2026-10-29': src('8-K', '2026-10-29', `${ARCH}/202058/000020205826000084/exhibit991q3cy26earnings.htm`),
+};
+
+// croissanceOrganique : chiffre d'affaires organique du trimestre contre celui de son comparatif,
+// les deux montants du tableau de rapprochement du communiqué du jour.
+const LHX = [
+  { date: '2024-01-25', trimestre: 'T4 2023', ca: 5340, caAnPasse: 4578, croissanceOrganique: croissance(4639, 4570), cout: 3935, op: 154, opAnPasse: 495, commandes: null, guidance: g(2024, 20700, 21300), horsSerie: true },
+  { date: '2024-04-25', trimestre: 'T1 2024', ca: 5211, caAnPasse: 4471, croissanceOrganique: croissance(4669, 4462), cout: 3863, op: 378, opAnPasse: 393, commandes: [5498, 5550], guidance: g(2024, 20800, 21300) },
+  { date: '2024-07-25', trimestre: 'T2 2024', ca: 5299, caAnPasse: 4693, croissanceOrganique: croissance(4718, 4674), cout: 3939, op: 476, opAnPasse: 400, commandes: [5150, 5250], guidance: g(2024, 21000, 21300) },
+  { date: '2024-10-24', trimestre: 'T3 2024', ca: 5292, caAnPasse: 4915, croissanceOrganique: croissance(5133, 4873), cout: 3873, op: 495, opAnPasse: 479, commandes: [7150, 7250], guidance: g(2024, 21100, 21300) },
+  // Commandes de l'exercice seulement (24,2 milliards) : le trimestre n'est pas publié.
+  { date: '2025-01-30', trimestre: 'T4 2024', ca: 5523, caAnPasse: 5340, croissanceOrganique: croissance(5523, 5286), cout: 4126, op: 569, opAnPasse: 154, commandes: null, guidance: g(2025, 21800, 22200) },
+  // Aucune commande imprimée. Prévision ramenée de 21,8–22,2 à 21,4–21,7 « for divestiture ».
+  { date: '2025-04-24', trimestre: 'T1 2025', ca: 5132, caAnPasse: 5211, croissanceOrganique: croissance(5132, 5160), cout: 3782, op: 525, opAnPasse: 378, commandes: null, guidance: g(2025, 21400, 21700) },
+  { date: '2025-07-24', trimestre: 'T2 2025', ca: 5426, caAnPasse: 5299, croissanceOrganique: croissance(5426, 5117), cout: 4091, op: 571, opAnPasse: 476, commandes: [8250, 8350], guidance: g(2025, 21750, 21750) },
+  { date: '2025-10-30', trimestre: 'T3 2025', ca: 5659, caAnPasse: 5292, croissanceOrganique: croissance(5659, 5124), cout: 4165, op: 621, opAnPasse: 495, commandes: [6650, 6750], guidance: g(2025, 22000, 22000) },
+  // Commandes de l'exercice seulement (27,5 milliards).
+  { date: '2026-01-29', trimestre: 'T4 2025', ca: 5648, caAnPasse: 5523, croissanceOrganique: croissance(5648, 5345), cout: 4202, op: 393, opAnPasse: 569, commandes: null, guidance: g(2026, 23000, 23500) },
+  { date: '2026-04-30', trimestre: 'T1 2026', ca: 5744, caAnPasse: 5132, croissanceOrganique: croissance(5744, 4986), cout: 4342, op: 652, opAnPasse: 525, commandes: [7750, 7850], guidance: g(2026, 23000, 23500) },
+  // Aucune croissance organique imprimée (« up 8% ») : croissance publiée.
+  { date: '2026-07-29', trimestre: 'T2 2026', ca: 5881, caAnPasse: 5426, cout: 4379, op: 654, opAnPasse: 571, commandes: [7250, 7350], guidance: g(2026, 23200, 23700) },
+  { date: '2026-10-29', trimestre: 'T3 2026', ca: 6060, caAnPasse: 5659, croissanceOrganique: croissance(6060, 5556), cout: 4448, op: 786, opAnPasse: 621, commandes: [19250, 19350], guidance: g(2026, 23500, 23700) },
+];
+
+// ═════════════════════════════════════════════════════════════════════════════
+// HONEYWELL (HON) — industriel
+//
+// DOUZE LIGNES : le communiqué du quatrième trimestre 2023 date du 1er février 2024, premier jour
+// de la fenêtre. Hors série : le 26 octobre 2023. Sept autres 8-K rubrique 2.02 de la période ne
+// sont pas des publications de résultats (acquisition, refonte des segments, mises à jour) :
+// précision 2, aucune ligne ; ce qu'ils annoncent se lit à la publication suivante.
+//
+// CA DE LA THÈSE : le chiffre d'affaires TOTAL (décision de Flo du 27 novembre 2026 : un segment
+// n'est retenu que s'il est entièrement spatial ; « Aerospace Technologies » ne l'est pas).
+// D1 SUR LA CROISSANCE ORGANIQUE (§4), imprimée en POURCENTAGE ENTIER sans tableau de montants :
+// c'est le cas que la précision 3 admet. Entre deux arrondis, un écart de deux points ou plus est
+// sûr, un écart nul est « stable », un écart d'un point est indécidable → lecture neutre et
+// drapeau d'hésitation. SIX lignes sur douze sont dans ce cas : la série bouge peu.
+// Au T4 2025, l'organique imprimé (11 %) est celui des ventes « ajustées » ; c'est le seul que le
+// communiqué donne, et l'écart avec la ligne précédente (6 %) ne dépend pas de cette nuance.
+//
+// INDICATEUR DE DEMANDE : LE CARNET, imprimé en montant à l'entrée (« $31.8 billion ») ; les
+// commandes ne sont données qu'en variation. Le communiqué ne l'imprime pas chaque trimestre,
+// mais le 10-Q déposé LE MÊME JOUR porte les obligations restantes, qui lui correspondent
+// (32 012 pour « $32.0 billion ») : utilisable (précision 4). Aux quatrièmes trimestres, le 10-K
+// est déposé après : la ligne lit le montant arrondi du communiqué (31,8 puis 35,3 milliards,
+// d'où `demiArrondiCarnet`). Le communiqué du T4 2025 n'imprime que « over $37 billion » : une
+// borne, pas un montant → non publié sur la ligne (précédent Planet Labs) ; le 10-K (37 475)
+// sert de valeur précédente à la suivante.
+//
+// D4 : le compte de résultat n'a pas de ligne de résultat d'exploitation ; le montant GAAP vient
+// du tableau de rapprochement du communiqué (« Operating income »). NE PAS se servir du fait XBRL
+// `OperatingIncomeLoss` du 10-Q : c'est le profit des segments (2 021 contre 1 860 au T1 2024).
+//
+// DEUX SCISSIONS EN COURS DE SÉRIE — Solstice (30 octobre 2025) et Honeywell Aerospace (29 juin
+// 2026) — et la méthode n'a aucune règle de périmètre. Lecture retenue (Flo, 28 novembre 2026 :
+// « l'option la plus logique »), décidée AVANT de calculer les soldes :
+//  · PRÉVISION : la société imprime l'ancienne fourchette ramenée au nouveau périmètre à côté de
+//    la nouvelle ; ce sont ces deux-là qu'on compare (précision 8, « tel que le communiqué
+//    l'imprime »). Le 23 octobre 2025 (40,1–40,6 rebasé → 40,7–40,9, mais 40,8–41,3 publié avant)
+//    et le 23 juillet 2026 (19,9–20,2 → 19,8–20,0, croissance organique relevée de 2–3 % à
+//    3–4 %), les deux lectures sont de sens contraire → « maintenue » et hésitation (§3).
+//  · CARNET : le 22 octobre 2026, 18 798 contre 38 008 un trimestre plus tôt n'est que la
+//    scission ; le communiqué n'imprime aucun carnet précédent sur le nouveau périmètre → D2 non
+//    publié sur cette ligne (« ce qui manque est non publié »), la valeur servant à la suivante.
+//  · D1 et D4 se lisent sur l'organique et sur les comparatifs retraités que le communiqué du
+//    jour imprime (4 994 contre 4 929 au T3 2026).
+//
+// Montants en MILLIONS de dollars. Coût des ventes = « Cost of products and services sold ».
+// ═════════════════════════════════════════════════════════════════════════════
+
+const HON_SRC = {
+  '2023-10-26': src('8-K', '2023-10-26', `${ARCH}/773840/000077384023000083/exhibit99-q32023earningsre.htm`),
+  '2024-02-01': src('8-K', '2024-02-01', `${ARCH}/773840/000077384024000007/exhibit99-q42023earningsre.htm`),
+  '2024-04-25': src('8-K', '2024-04-25', `${ARCH}/773840/000077384024000045/exhibit99-q12024earningsre.htm`),
+  '2024-07-25': src('8-K', '2024-07-25', `${ARCH}/773840/000077384024000081/exhibit99-q22024earningsre.htm`),
+  '2024-10-24': src('8-K', '2024-10-24', `${ARCH}/773840/000077384024000097/exhibit99-q32024earningsre.htm`),
+  '2025-02-06': src('8-K', '2025-02-06', `${ARCH}/773840/000077384025000005/exhibit991-q42024earningsr.htm`),
+  '2025-04-29': src('8-K', '2025-04-29', `${ARCH}/773840/000077384025000035/exhibit99-q12025earningsre.htm`),
+  '2025-07-24': src('8-K', '2025-07-24', `${ARCH}/773840/000077384025000062/exhibit99-q22025earningsre.htm`),
+  '2025-10-23': src('8-K', '2025-10-23', `${ARCH}/773840/000077384025000104/exhibit99-q32025earningsre.htm`),
+  '2026-01-29': src('8-K', '2026-01-29', `${ARCH}/773840/000077384026000006/exhibit991-q42025earningsr.htm`),
+  '2026-04-23': src('8-K', '2026-04-23', `${ARCH}/773840/000077384026000055/exhibit99-q12026earningsre.htm`),
+  '2026-07-23': src('8-K', '2026-07-23', `${ARCH}/773840/000077384026000120/exhibit99-q22026earningsre.htm`),
+  '2026-10-22': src('8-K', '2026-10-22', `${ARCH}/773840/000077384026000141/exhibit99-q32026earningsre.htm`),
+};
+
+// croissanceOrganique : pourcentage entier imprimé. carnetTardif : la valeur ne compte pas sur
+// la ligne mais sert de valeur précédente à la suivante (10-K tardif, ou rupture de périmètre).
+const HON = [
+  { date: '2023-10-26', trimestre: 'T3 2023', ca: 9212, caAnPasse: 8951, croissanceOrganique: 2, cout: 5670, op: 1926, opAnPasse: 1742, carnet: 31352, guidance: g(2023, 36800, 37100), horsSerie: true },
+  // Carnet de 31,8 milliards contre 31 352 : le ratio enjambe 1,05 selon l'arrondi → neutre.
+  { date: '2024-02-01', trimestre: 'T4 2023', ca: 9440, caAnPasse: 9186, croissanceOrganique: 2, cout: 6201, op: 1583, opAnPasse: 1813, carnet: 31800, guidance: g(2024, 38100, 38900), hesitation: true },
+  { date: '2024-04-25', trimestre: 'T1 2024', ca: 9105, caAnPasse: 8864, croissanceOrganique: 3, cout: 5583, op: 1860, opAnPasse: 1692, carnet: 32012, guidance: g(2024, 38100, 38900), hesitation: true },
+  { date: '2024-07-25', trimestre: 'T2 2024', ca: 9577, caAnPasse: 9146, croissanceOrganique: 4, cout: 5856, op: 1978, opAnPasse: 1883, carnet: 32010, guidance: g(2024, 39100, 39700), hesitation: true },
+  { date: '2024-10-24', trimestre: 'T3 2024', ca: 9728, caAnPasse: 9212, croissanceOrganique: 3, cout: 5979, op: 1858, opAnPasse: 1926, carnet: 34337, guidance: g(2024, 38600, 38800), hesitation: true },
+  { date: '2025-02-06', trimestre: 'T4 2024', ca: 10088, caAnPasse: 9440, croissanceOrganique: 2, cout: 6418, op: 1745, opAnPasse: 1583, carnet: 35300, guidance: g(2025, 39600, 40600), hesitation: true },
+  { date: '2025-04-29', trimestre: 'T1 2025', ca: 9822, caAnPasse: 9105, croissanceOrganique: 4, cout: 6037, op: 1970, opAnPasse: 1860, carnet: 36097, guidance: g(2025, 39600, 40500) },
+  { date: '2025-07-24', trimestre: 'T2 2025', ca: 10352, caAnPasse: 9577, croissanceOrganique: 5, cout: 6329, op: 2114, opAnPasse: 1978, carnet: 36601, guidance: g(2025, 40800, 41300), hesitation: true },
+  // Scission de Solstice : fourchette publiée en baisse, fourchette rebasée en hausse → neutre.
+  { date: '2025-10-23', trimestre: 'T3 2025', ca: 10408, caAnPasse: 9728, croissanceOrganique: 6, cout: 6861, op: 1754, opAnPasse: 1858, carnet: 39087, guidance: g(2025, 40700, 40900), statut: 'maintenue', hesitation: true },
+  // « over $37 billion » : borne, non publié. 37 475 = 10-K du 17 février 2026, valeur précédente.
+  { date: '2026-01-29', trimestre: 'T4 2025', ca: 9758, caAnPasse: 9169, croissanceOrganique: 11, cout: 6288, op: 996, opAnPasse: 1521, carnet: 37475, carnetTardif: true, guidance: g(2026, 38800, 39800) },
+  { date: '2026-04-23', trimestre: 'T1 2026', ca: 9143, caAnPasse: 8925, croissanceOrganique: 2, cout: 5604, op: 1474, opAnPasse: 1721, carnet: 38262, guidance: g(2026, 38800, 39800) },
+  // Scission de Honeywell Aerospace : ventes rebasées en baisse, organique relevé → neutre.
+  { date: '2026-07-23', trimestre: 'T2 2026', ca: 9719, caAnPasse: 9322, croissanceOrganique: 4, cout: 6066, op: 1737, opAnPasse: 1843, carnet: 38008, guidance: g(2026, 19800, 20000), statut: 'maintenue', hesitation: true },
+  // Carnet du nouveau périmètre, sans précédent comparable imprimé : non publié sur la ligne.
+  { date: '2026-10-22', trimestre: 'T3 2026', ca: 4994, caAnPasse: 4929, croissanceOrganique: 7, cout: 2976, op: 740, opAnPasse: 413, carnet: 18798, carnetTardif: true, guidance: g(2026, 20000, 20100) },
+];
+
+// ═════════════════════════════════════════════════════════════════════════════
+// LOCKHEED MARTIN (LMT) — industriel
+//
+// ONZE LIGNES. Le communiqué du quatrième trimestre 2023 date du 23 janvier 2024 : HORS SÉRIE.
+//
+// CA DE LA THÈSE : LE SEGMENT « SPACE » (décision de Flo du 27 novembre 2026 : un segment est
+// retenu s'il est entièrement spatial). Ventes du segment, imprimées au million dans chaque
+// communiqué avec leur comparatif. Aucune croissance organique n'est publiée.
+// D2, D4 et le garde-fou restent sur les TOTAUX de la société (ambiguïté D1/D2 relevée le
+// 21 novembre 2026 : D1 dit « CA de la thèse », D2 « CA du trimestre ») : carnet total, ventes
+// totales, résultat d'exploitation consolidé (« Total consolidated operating profit », GAAP).
+//
+// INDICATEUR DE DEMANDE : le carnet total, imprimé au million à chaque communiqué.
+// D3 : prévision annuelle de ventes, ancienne fourchette imprimée à côté de la nouvelle.
+// « ~$71,250 » le 22 octobre 2024 : un point, au-dessus du milieu précédent (71 000) → relevée.
+//
+// D4 PORTE TROIS CHARGES SUR PROGRAMMES CLASSIFIÉS : T4 2024 (résultat d'exploitation de 696
+// contre 2 293) et T2 2025 (748 contre 2 148) en baisse, puis les mêmes trimestres servent de
+// comparatif un an plus tard et D4 repart en hausse (T4 2025, T2 2026). Lu tel que les
+// communiqués l'impriment ; même mécanisme que le comparatif exceptionnel de RTX.
+//
+// Montants en MILLIONS de dollars. Coût des ventes = ventes − « Gross profit » imprimé.
+// Extracteur : scripts/rejeu/lmt.py.
+// ═════════════════════════════════════════════════════════════════════════════
+
+const LMT_SRC = {
+  '2024-01-23': src('8-K', '2024-01-23', `${ARCH}/936468/000093646824000006/ex991q42023.htm`),
+  '2024-04-23': src('8-K', '2024-04-23', `${ARCH}/936468/000093646824000050/ex991q12024.htm`),
+  '2024-07-23': src('8-K', '2024-07-23', `${ARCH}/936468/000093646824000093/ex991q22024.htm`),
+  '2024-10-22': src('8-K', '2024-10-22', `${ARCH}/936468/000093646824000107/ex991q32024.htm`),
+  '2025-01-28': src('8-K', '2025-01-28', `${ARCH}/936468/000093646825000006/ex991q42024.htm`),
+  '2025-04-22': src('8-K', '2025-04-22', `${ARCH}/936468/000093646825000031/ex991q12025.htm`),
+  '2025-07-22': src('8-K', '2025-07-22', `${ARCH}/936468/000162828025035502/ex991q22025.htm`),
+  '2025-10-21': src('8-K', '2025-10-21', `${ARCH}/936468/000162828025045582/ex991q32025.htm`),
+  '2026-01-29': src('8-K', '2026-01-29', `${ARCH}/936468/000162828026003970/ex991q42025.htm`),
+  '2026-04-23': src('8-K', '2026-04-23', `${ARCH}/936468/000162828026026683/ex991q12026.htm`),
+  '2026-07-23': src('8-K', '2026-07-23', `${ARCH}/936468/000162828026049277/ex991q22026.htm`),
+  '2026-10-22': src('8-K', '2026-10-22', `${ARCH}/936468/000162828026066780/ex991q32026.htm`),
+};
+
+const LMT = [
+  { date: '2024-01-23', trimestre: 'T4 2023', caThese: 3379, caTheseAnPasse: 3266, ca: 18874, caAnPasse: 18991, cout: 18874 - 2295, op: 2293, opAnPasse: 2293, carnet: 160567, guidance: g(2024, 68500, 70000), horsSerie: true },
+  { date: '2024-04-23', trimestre: 'T1 2024', caThese: 3269, caTheseAnPasse: 2959, ca: 17195, caAnPasse: 15126, cout: 17195 - 1993, op: 2029, opAnPasse: 2037, carnet: 159368, guidance: g(2024, 68500, 70000) },
+  { date: '2024-07-23', trimestre: 'T2 2024', caThese: 3195, caTheseAnPasse: 3166, ca: 18122, caAnPasse: 16693, cout: 18122 - 2130, op: 2148, opAnPasse: 2135, carnet: 158342, guidance: g(2024, 70500, 71500) },
+  { date: '2024-10-22', trimestre: 'T3 2024', caThese: 3075, caTheseAnPasse: 3101, ca: 17104, caAnPasse: 16878, cout: 17104 - 2117, op: 2140, opAnPasse: 2042, carnet: 165693, guidance: g(2024, 71250, 71250) },
+  { date: '2025-01-28', trimestre: 'T4 2024', caThese: 2940, caTheseAnPasse: 3379, ca: 18622, caAnPasse: 18874, cout: 18622 - 690, op: 696, opAnPasse: 2293, carnet: 176040, guidance: g(2025, 73750, 74750) },
+  { date: '2025-04-22', trimestre: 'T1 2025', caThese: 3205, caTheseAnPasse: 3269, ca: 17963, caAnPasse: 17195, cout: 17963 - 2323, op: 2372, opAnPasse: 2029, carnet: 172974, guidance: g(2025, 73750, 74750) },
+  { date: '2025-07-22', trimestre: 'T2 2025', caThese: 3307, caTheseAnPasse: 3195, ca: 18155, caAnPasse: 18122, cout: 18155 - 734, op: 748, opAnPasse: 2148, carnet: 166530, guidance: g(2025, 73750, 74750) },
+  { date: '2025-10-21', trimestre: 'T3 2025', caThese: 3356, caTheseAnPasse: 3075, ca: 18609, caAnPasse: 17104, cout: 18609 - 2240, op: 2280, opAnPasse: 2140, carnet: 179071, guidance: g(2025, 74250, 74750) },
+  { date: '2026-01-29', trimestre: 'T4 2025', caThese: 3161, caTheseAnPasse: 2940, ca: 20321, caAnPasse: 18622, cout: 20321 - 2322, op: 2331, opAnPasse: 696, carnet: 193622, guidance: g(2026, 77500, 80000) },
+  { date: '2026-04-23', trimestre: 'T1 2026', caThese: 3428, caTheseAnPasse: 3205, ca: 18021, caAnPasse: 17963, cout: 18021 - 2078, op: 2063, opAnPasse: 2372, carnet: 186427, guidance: g(2026, 77500, 80000) },
+  { date: '2026-07-23', trimestre: 'T2 2026', caThese: 3496, caTheseAnPasse: 3307, ca: 20063, caAnPasse: 18155, cout: 20063 - 2446, op: 2479, opAnPasse: 748, carnet: 230416, guidance: g(2026, 79750, 81750) },
+  { date: '2026-10-22', trimestre: 'T3 2026', caThese: 3485, caTheseAnPasse: 3356, ca: 20711, caAnPasse: 18609, cout: 20711 - 2436, op: 2443, opAnPasse: 2280, carnet: 291984, guidance: g(2026, 80000, 82000) },
+];
+
+// ═════════════════════════════════════════════════════════════════════════════
+// NORTHROP GRUMMAN (NOC) — industriel
+//
+// ONZE LIGNES. Le communiqué du quatrième trimestre 2023 date du 25 janvier 2024 : HORS SÉRIE.
+//
+// CA DE LA THÈSE : LE SEGMENT « SPACE SYSTEMS » (décision de Flo du 27 novembre 2026). Ventes du
+// segment et leur comparatif, tels que le communiqué du jour les imprime (précision 8) : la
+// société redécoupe ses segments deux fois dans la série, et chaque communiqué retraite son
+// propre comparatif (T4 2023 : 3 602 à l'origine, 3 098 comme comparatif un an plus tard).
+// Une croissance organique n'est imprimée que deux fois, pour la société entière ; elle ne porte
+// pas sur le chiffre d'affaires de la thèse et ne sert donc pas à D1.
+// D2, D4 et le garde-fou sur les TOTAUX : carnet total, ventes totales, résultat d'exploitation.
+//
+// QUATRIÈMES TRIMESTRES : le compte de résultat du communiqué annuel ne porte que l'exercice.
+// Ventes et résultat d'exploitation du trimestre sont imprimés dans le tableau des segments ;
+// le coût des ventes du trimestre ne l'est pas. Il est DÉRIVÉ (exercice moins neuf mois du
+// communiqué précédent), et la dérivation est vérifiée : la même soustraction redonne au million
+// les ventes et le résultat d'exploitation imprimés (T4 2024 : 10 686 et 1 089 ; T4 2025 : 11 712
+// et 1 271). C'est la condition tenue depuis EchoStar pour dériver.
+//
+// D3 : prévision annuelle de ventes, avec « Prior: » imprimé à chaque révision. Deux abaissements
+// en 2025 (42 000–42 500 → 42 050–42 250 → 41 700–41 900) : le milieu baisse deux fois, alors que
+// le titre annonce « raises 2025 guidance » — pour le résultat et la trésorerie, pas pour les
+// ventes, qui sont la prévision principale de §5.
+//
+// D4 : le T4 2023 porte la charge du B-21 (perte d'exploitation de 393), d'où une hausse au
+// T4 2024 par le seul comparatif ; le T2 2025 porte un gain de cession de 231.
+//
+// Montants en MILLIONS de dollars. Coût des ventes = coûts « Product » + « Service ».
+// Extracteur : scripts/rejeu/noc.py.
+// ═════════════════════════════════════════════════════════════════════════════
+
+const NOC_SRC = {
+  '2024-01-25': src('8-K', '2024-01-25', `${ARCH}/1133421/000113342124000004/noc-12312023xearningsreleaa.htm`),
+  '2024-04-25': src('8-K', '2024-04-25', `${ARCH}/1133421/000113342124000025/noc-03312024xearningsrelea.htm`),
+  '2024-07-25': src('8-K', '2024-07-25', `${ARCH}/1133421/000113342124000050/noc-06302024xearningsrelea.htm`),
+  '2024-10-24': src('8-K', '2024-10-24', `${ARCH}/1133421/000113342124000063/noc-09302024xearningsrelea.htm`),
+  '2025-01-30': src('8-K', '2025-01-30', `${ARCH}/1133421/000113342125000005/noc-12312024xearningsrelea.htm`),
+  '2025-04-22': src('8-K', '2025-04-22', `${ARCH}/1133421/000113342125000022/noc-03312025xearningsrelea.htm`),
+  '2025-07-22': src('8-K', '2025-07-22', `${ARCH}/1133421/000113342125000047/noc-06302025xearningsrelea.htm`),
+  '2025-10-21': src('8-K', '2025-10-21', `${ARCH}/1133421/000113342125000052/noc-09302025xearningsrelea.htm`),
+  '2026-01-27': src('8-K', '2026-01-27', `${ARCH}/1133421/000113342126000002/noc-12312025xearningsrelea.htm`),
+  '2026-04-21': src('8-K', '2026-04-21', `${ARCH}/1133421/000113342126000015/noc-03312026xearningsrelea.htm`),
+  '2026-07-21': src('8-K', '2026-07-21', `${ARCH}/1133421/000113342126000033/noc-06302026xearningsrelea.htm`),
+  '2026-10-20': src('8-K', '2026-10-20', `${ARCH}/1133421/000113342126000037/noc-09302026xearningsrelea.htm`),
+};
+
+const NOC = [
+  { date: '2024-01-25', trimestre: 'T4 2023', caThese: 3602, caTheseAnPasse: 3278, ca: 10638, caAnPasse: 10033, cout: null, op: -393, opAnPasse: null, carnet: 84230, guidance: g(2024, 40800, 41200), horsSerie: true },
+  { date: '2024-04-25', trimestre: 'T1 2024', caThese: 3655, caTheseAnPasse: 3350, ca: 10133, caAnPasse: 9301, cout: 6411 + 1589, op: 1071, opAnPasse: 947, carnet: 78920, guidance: g(2024, 40800, 41200) },
+  { date: '2024-07-25', trimestre: 'T2 2024', caThese: 3573, caTheseAnPasse: 3488, ca: 10218, caAnPasse: 9576, cout: 6388 + 1639, op: 1090, opAnPasse: 967, carnet: 83118, guidance: g(2024, 41000, 41400) },
+  { date: '2024-10-24', trimestre: 'T3 2024', caThese: 2870, caTheseAnPasse: 2953, ca: 9996, caAnPasse: 9775, cout: 6280 + 1610, op: 1120, opAnPasse: 1016, carnet: 84800, guidance: g(2024, 41000, 41400) },
+  { date: '2025-01-30', trimestre: 'T4 2024', caThese: 2710, caTheseAnPasse: 3098, ca: 10686, caAnPasse: 10638, cout: (26188 + 6483) - (19079 + 4838), op: 1089, opAnPasse: -393, carnet: 91468, guidance: g(2025, 42000, 42500) },
+  { date: '2025-04-22', trimestre: 'T1 2025', caThese: 2568, caTheseAnPasse: 3149, ca: 9468, caAnPasse: 10133, cout: 6366 + 1522, op: 573, opAnPasse: 1071, carnet: 92797, guidance: g(2025, 42000, 42500) },
+  { date: '2025-07-22', trimestre: 'T2 2025', caThese: 2646, caTheseAnPasse: 3002, ca: 10351, caAnPasse: 10218, cout: 6526 + 1615, op: 1425, opAnPasse: 1090, carnet: 89737, guidance: g(2025, 42050, 42250) },
+  { date: '2025-10-21', trimestre: 'T3 2025', caThese: 2698, caTheseAnPasse: 2870, ca: 10423, caAnPasse: 9996, cout: 6631 + 1565, op: 1242, opAnPasse: 1120, carnet: 91448, guidance: g(2025, 41700, 41900) },
+  { date: '2026-01-27', trimestre: 'T4 2025', caThese: 2859, caTheseAnPasse: 2710, ca: 11712, caAnPasse: 10686, cout: (27280 + 6361) - (19523 + 4702), op: 1271, opAnPasse: 1089, carnet: 95681, guidance: g(2026, 43500, 44000) },
+  { date: '2026-04-21', trimestre: 'T1 2026', caThese: 2480, caTheseAnPasse: 2568, ca: 9881, caAnPasse: 9468, cout: 6433 + 1488, op: 989, opAnPasse: 573, carnet: 95608, guidance: g(2026, 43500, 44000) },
+  { date: '2026-07-21', trimestre: 'T2 2026', caThese: 2753, caTheseAnPasse: 2646, ca: 10876, caAnPasse: 10351, cout: 7155 + 1600, op: 1096, opAnPasse: 1425, carnet: 104692, guidance: g(2026, 43750, 44250) },
+  { date: '2026-10-20', trimestre: 'T3 2026', caThese: 2749, caTheseAnPasse: 2698, ca: 11122, caAnPasse: 10423, cout: 7198 + 1572, op: 1269, opAnPasse: 1242, carnet: 109597, guidance: g(2026, 43750, 44250) },
+];
+
+// ═════════════════════════════════════════════════════════════════════════════
+// BOEING (BA) — industriel — dernière société de l'univers
+//
+// ONZE LIGNES. Le communiqué du quatrième trimestre 2023 date du 31 janvier 2024, veille de
+// l'ouverture de la fenêtre : HORS SÉRIE. Le 8-K rubrique 2.02 du 11 octobre 2024 est une
+// pré-annonce des résultats du troisième trimestre : précision 2, aucune ligne.
+//
+// CA DE LA THÈSE : le chiffre d'affaires TOTAL (décision de Flo du 27 novembre 2026 : « Defense,
+// Space & Security » est un segment mixte). Aucune croissance organique n'est publiée.
+// INDICATEUR DE DEMANDE : le carnet total, imprimé au million à chaque communiqué.
+//
+// D3 EST MUET SUR LES ONZE LIGNES. Boeing ne donne plus aucune prévision chiffrée d'exercice
+// depuis janvier 2024. Les douze communiqués ont été balayés : ils portent des CADENCES de
+// production (« 38 per month by year end ») et des JALONS de certification (première livraison
+// du 777-9 « in 2026 », repoussée à 2027 le 29 octobre 2025). Une cadence mensuelle n'est pas
+// une « prévision annuelle » au sens de §5, et la clause du jalon daté ne vaut que « pour un
+// pré-revenus ». Lecture alternative consignée au carnet de bord : le report du 777-9 lu comme
+// un abaissement.
+//
+// GARDE-FOU DE MARGE BRUTE : le coût des ventes est « Total costs and expenses » (produits,
+// services, financement). Il DÉPASSE les ventes trois trimestres : T3 2024, T4 2024 et T3 2025
+// → marge brute négative, aucune Bascule possible sur ces lignes.
+// D4 : marges souvent négatives, donc seuil de cinq points (§4). Le T4 2025 porte un gain de
+// cession (résultat d'exploitation de 8 777 pour 23 948 de ventes).
+//
+// Montants en MILLIONS de dollars, colonne trimestrielle de l'annexe 99.1.
+// ═════════════════════════════════════════════════════════════════════════════
+
+const BA_SRC = {
+  '2024-01-31': src('8-K', '2024-01-31', `${ARCH}/12927/000001292724000007/a202312dec318kprex991.htm`),
+  '2024-04-24': src('8-K', '2024-04-24', `${ARCH}/12927/000001292724000022/a202403mar318kprex991.htm`),
+  '2024-07-31': src('8-K', '2024-07-31', `${ARCH}/12927/000001292724000051/a202406jun308kprex991.htm`),
+  '2024-10-23': src('8-K', '2024-10-23', `${ARCH}/12927/000001292724000079/a202409sep308kprex991.htm`),
+  '2025-01-28': src('8-K', '2025-01-28', `${ARCH}/12927/000001292725000010/a202412dec318kprex991.htm`),
+  '2025-04-23': src('8-K', '2025-04-23', `${ARCH}/12927/000001292725000027/a202503mar318kprex991.htm`),
+  '2025-07-29': src('8-K', '2025-07-29', `${ARCH}/12927/000001292725000058/a202506jun308kprex991.htm`),
+  '2025-10-29': src('8-K', '2025-10-29', `${ARCH}/12927/000162828025046915/a202509sep308kprex991.htm`),
+  '2026-01-27': src('8-K', '2026-01-27', `${ARCH}/12927/000162828026003518/a202512dec318kprex991.htm`),
+  '2026-04-22': src('8-K', '2026-04-22', `${ARCH}/12927/000162828026026391/a202603mar318kprex991.htm`),
+  '2026-07-28': src('8-K', '2026-07-28', `${ARCH}/12927/000162828026049929/a202606jun308kprex991.htm`),
+  '2026-10-27': src('8-K', '2026-10-27', `${ARCH}/12927/000162828026067411/a202609sep308kprex991.htm`),
+};
+
+const BA = [
+  { date: '2024-01-31', trimestre: 'T4 2023', ca: 22018, caAnPasse: 19980, cout: 19321, op: 283, opAnPasse: -345, carnet: 520195, guidance: null, horsSerie: true },
+  { date: '2024-04-24', trimestre: 'T1 2024', ca: 16569, caAnPasse: 17921, cout: 14693, op: -86, opAnPasse: -149, carnet: 528749, guidance: null },
+  { date: '2024-07-31', trimestre: 'T2 2024', ca: 16866, caAnPasse: 19751, cout: 15637, op: -1090, opAnPasse: -99, carnet: 515874, guidance: null },
+  { date: '2024-10-23', trimestre: 'T3 2024', ca: 17840, caAnPasse: 18104, cout: 21347, op: -5761, opAnPasse: -808, carnet: 510509, guidance: null },
+  { date: '2025-01-28', trimestre: 'T4 2024', ca: 15242, caAnPasse: 22018, cout: 16831, op: -3770, opAnPasse: 283, carnet: 521336, guidance: null },
+  { date: '2025-04-23', trimestre: 'T1 2025', ca: 19496, caAnPasse: 16569, cout: 17079, op: 461, opAnPasse: -86, carnet: 544736, guidance: null },
+  { date: '2025-07-29', trimestre: 'T2 2025', ca: 22749, caAnPasse: 16866, cout: 20314, op: -176, opAnPasse: -1090, carnet: 618538, guidance: null },
+  { date: '2025-10-29', trimestre: 'T3 2025', ca: 23270, caAnPasse: 17840, cout: 25645, op: -4781, opAnPasse: -5761, carnet: 635688, guidance: null },
+  { date: '2026-01-27', trimestre: 'T4 2025', ca: 23948, caAnPasse: 15242, cout: 22136, op: 8777, opAnPasse: -3770, carnet: 682207, guidance: null },
+  { date: '2026-04-22', trimestre: 'T1 2026', ca: 22217, caAnPasse: 19496, cout: 19671, op: 448, opAnPasse: 461, carnet: 694709, guidance: null },
+  { date: '2026-07-28', trimestre: 'T2 2026', ca: 24560, caAnPasse: 22749, cout: 22146, op: 156, opAnPasse: -176, carnet: 715261, guidance: null },
+  { date: '2026-10-27', trimestre: 'T3 2026', ca: 24188, caAnPasse: 23270, cout: 22021, op: 354, opAnPasse: -4781, carnet: 745431, guidance: null },
+];
+
+// ═════════════════════════════════════════════════════════════════════════════
+// ROCKET LAB (RKLB) — industriel — FICHE DU REJEU, distincte de la fiche publique
+//
+// Rocket Lab est la seule société de l'univers déjà au tracker public (entrée la veille du
+// tirage). Mais sa fiche publique ne commence qu'au 8 mai 2025 : cinq publications de la fenêtre
+// du protocole (27 février 2024 – 27 février 2025) n'avaient jamais été lues. Cette fiche-ci
+// porte les DOUZE publications de la fenêtre et ne touche pas à data/tracker/.
+//
+// Mêmes paramètres que la fiche publique : chiffre d'affaires total ; indicateur de demande = le
+// carnet ; §5, règle du trimestre seul (la société ne guide que le trimestre suivant).
+//
+// UNE DIFFÉRENCE DE LECTURE AVEC LA FICHE PUBLIQUE, À TRANCHER PAR FLO. La fiche publique tient
+// le carnet pour « non publié » jusqu'au T4 2025, parce que le COMMUNIQUÉ ne l'imprime en
+// montant qu'à partir de là. Or le rapport trimestriel ou annuel déposé LE MÊME JOUR porte les
+// obligations restantes, qui sont ce carnet (1 847 322 pour « $1.85 billion ») : précision 4, « un
+// 10-Q ou un 10-K sert s'il est déposé au plus tard le jour de la publication ». C'est la
+// lecture appliquée à Trimble et à Honeywell dans ce rejeu, donc celle retenue ici. Seul le 10-K
+// de 2023 est tardif (28 février 2024, un jour après le communiqué) : valeur précédente seulement
+// — le cas même que cite la précision 4.
+//
+// Le 8-K rubrique 2.02 du 31 janvier 2024 est une pré-annonce : aucune ligne (précision 2).
+// Montants en milliers de dollars. Trimestres hors clôture : balisage du 10-Q du jour ;
+// trimestres de clôture : colonne trimestrielle du communiqué.
+// ═════════════════════════════════════════════════════════════════════════════
+
+const RKLB_SRC = {
+  '2023-11-08': src('8-K', '2023-11-08', `${ARCH}/1819994/000095017023061155/rklb-ex99_1.htm`),
+  '2024-02-27': src('8-K', '2024-02-27', `${ARCH}/1819994/000095017024021114/rklb-ex99_1.htm`),
+  '2024-05-06': src('8-K', '2024-05-06', `${ARCH}/1819994/000095017024053620/rklb-ex99_1.htm`),
+  '2024-08-08': src('8-K', '2024-08-08', `${ARCH}/1819994/000095017024094034/rklb-ex99_1.htm`),
+  '2024-11-12': src('8-K', '2024-11-12', `${ARCH}/1819994/000095017024125448/rklb-ex99_1.htm`),
+  '2025-02-27': src('8-K', '2025-02-27', `${ARCH}/1819994/000162828025008658/rklb-ex99_1.htm`),
+  '2025-05-08': src('8-K', '2025-05-08', `${ARCH}/1819994/000162828025023816/rklb-05082025ex991.htm`),
+  '2025-08-07': src('8-K', '2025-08-07', `${ARCH}/1819994/000162828025038900/rklb-08072025ex991.htm`),
+  '2025-11-10': src('8-K', '2025-11-10', `${ARCH}/1819994/000181999425000020/rklb-11102025ex991.htm`),
+  '2026-02-26': src('8-K', '2026-02-26', `${ARCH}/1819994/000181999426000012/rklb-02262026ex991.htm`),
+  '2026-05-07': src('8-K', '2026-05-07', `${ARCH}/1819994/000181999426000027/rklb-05072026ex991.htm`),
+  '2026-08-10': src('8-K', '2026-08-10', `${ARCH}/1819994/000181999426000061/rklb-08102026ex991.htm`),
+  '2026-11-09': src('8-K', '2026-11-09', `${ARCH}/1819994/000181999426000073/rklb-11092026ex991.htm`),
+};
+
+// carnet : obligations restantes du rapport déposé le jour du communiqué.
+const RKLB = [
+  { date: '2023-11-08', trimestre: 'T3 2023', ca: 67661, caAnPasse: 63057, cout: 52694, op: -38859, opAnPasse: -32002, carnet: 582442, guidanceT: [65000, 69000], horsSerie: true },
+  // 10-K déposé le 28 février 2024, un jour après : non publié sur la ligne (précision 4).
+  { date: '2024-02-27', trimestre: 'T4 2023', ca: 59991, caAnPasse: 51762, cout: 44499, op: -47883, opAnPasse: -37223, carnet: 1046126, carnetTardif: true, guidanceT: [92000, 98000] },
+  { date: '2024-05-06', trimestre: 'T1 2024', ca: 92767, caAnPasse: 54895, cout: 68593, op: -43079, opAnPasse: -46017, carnet: 1015339, guidanceT: [105000, 110000] },
+  { date: '2024-08-08', trimestre: 'T2 2024', ca: 106251, caAnPasse: 62045, cout: 79089, op: -43274, opAnPasse: -45159, carnet: 1066627, guidanceT: [100000, 105000] },
+  { date: '2024-11-12', trimestre: 'T3 2024', ca: 104808, caAnPasse: 67661, cout: 76812, op: -51899, opAnPasse: -38859, carnet: 1047555, guidanceT: [125000, 135000] },
+  { date: '2025-02-27', trimestre: 'T4 2024', ca: 132388, caAnPasse: 59991, cout: 95571, op: -51549, opAnPasse: -47883, carnet: 1067037, guidanceT: [117000, 123000] },
+  { date: '2025-05-08', trimestre: 'T1 2025', ca: 122569, caAnPasse: 92767, cout: 87322, op: -59188, opAnPasse: -43079, carnet: 1066946, guidanceT: [130000, 140000] },
+  { date: '2025-08-07', trimestre: 'T2 2025', ca: 144498, caAnPasse: 106251, cout: 98110, op: -59639, opAnPasse: -43274, carnet: 995410, guidanceT: [145000, 155000] },
+  { date: '2025-11-10', trimestre: 'T3 2025', ca: 155080, caAnPasse: 104808, cout: 97766, op: -58969, opAnPasse: -51899, carnet: 1095977, guidanceT: [170000, 180000] },
+  { date: '2026-02-26', trimestre: 'T4 2025', ca: 179652, caAnPasse: 132388, cout: 111420, op: -51042, opAnPasse: -51549, carnet: 1847322, guidanceT: [185000, 200000] },
+  { date: '2026-05-07', trimestre: 'T1 2026', ca: 200348, caAnPasse: 122569, cout: 123855, op: -55969, opAnPasse: -59188, carnet: 2219756, guidanceT: [225000, 240000] },
+  { date: '2026-08-10', trimestre: 'T2 2026', ca: 234066, caAnPasse: 144498, cout: 149490, op: -57514, opAnPasse: -59639, carnet: 2355949, guidanceT: [250000, 265000] },
+  { date: '2026-11-09', trimestre: 'T3 2026', ca: 267834, caAnPasse: 155080, cout: 177763, op: -79189, opAnPasse: -58969, carnet: 3572965, guidanceT: [270000, 290000] },
 ];
 
 // ── Séries ───────────────────────────────────────────────────────────────────
@@ -939,7 +1422,11 @@ function serie(lignes, sources, { caThese = false, indicateurDemande = 'carnet',
   const out = [];
   let croissancePrecedente = null, carnetPrecedent = null, guidancePrecedente = null, clientsPrecedent = null;
   for (const l of lignes) {
-    const c = croissance(caThese ? l.caThese : l.ca, caThese ? l.caTheseAnPasse : l.caAnPasse);
+    // §4, D1 : « si la société publie une croissance organique, c'est elle qu'on prend ». Décision
+    // par ligne : là où le communiqué n'en imprime pas, la croissance publiée reprend sa place.
+    const c = l.croissanceOrganique !== undefined
+      ? l.croissanceOrganique
+      : croissance(caThese ? l.caThese : l.ca, caThese ? l.caTheseAnPasse : l.caAnPasse);
     if (!l.horsSerie) {
       out.push(publication({
         date: l.date, trimestre: l.trimestre, source: sources[l.date],
@@ -1075,6 +1562,62 @@ const LUES = [
     ca_these: { valeur: 'Chiffre d’affaires total — aucun des trois segments n’est spatial', source: RTX_SRC['2026-10-20'] },
     indicateur_demande: { type: 'carnet', valeur: 'Carnet de commandes, imprimé au milliard', source: RTX_SRC['2026-10-20'] },
     publications: serie(RTX, RTX_SRC, { indicateurDemande: 'carnet', demiArrondiCarnet: 500 }),
+    evenements_commerciaux: [],
+  },
+  {
+    id: 'comcast', nom: 'Comcast', archetype: 'plateforme',
+    recit: 'Spatial — accès à internet, télévision et médias ; diffusion par satellite via Sky',
+    ca_these: { valeur: 'Chiffre d’affaires total — aucun segment n’est spatial', source: CMCSA_SRC['2026-10-22'] },
+    indicateur_demande: { type: 'clients', valeur: 'Relations clients Connectivity & Platforms, particuliers et entreprises, fin de période', source: CMCSA_SRC['2024-04-25'] },
+    publications: serie(CMCSA, CMCSA_SRC, { indicateurDemande: 'clients' }),
+    evenements_commerciaux: [],
+  },
+  {
+    id: 'l3harris', nom: 'L3Harris', archetype: 'industriel',
+    recit: 'Spatial — électronique de défense, charges utiles et propulsion spatiales',
+    ca_these: { valeur: 'Chiffre d’affaires total, lu en croissance organique — aucun segment entièrement spatial', source: LHX_SRC['2026-10-29'] },
+    indicateur_demande: { type: 'commandes', valeur: 'Commandes du trimestre (« orders »), imprimées au dixième de milliard', source: LHX_SRC['2024-04-25'] },
+    publications: serie(LHX, LHX_SRC, { indicateurDemande: 'commandes' }),
+    evenements_commerciaux: [],
+  },
+  {
+    id: 'honeywell', nom: 'Honeywell', archetype: 'industriel',
+    recit: 'Spatial — équipements aéronautiques et spatiaux, automatisation industrielle',
+    ca_these: { valeur: 'Chiffre d’affaires total, lu en croissance organique — aucun segment entièrement spatial', source: HON_SRC['2026-10-22'] },
+    indicateur_demande: { type: 'carnet', valeur: 'Carnet de commandes (communiqué, ou obligations restantes du 10-Q du jour)', source: HON_SRC['2024-02-01'] },
+    publications: serie(HON, HON_SRC, { indicateurDemande: 'carnet', demiArrondiCarnet: 50 }),
+    evenements_commerciaux: [],
+  },
+  {
+    id: 'lockheed-martin', nom: 'Lockheed Martin', archetype: 'industriel',
+    recit: 'Spatial — satellites, lanceurs et missiles stratégiques',
+    ca_these: { valeur: 'Ventes du segment « Space »', source: LMT_SRC['2026-10-22'] },
+    indicateur_demande: { type: 'carnet', valeur: 'Carnet de commandes total', source: LMT_SRC['2024-04-23'] },
+    publications: serie(LMT, LMT_SRC, { caThese: true, indicateurDemande: 'carnet' }),
+    evenements_commerciaux: [],
+  },
+  {
+    id: 'northrop-grumman', nom: 'Northrop Grumman', archetype: 'industriel',
+    recit: 'Spatial — satellites, lanceurs et propulsion',
+    ca_these: { valeur: 'Ventes du segment « Space Systems »', source: NOC_SRC['2026-10-20'] },
+    indicateur_demande: { type: 'carnet', valeur: 'Carnet de commandes total', source: NOC_SRC['2024-04-25'] },
+    publications: serie(NOC, NOC_SRC, { caThese: true, indicateurDemande: 'carnet' }),
+    evenements_commerciaux: [],
+  },
+  {
+    id: 'boeing', nom: 'Boeing', archetype: 'industriel',
+    recit: 'Spatial — avions civils, défense, satellites et lanceurs',
+    ca_these: { valeur: 'Chiffre d’affaires total — « Defense, Space & Security » est un segment mixte', source: BA_SRC['2026-10-27'] },
+    indicateur_demande: { type: 'carnet', valeur: 'Carnet de commandes total', source: BA_SRC['2024-04-24'] },
+    publications: serie(BA, BA_SRC, { indicateurDemande: 'carnet' }),
+    evenements_commerciaux: [],
+  },
+  {
+    id: 'rocket-lab', nom: 'Rocket Lab', archetype: 'industriel',
+    recit: 'Spatial — lanceurs et systèmes spatiaux',
+    ca_these: { valeur: 'Chiffre d’affaires total (lancement et systèmes spatiaux)', source: RKLB_SRC['2026-11-09'] },
+    indicateur_demande: { type: 'carnet', valeur: 'Carnet de commandes (obligations restantes du rapport déposé le jour du communiqué)', source: RKLB_SRC['2024-05-06'] },
+    publications: serie(RKLB, RKLB_SRC, { indicateurDemande: 'carnet' }),
     evenements_commerciaux: [],
   },
 ];
