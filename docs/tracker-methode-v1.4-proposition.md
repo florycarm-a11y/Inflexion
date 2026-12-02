@@ -7,8 +7,8 @@
 > - **Partie B : inchangée.** Candidats pour une v1.5, rien n'est adopté.
 > - **Partie C : retenue pour le prochain protocole**, complétée dans `tracker-protocole-prochain-univers-proposition.md`.
 > - **Fiches écrites le 1er décembre 2026** sur `feat/tracker-v1.4-fiches` : avant/après dans `tracker-v1.4-avant-apres.md`, journal public dans `data/tracker/_corrections.json`.
-> - **Règle de lecture donnée par Flo** : le texte de la méthode s'applique tel quel ; quand il ne tranche pas, la lecture la moins favorable à la société, et l'hésitation est écrite dans la fiche.
-> - **Candidat v1.5 ajouté** : le barreau 3 de §8 écrit « prépaiement » sans dire s'il couvre un versement fait au titre d'une lettre d'intention, sans engagement d'achat ferme (Oklo, 25 millions de dollars). Tenu au barreau 2.
+> - **Règle « lecture la moins favorable » : donnée le 1er décembre, retirée par Flo le 2 décembre 2026.** Elle contredisait la section 3 (« la plus neutre »), qui s'applique telle qu'elle est écrite. Le jalon d'Oklo de mars 2025 est relu « maintenue ». **Candidat v1.5** : « en cas d'hésitation, la lecture la moins favorable » — elle modifie une règle existante et peut déplacer des alertes.
+> - **Candidat v1.5 ajouté** : le barreau 3 de §8 écrit « prépaiement » sans dire s'il couvre un versement fait au titre d'une lettre d'intention, sans engagement d'achat ferme (Oklo, 25 millions de dollars). Tenu au barreau 2 par la définition écrite, qui ne nomme que le « prépaiement » d'un accord définitif.
 > - **Mention « au plus tard »** : quand la première ligne d'une fiche a un solde positif, sa première Bascule s'affiche « au plus tard le [date] ». On ne remonte pas au-delà de huit publications.
 > - **Transposée le 2 décembre 2026** sur la même branche : `tracker-methode.md` porte la v1.4 (section 11, précisions 9 à 20 ; section 12, rejeu spatial), le modèle, le générateur public, les pages et les tests suivent. Le rejeu spatial garde `methode_version` 1.3, celle sous laquelle il a été lu ; les deux versions sont lisibles par le validateur. **Ce document n'est plus qu'une archive de travail** : `tracker-methode.md` fait foi.
 >

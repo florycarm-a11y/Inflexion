@@ -33,6 +33,7 @@
 
    Les sources B (classement d'éditeur) et C (base académique) ne sont pas retenues : leur accès est payant ou réservé, et un tiers ne pourrait pas refaire le tirage.
 2. **Les dates candidates.** Le 31 janvier de chaque année, **de 2021** à la dernière année qui laisse trente-six mois avant le jour de la mesure. Pas 2020 : les rapports N-PORT n'existent pas encore pour tous les fonds à cette date. **La composition retenue est celle du rapport N-PORT public dont la fin de période est la plus proche du 31 janvier**, avant ou après ; à égalité, le plus ancien. Un fonds dont les trimestres finissent en janvier a son rapport du 31 janvier ; un fonds calé sur l'année civile a celui du 31 décembre. L'écart ne dépasse jamais un mois et demi. **La date de composition est donc propre à chaque fonds** : la lecture commence au lendemain de cette date, et le fonds doit exister à cette date. Un fonds sans rapport public à moins de quarante-six jours du 31 janvier n'est pas candidat pour cette année-là.
+   **Un rapport dont la composition ne se lit pas** (dépôt vide, tronqué, ou dont les lignes de portefeuille ne s'extraient pas — un cas sur cinq lors de la vérification du fonds charbon) : on prend le rapport public **suivant le plus proche** du 31 janvier, dans la même limite de quarante-six jours. À défaut, le fonds est **écarté pour cette date et consigné**, avec l'identifiant du dépôt et le motif. On ne reconstitue jamais une composition à partir d'une autre source.
 3. **Deux strates de couples (thème, date).**
    - **Strate « baisse »** : les couples où le fonds a rendu moins de zéro sur les vingt-quatre mois qui suivent la date.
    - **Strate « autre »** : tous les autres.
@@ -163,7 +164,7 @@ La version de la méthode · la source de la liste des fonds, les dates candidat
 
 ## 7. Ce qui reste ouvert
 
-1. La règle de mots-clés (section 0) : à écrire et committer avant d'ouvrir la liste. Elle n'est pas écrite ici.
+1. La règle de mots-clés (section 0) : à écrire et committer avant d'ouvrir la liste. Elle n'est pas écrite ici, et ne le sera qu'après la décision de Flo de lancer ou non ce protocole.
 2. L'adresse des fichiers annuels de 2024 à 2026, à relever sur la page de la SEC.
 3. L'ordre des opérations de la section 0 : les phrases de thèse ne peuvent être écrites qu'une fois les thèmes tirés, mais avant d'ouvrir la moindre composition.
 4. Un ou plusieurs lecteurs : le rejeu spatial n'en avait qu'un, et c'est une de ses limites.

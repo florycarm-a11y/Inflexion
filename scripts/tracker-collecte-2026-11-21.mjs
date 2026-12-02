@@ -207,14 +207,15 @@ const SENTINELONE = [
 // ── OKLO — pré-revenus, montants en milliers. ────────────────────────────────────────────────
 // Barreau 2. Un client a versé 25 millions de dollars en mars 2024 contre un droit de préemption
 // sur 100 à 500 MWe et une remise sur l'électricité future, inscrits au bilan (« Right of first
-// refusal liability ») dans chaque rapport depuis. Le barreau 3 de §8 écrit « prépaiement » sous
-// le titre « accord définitif sous conditions » ; il ne dit pas s'il couvre un versement fait au
-// titre d'une lettre d'intention, sans engagement d'achat ferme. Le texte ne tranche pas : lecture
-// la moins favorable, barreau 2 (décision de Flo, 1er décembre 2026). Candidat pour une v1.5.
-// Jalon : « 2027 » (novembre 2024) ; « fin 2027 ou début 2028 » dans le 10-K de mars 2025, alors
-// que la lettre aux actionnaires du même jour écrit encore « fin 2027 » — la fourchette déborde
-// sur 2028 : « abaissée », avec le drapeau d'hésitation ; « 2028 » seul en novembre 2025 :
-// « abaissée ».
+// refusal liability ») dans chaque rapport depuis. La précision 16 lève le plafond de §8 pour un
+// montant inscrit aux comptes ; reste à le classer. Le barreau 3 nomme le « prépaiement », sous le
+// titre « accord définitif sous conditions ». Le rapport ne parle ni de prépaiement ni d'accord
+// définitif : il décrit un versement fait au titre d'une lettre d'intention, en échange d'un droit.
+// La définition écrite ne le couvre pas : barreau 2. Candidat pour une v1.5.
+// Jalon : « 2027 » (novembre 2024). En mars 2025, le 10-K écrit « fin 2027 ou début 2028 » et la
+// lettre aux actionnaires du même jour « fin 2027 » : deux lectures, donc la plus neutre,
+// « maintenue », avec le drapeau d'hésitation (§3). « 2028 » seul en novembre 2025, contre « fin
+// 2027 ou début 2028 » : une seule lecture, le jalon est repoussé — « abaissée ».
 const OKLO_SRC = {
   '2025-03-24': src('10-K', '2025-03-24', `${ARCH}/1849056/000162828025014490/oklo-20241231.htm`),
   '2025-05-13': src('10-Q', '2025-05-13', `${ARCH}/1849056/000162828025025166/oklo-20250331.htm`),
@@ -227,7 +228,7 @@ const OKLO_SRC = {
 };
 const OKLO = [
   { date: '2024-11-14', trimestre: 'T3 2024', ca: 0, caAnPasse: 0, cout: undefined, op: -12281, opAnPasse: -4664, unites: 0, barreau: 2, jalon: 'maintenue', horsSerie: true },
-  { date: '2025-03-24', retro: true, trimestre: 'T4 2024', ca: 0, caAnPasse: 0, cout: undefined, op: null, opAnPasse: null, unites: 0, barreau: 2, jalon: 'abaissee', hesitation: true, remarques: ['Jalon : le rapport annuel écrit « fin 2027 ou début 2028 », la lettre aux actionnaires du même jour « fin 2027 ». La fourchette déborde sur 2028 : lecture la moins favorable, « abaissée ».'] },
+  { date: '2025-03-24', retro: true, trimestre: 'T4 2024', ca: 0, caAnPasse: 0, cout: undefined, op: null, opAnPasse: null, unites: 0, barreau: 2, jalon: 'maintenue', hesitation: true, remarques: ['Jalon : le rapport annuel écrit « fin 2027 ou début 2028 », la lettre aux actionnaires du même jour « fin 2027 ». Entre « repoussé » et « répété », la lecture la plus neutre est retenue : « maintenue ».'] },
   { date: '2025-05-13', retro: true, trimestre: 'T1 2025', ca: 0, caAnPasse: 0, cout: undefined, op: -17874, opAnPasse: -7370, unites: 0, barreau: 2, jalon: 'maintenue' },
   { date: '2025-08-11', retro: true, trimestre: 'T2 2025', ca: 0, caAnPasse: 0, cout: undefined, op: -28015, opAnPasse: -17771, unites: 0, barreau: 2, jalon: 'maintenue' },
   { date: '2025-11-12', retro: true, trimestre: 'T3 2025', ca: 0, caAnPasse: 0, cout: undefined, op: -36309, opAnPasse: -12282, unites: 0, barreau: 2, jalon: 'abaissee', remarques: ['Jalon : « 2028 », contre « fin 2027 ou début 2028 » à la publication précédente — repoussé.'] },

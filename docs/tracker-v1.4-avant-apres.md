@@ -20,11 +20,11 @@ Sept alertes seraient datées par cette relecture et porteraient la mention « d
 
 ## Les cinq points de jugement, tranchés par Flo
 
-Règle commune : le texte de la méthode s'applique tel quel ; quand il ne tranche pas, la lecture la moins favorable à la société, et l'hésitation est écrite dans la fiche.
+Règle commune : le texte de la méthode s'applique tel quel. La règle « lecture la moins favorable », donnée le 1er décembre, a été retirée le 2 : la section 3 (« la plus neutre ») s'applique.
 
 1. **IonQ — obligations de prestation restantes.** Seul indicateur continu sur toute la fiche, lu dans le rapport déposé. L'autre lecture (les commandes, que la société a cessé de publier en 2025 : Bascule au 5 novembre 2025) est écrite au journal des corrections.
-2. **Oklo — barreau 2.** Le barreau 3 écrit « prépaiement » sous « accord définitif sous conditions » ; il ne couvre pas explicitement un versement fait au titre d'une lettre d'intention, sans engagement d'achat ferme. Le barreau reste à 2 ; l'ambiguïté est un candidat pour la v1.5.
-3. **Oklo — jalon « abaissé » deux fois**, en mars 2025 (la fourchette déborde sur 2028, avec le drapeau d'hésitation) et en novembre 2025. Solde de −1 les deux fois : aucune alerte.
+2. **Oklo — barreau 2.** Le barreau 3 nomme le « prépaiement » d'un accord définitif ; le rapport décrit un versement fait au titre d'une lettre d'intention, en échange d'un droit. La définition écrite ne le couvre pas : le barreau reste à 2 ; l'ambiguïté est un candidat pour la v1.5.
+3. **Oklo — jalon.** Mars 2025 : deux documents du même jour se contredisent, donc « maintenue » et drapeau d'hésitation (section 3). Novembre 2025 : « 2028 » seul, jalon repoussé, « abaissée » ; solde de −1, aucune alerte.
 4. **SentinelOne — la Bascule du 12 mars 2025 est émise.** La fiche affiche les deux taux, 29,48 % et 28,31 %, calculés sur les montants déposés (225,521 sur 174,175 ; 210,648 sur 164,165), et la marge : 0,16 point au-delà du seuil (1,1648 point d'écart ; l'aperçu disait 0,17 pour avoir soustrait deux taux déjà arrondis). La même remarque s'écrit d'elle-même sur toute ligne dont D1 tient à moins d'un quart de point : deux autres lignes de la fiche, dont celle de la Bascule du 4 décembre 2025.
 5. **Première ligne — on s'en tient à huit publications.** Quand la première ligne a un solde positif, la première Bascule s'affiche « au plus tard le [date] : régime peut-être ouvert avant le début de la fiche ». Fiches publiques concernées : Rocket Lab, Vertiv, SentinelOne. Dans le rejeu spatial : Garmin, L3Harris, Planet Labs, Rocket Lab, RTX.
 
@@ -99,7 +99,7 @@ Sens : `+` hausse, `0` stable, `−` baisse, `·` non publié. ⚑ : drapeau d'h
 
 | Publication | Trimestre | Avant : D1 D2 D3 D4 | Solde | Alerte | Après : D1 D2 D3 D4 | Solde | Alerte | |
 |---|---|---|---:|---|---|---:|---|---|
-| 2025-03-24 | T4 2024 | — | — | — | 0 0 − · | -1 | — ⚑ | ajoutée |
+| 2025-03-24 | T4 2024 | — | — | — | 0 0 0 · | 0 | — ⚑ | ajoutée |
 | 2025-05-13 | T1 2025 | — | — | — | 0 0 0 · | 0 | — | ajoutée |
 | 2025-08-11 | T2 2025 | — | — | — | 0 0 0 · | 0 | — | ajoutée |
 | 2025-11-12 | T3 2025 | — | — | — | 0 0 − · | -1 | — | ajoutée |
