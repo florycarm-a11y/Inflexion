@@ -18,6 +18,52 @@ Entrées **les plus récentes en premier**. Titre = dates réelles de la session
 
 ---
 
+## 2026-12-02 — Bilan du rejeu et méthode v1.4 fusionnés, en ligne
+
+**Tout est dans `main` (`b64f3129`) et déployé.** Aucune branche du tracker n'est en cours. Cette entrée remplace, sur l'état des branches, ce que l'entrée du 28 novembre dit encore plus bas (« NON POUSSÉE », « livraison prête à relire, non fusionnée »).
+
+### Ce qui a été fusionné, par Flo
+
+- **PR #170** (`feat/rejeu-spatial-lot4`), 09 h 26 UTC : lecture des dix-huit sociétés, bilan du rejeu repris dans `methode.html#rejeu`.
+- **PR #171** (`feat/tracker-v1.4-fiches`), 10 h 04 UTC : méthode v1.4 (la v1.3 plus les précisions 9 à 20), cinq fiches publiques relues, journal `data/tracker/_corrections.json`.
+- Déploiement de 10 h 05 UTC réussi. Contrôlé en production le même jour : la fiche de Rocket Lab est servie en 1.4 avec douze publications, le journal des corrections répond.
+
+### Rocket Lab — l'écart du 28 novembre est clos
+
+Le moteur, déroulé sur la fiche publique de `main`, émet une seule alerte : **Bascule le 6 mai 2024**, la date du rejeu. Le journal consigne l'ancienne date (7 août 2025) et la nouvelle, « au plus tard » : la première ligne de la fiche a déjà un solde positif. Il n'y a plus rien à trancher.
+
+### Décisions ouvertes — toutes à Flo, aucune entamée
+
+1. **Lancer ou non le protocole du prochain univers** (`docs/tracker-protocole-prochain-univers-proposition.md`). Rien n'est tiré, rien n'est lu, aucun thème n'est choisi. **Ne rien écrire d'ici là**, règle de mots-clés comprise.
+2. **Lever ou non la règle d'hygiène** pour les dix-huit fiches du rejeu, toujours en `publie: false`.
+3. **Valider les seuils du protocole** : 32 sociétés éligibles, 25 Bascules mesurables attendues, verdict à 20 points.
+4. **Relire la grille et les seuils de la lecture de marché** : hypothèses de départ, non backtestées.
+
+### Si le protocole est lancé, ce qui lui manque encore (sa section 7)
+
+- La règle de mots-clés, à écrire et committer avant d'ouvrir un seul fichier annuel de la SEC.
+- L'adresse des fichiers annuels de 2024 à 2026.
+- L'ordre exact entre le tirage des thèmes et l'écriture des phrases de thèse.
+- Un ou plusieurs lecteurs : le rejeu spatial n'en avait qu'un.
+- La source des cours, avec la réserve sur les conditions d'utilisation du Nasdaq.
+
+### Travaux en attente, hors décisions
+
+- Débordement horizontal du tableau des fiches de `entreprise.html` (1175 px pour un cadre de 1038), antérieur à la v1.4.
+- Actions de classe A de Centrus et de SentinelOne à relever à chaque rapport trimestriel (`data/marche/saisie-manuelle.json`), sinon la ligne passe en « Lecture incomplète ».
+- Décompte du jour du Nasdaq contre sa série mensuelle : à trancher quand l'archive quotidienne aura quelques semaines.
+- Bilan du rejeu à refaire fin 2027, quand les dix alertes « non mesurables » auront leurs douze mois.
+
+### Candidats v1.5 — rien d'adopté
+
+La partie B de `docs/tracker-methode-v1.4-proposition.md`, et la règle « lecture la moins favorable », retirée par Flo le 2 décembre.
+
+### Piège payé
+
+**Le dossier principal du dépôt n'est pas sur `main`** (il est sur `feat/animations`) : `docs/carnet-de-bord.md` et les documents du tracker n'y existent pas. Les lire dans un worktree à jour de `main`, et contrôler l'état d'une PR par `gh pr list`, pas par ce carnet.
+
+---
+
 ## 2026-11-28 — Bilan du rejeu spatial
 
 **Branche `feat/rejeu-spatial-lot4`, NON POUSSÉE.** Bilan écrit dans `docs/tracker-bilan-rejeu-spatial.md`, calculé par `scripts/rejeu/bilan.mjs`, rendements dans `data/rejeu-spatial/bilan.json`. **Non publié sur le site** ; la règle d'hygiène (aucune société de l'univers au tracker public) reste à lever par Flo.
@@ -54,7 +100,7 @@ Lecture ponctuelle du point d'accès `quote/<ticker>/historical`, rien d'écrit 
 
 ### Reste à faire
 
-- Décider avec Flo : correction de la fiche publique de Rocket Lab ; levée de la règle d'hygiène pour les dix-huit fiches (le bilan, lui, est repris sur le site, voir ci-dessous).
+- Décider avec Flo : levée de la règle d'hygiène pour les dix-huit fiches (le bilan, lui, est repris sur le site, voir ci-dessous).
 - **Bilan repris dans `methode.html#rejeu`** (consigne de Flo du 2026-11-28) : la phrase « Ce que le site peut en dire » mot pour mot, le tableau des trente alertes, les sept limites. Le titre porte le critère du protocole (6 sur 14) ; « 12 sur 14 contre le seul S&P 500 » n'est qu'une colonne, jamais un titre. Un test de `tracker-coquilles` verrouille la section sur le document du bilan : corriger le document d'abord, la page ensuite. La bande du backtest de `index.html` n'a pas été touchée.
 - **Aucun point de comparaison supplémentaire à calculer** (Flo, même jour) : le témoin sectoriel et le rappel suffisent.
 - **Proposition v1.4 complétée** : partie C, règle d'éligibilité à écrire dans le PROCHAIN protocole avant tout tirage — son effet sur ce rejeu n'est pas mesuré, exprès ; et une section sur la couche « lecture de marché », qui ne lit que la dernière alerte d'une fiche (Rocket Lab : étiquette inchangée ; IonQ, Vertiv, SentinelOne, Oklo : inconnu tant que la précision 20 n'est pas lue).
