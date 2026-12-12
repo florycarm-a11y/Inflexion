@@ -1,68 +1,140 @@
 {
-  "updated": "2026-12-11T22:49:00.756Z",
+  "updated": "2026-12-12T21:30:54.832Z",
   "source": "Alpha Vantage",
   "forex": [
     {
       "pair": "EUR/USD",
-      "rate": 1.07913992,
-      "bid": 1.07913598,
-      "ask": 1.07915988,
-      "updated": "2026-12-11 22:48:54"
+      "rate": 1.07917281,
+      "bid": 1.07917276,
+      "ask": 1.07917821,
+      "updated": "2026-12-12 21:30:48"
     },
     {
       "pair": "GBP/USD",
-      "rate": 1.29189713,
-      "bid": 1.29185159,
-      "ask": 1.29192988,
-      "updated": "2026-12-11 22:48:56"
+      "rate": 1.29185778,
+      "bid": 1.29184738,
+      "ask": 1.29186818,
+      "updated": "2026-12-12 21:30:50"
     },
     {
       "pair": "USD/JPY",
-      "rate": 161.37513153,
-      "bid": 161.37118591,
-      "ask": 161.38307119,
-      "updated": "2026-12-11 22:48:57"
+      "rate": 161.37946485,
+      "bid": 161.37261429,
+      "ask": 161.38711424,
+      "updated": "2026-12-12 21:30:51"
     }
   ],
   "sectors": [],
   "topMovers": {
-    "gainers": [],
-    "losers": [],
-    "mostActive": [
+    "gainers": [
       {
-        "ticker": "RUBI",
-        "price": 0,
-        "change": 0,
-        "changePct": 0,
-        "volume": 17459502
+        "ticker": "VWAVW",
+        "price": 0.0199,
+        "change": 0.0142,
+        "changePct": 249.1228,
+        "volume": 34112
       },
       {
-        "ticker": "QNME",
-        "price": 0,
-        "change": 0,
-        "changePct": 0,
-        "volume": 10118816
+        "ticker": "CABO",
+        "price": 3.9845,
+        "change": 2.5145,
+        "changePct": 171.0544,
+        "volume": 55660641
+      },
+      {
+        "ticker": "GNLN",
+        "price": 1.13,
+        "change": 0.645,
+        "changePct": 132.9897,
+        "volume": 114284387
+      },
+      {
+        "ticker": "ONMDW",
+        "price": 0.0399,
+        "change": 0.0217,
+        "changePct": 119.2308,
+        "volume": 112517
+      },
+      {
+        "ticker": "ALVOW",
+        "price": 0.11999,
+        "change": 0.06399,
+        "changePct": 114.2679,
+        "volume": 320
+      }
+    ],
+    "losers": [
+      {
+        "ticker": "NIVF",
+        "price": 0.1068,
+        "change": -0.19,
+        "changePct": -64.0162,
+        "volume": 13021848
+      },
+      {
+        "ticker": "JACS^",
+        "price": 0.0004,
+        "change": -0.0007,
+        "changePct": -63.6364,
+        "volume": 186833
+      },
+      {
+        "ticker": "FBLG",
+        "price": 0.1211,
+        "change": -0.1907,
+        "changePct": -61.161,
+        "volume": 57742177
+      },
+      {
+        "ticker": "LVWR",
+        "price": 0.55,
+        "change": -0.78,
+        "changePct": -58.6466,
+        "volume": 4105795
+      },
+      {
+        "ticker": "PARAW",
+        "price": 0.0064,
+        "change": -0.0056,
+        "changePct": -46.6667,
+        "volume": 54800
+      }
+    ],
+    "mostActive": [
+      {
+        "ticker": "OLOX",
+        "price": 0.285,
+        "change": 0.0546,
+        "changePct": 23.6979,
+        "volume": 329227541
       },
       {
         "ticker": "SOXL",
-        "price": 0,
-        "change": 0,
-        "changePct": 0,
-        "volume": 7277213
+        "price": 34.1033,
+        "change": 3.5433,
+        "changePct": 11.5946,
+        "volume": 290017618
       },
       {
-        "ticker": "ZCMD",
-        "price": 0,
-        "change": 0,
-        "changePct": 0,
-        "volume": 6079567
+        "ticker": "NVDA",
+        "price": 127.41,
+        "change": 1.84,
+        "changePct": 1.4653,
+        "volume": 273731713
       },
       {
-        "ticker": "AMOD",
-        "price": 0,
-        "change": 0,
-        "changePct": 0,
-        "volume": 4232483
+        "ticker": "SPCX",
+        "price": 144.88,
+        "change": 5.66,
+        "changePct": 4.0655,
+        "volume": 220859816
+      },
+      {
+        "ticker": "SLNH",
+        "price": 0.2991,
+        "change": -0.0174,
+        "changePct": -5.4976,
+        "volume": 213569797
       }
     ]
   }
