@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T20:51:50.659Z",
+  "updated": "2026-12-15T00:22:23.949Z",
   "feeds": [
     {
       "source": "Le Figaro",
@@ -13,7 +13,7 @@
       "url": "https://www.france24.com/fr/rss",
       "count": 5,
       "ok": true,
-      "relevant": 4
+      "relevant": 5
     },
     {
       "source": "RFI",
@@ -27,7 +27,7 @@
       "url": "https://www.courrierinternational.com/feed/all/rss.xml",
       "count": 5,
       "ok": true,
-      "relevant": 1
+      "relevant": 4
     },
     {
       "source": "Le Monde Diplomatique",
@@ -41,7 +41,7 @@
       "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
       "count": 5,
       "ok": true,
-      "relevant": 2
+      "relevant": 4
     },
     {
       "source": "Al Jazeera",
@@ -55,14 +55,14 @@
       "url": "https://www.theguardian.com/world/rss",
       "count": 5,
       "ok": true,
-      "relevant": 4
+      "relevant": 3
     },
     {
       "source": "New York Times",
       "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
       "count": 5,
       "ok": true,
-      "relevant": 4
+      "relevant": 3
     },
     {
       "source": "Reuters",
@@ -76,7 +76,7 @@
       "url": "https://www.politico.eu/feed/",
       "count": 5,
       "ok": true,
-      "relevant": 5
+      "relevant": 2
     },
     {
       "source": "Foreign Policy",
@@ -139,7 +139,7 @@
       "url": "https://www.middleeasteye.net/rss",
       "count": 5,
       "ok": true,
-      "relevant": 4
+      "relevant": 5
     },
     {
       "source": "IFRI",
@@ -223,21 +223,21 @@
       "url": "https://www.lefigaro.fr/rss/figaro_conjoncture.xml",
       "count": 5,
       "ok": true,
-      "relevant": 5
+      "relevant": 4
     },
     {
       "source": "Le Figaro Sociétés",
       "url": "https://www.lefigaro.fr/rss/figaro_societes.xml",
       "count": 5,
       "ok": true,
-      "relevant": 3
+      "relevant": 4
     },
     {
       "source": "Le Figaro Flash Éco",
       "url": "https://www.lefigaro.fr/rss/figaro_flash-eco.xml",
       "count": 5,
       "ok": true,
-      "relevant": 1
+      "relevant": 2
     },
     {
       "source": "Les Echos",
@@ -251,7 +251,7 @@
       "url": "https://www.bfmtv.com/rss/economie/",
       "count": 5,
       "ok": true,
-      "relevant": 2
+      "relevant": 3
     },
     {
       "source": "Zonebourse",
@@ -265,7 +265,7 @@
       "url": "https://www.latribune.fr/feed.xml",
       "count": 5,
       "ok": true,
-      "relevant": 1
+      "relevant": 2
     },
     {
       "source": "Capital",
@@ -579,8 +579,8 @@
       "source": "Argus Media",
       "url": "https://www.argusmedia.com/en/rss-feeds/home",
       "count": 0,
-      "ok": true,
-      "relevant": 0
+      "ok": false,
+      "error": "HTTP 404: https://www.argusmedia.com/en/rss-feeds/home"
     },
     {
       "source": "Le Figaro Tech",
@@ -594,14 +594,14 @@
       "url": "https://www.numerama.com/feed/",
       "count": 5,
       "ok": true,
-      "relevant": 2
+      "relevant": 1
     },
     {
       "source": "Next INpact",
       "url": "https://www.nextinpact.com/feed",
       "count": 5,
       "ok": true,
-      "relevant": 4
+      "relevant": 5
     },
     {
       "source": "TechCrunch",
@@ -615,28 +615,28 @@
       "url": "https://www.theverge.com/rss/index.xml",
       "count": 5,
       "ok": true,
-      "relevant": 1
+      "relevant": 2
     },
     {
       "source": "Ars Technica",
       "url": "https://feeds.arstechnica.com/arstechnica/technology-lab",
       "count": 5,
       "ok": true,
-      "relevant": 4
+      "relevant": 3
     },
     {
       "source": "Wired",
       "url": "https://www.wired.com/feed/rss",
       "count": 5,
       "ok": true,
-      "relevant": 2
+      "relevant": 1
     },
     {
       "source": "Hacker News",
       "url": "https://hnrss.org/frontpage?count=15",
-      "count": 0,
-      "ok": false,
-      "error": "HTTP 502: https://hnrss.org/frontpage?count=15"
+      "count": 5,
+      "ok": true,
+      "relevant": 2
     },
     {
       "source": "VentureBeat AI",
@@ -690,9 +690,9 @@
     {
       "source": "The Register",
       "url": "https://www.theregister.com/headlines.atom",
-      "count": 5,
+      "count": 0,
       "ok": true,
-      "relevant": 4
+      "relevant": 0
     },
     {
       "source": "TLDR Tech",
@@ -741,7 +741,7 @@
       "url": "https://www.challenges.fr/rss.xml",
       "count": 5,
       "ok": true,
-      "relevant": 3
+      "relevant": 4
     },
     {
       "source": "MoneyVox",
@@ -755,7 +755,7 @@
       "url": "https://www.lemonde.fr/international/rss_full.xml",
       "count": 5,
       "ok": true,
-      "relevant": 5
+      "relevant": 4
     },
     {
       "source": "Le Figaro Finances",
@@ -790,7 +790,7 @@
       "url": "https://www.weforum.org/feed/rss",
       "count": 0,
       "ok": false,
-      "error": "HTTP 403: https://www.weforum.org/feed/rss"
+      "error": "HTTP 404: https://www.weforum.org/feed/rss"
     },
     {
       "source": "PIIE",
@@ -867,7 +867,7 @@
       "url": "https://www.bruegel.org/rss.xml",
       "count": 0,
       "ok": false,
-      "error": "HTTP 403: https://www.bruegel.org/rss.xml"
+      "error": "HTTP 415: https://www.bruegel.org/rss.xml"
     },
     {
       "source": "CEPS",
@@ -916,7 +916,7 @@
       "url": "https://www.hinrichfoundation.com/feed/",
       "count": 0,
       "ok": false,
-      "error": "The operation was aborted due to timeout"
+      "error": "HTTP 404: https://www.hinrichfoundation.com/feed/"
     },
     {
       "source": "AlgorithmWatch",
@@ -949,9 +949,9 @@
     {
       "source": "EuropaBio",
       "url": "https://www.europabio.org/feed/",
-      "count": 5,
-      "ok": true,
-      "relevant": 5
+      "count": 0,
+      "ok": false,
+      "error": "HTTP 415: https://www.europabio.org/feed/"
     },
     {
       "source": "SynBioBeta",
@@ -1019,9 +1019,9 @@
     {
       "source": "European Leadership",
       "url": "https://www.europeanleadershipnetwork.org/feed/",
-      "count": 2,
-      "ok": true,
-      "relevant": 2
+      "count": 0,
+      "ok": false,
+      "error": "HTTP 415: https://www.europeanleadershipnetwork.org/feed/"
     },
     {
       "source": "Defense One",
@@ -1070,7 +1070,7 @@
       "url": "https://acleddata.com/feed/",
       "count": 0,
       "ok": false,
-      "error": "HTTP 404: https://acleddata.com/feed/"
+      "error": "HTTP 415: https://acleddata.com/feed/"
     },
     {
       "source": "ORF India",
@@ -1131,9 +1131,9 @@
     {
       "source": "Pekingnology",
       "url": "https://pekingnology.substack.com/feed",
-      "count": 0,
-      "ok": false,
-      "error": "HTTP 403: https://pekingnology.substack.com/feed"
+      "count": 5,
+      "ok": true,
+      "relevant": 5
     },
     {
       "source": "Geopolitical Dispatch",
@@ -1144,8 +1144,8 @@
     }
   ],
   "stats": {
-    "success": 109,
-    "failed": 54,
+    "success": 108,
+    "failed": 55,
     "articles": 491
   }
 }
