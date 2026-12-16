@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-16T01:53:28.476Z",
+  "updated": "2026-12-16T16:40:48.821Z",
   "source": "DefiLlama",
-  "totalTVL": 357735703639.4067,
+  "totalTVL": 351610351805.77136,
   "topProtocols": [
     {
       "name": "Binance CEX",
       "symbol": "BNB",
-      "tvl": 93965629161.58026,
-      "change_1d": -0.8727228251116372,
-      "change_7d": -3.355653737482797,
+      "tvl": 92369014761.93527,
+      "change_1d": -2.4883891895297836,
+      "change_7d": -8.083747946058523,
       "category": "CEX",
       "chains": [
         "Ethereum",
@@ -23,9 +23,9 @@
     {
       "name": "OKX",
       "symbol": "OKB",
-      "tvl": 23819999096.399166,
-      "change_1d": -1.315532591509978,
-      "change_7d": -1.5814771247990649,
+      "tvl": 23549792689.927383,
+      "change_1d": -2.103767862384558,
+      "change_7d": -4.745889660884572,
       "category": "CEX",
       "chains": [
         "Ethereum",
@@ -40,9 +40,9 @@
     {
       "name": "Lido Liquid Staking",
       "symbol": "LDO",
-      "tvl": 13287165739.901054,
-      "change_1d": -0.4344560948575662,
-      "change_7d": -3.5686472011689006,
+      "tvl": 13212862931.500809,
+      "change_1d": -2.4128145168894974,
+      "change_7d": -7.1398190139620255,
       "category": "Liquid Staking",
       "chains": [
         "Ethereum",
@@ -57,9 +57,9 @@
     {
       "name": "Bybit",
       "symbol": "-",
-      "tvl": 12186850478.004591,
-      "change_1d": -0.8018433486738132,
-      "change_7d": -1.7106015812165083,
+      "tvl": 12137539123.552774,
+      "change_1d": -1.4143106545635789,
+      "change_7d": -4.042593935946471,
       "category": "CEX",
       "chains": [
         "Ethereum",
@@ -74,9 +74,9 @@
     {
       "name": "Aave V3",
       "symbol": "AAVE",
-      "tvl": 11665436924.140871,
-      "change_1d": -3.5528756725795176,
-      "change_7d": -7.053129427029376,
+      "tvl": 11379554256.69193,
+      "change_1d": -3.555458475668729,
+      "change_7d": -11.682755056022856,
       "category": "Lending",
       "chains": [
         "Ethereum",
@@ -91,9 +91,9 @@
     {
       "name": "Bitfinex",
       "symbol": "-",
-      "tvl": 9406822760.949535,
-      "change_1d": -1.5872456027526027,
-      "change_7d": -4.680262378748267,
+      "tvl": 9159544740.039051,
+      "change_1d": -3.9564439518605496,
+      "change_7d": -11.091566617377097,
       "category": "CEX",
       "chains": [
         "Bitcoin",
@@ -108,9 +108,9 @@
     {
       "name": "Robinhood",
       "symbol": "-",
-      "tvl": 9224083591.33464,
-      "change_1d": -2.389380721611033,
-      "change_7d": -5.8450166559535575,
+      "tvl": 8978541436.770985,
+      "change_1d": -4.177990286386958,
+      "change_7d": -13.835119293444919,
       "category": "CEX",
       "chains": [
         "Bitcoin",
@@ -125,9 +125,9 @@
     {
       "name": "Morpho Blue",
       "symbol": "MORPHO",
-      "tvl": 8192346113.345786,
-      "change_1d": -0.5086171360936618,
-      "change_7d": 0.9646937852487554,
+      "tvl": 8096792230.281582,
+      "change_1d": -2.522666069642156,
+      "change_7d": -2.643690514095738,
       "category": "Lending",
       "chains": [
         "Ethereum",
@@ -140,11 +140,28 @@
       "url": "https://app.morpho.org"
     },
     {
+      "name": "LayerZero V2",
+      "symbol": "ZRO",
+      "tvl": 6929774388.187523,
+      "change_1d": 0.2216291981590075,
+      "change_7d": 2.720434572206017,
+      "category": "Bridge",
+      "chains": [
+        "Ethereum",
+        "Base",
+        "Arbitrum",
+        "ApeChain",
+        "Tron"
+      ],
+      "logo": "https://icons.llamao.fi/icons/protocols/layerzero-v2",
+      "url": "https://layerzero.network/"
+    },
+    {
       "name": "SSV Network",
       "symbol": "SSV",
-      "tvl": 7272582860.491451,
-      "change_1d": -1.712591899333745,
-      "change_7d": -2.127155899207523,
+      "tvl": 6859591119.59067,
+      "change_1d": -5.275828169225278,
+      "change_7d": -10.928677323657169,
       "category": "Staking Pool",
       "chains": [
         "Ethereum"
@@ -153,28 +170,11 @@
       "url": "https://ssv.network/"
     },
     {
-      "name": "LayerZero V2",
-      "symbol": "ZRO",
-      "tvl": 6945034471.165029,
-      "change_1d": -0.09390675327760789,
-      "change_7d": 3.6441134257645444,
-      "category": "Bridge",
-      "chains": [
-        "Ethereum",
-        "Arbitrum",
-        "Base",
-        "ApeChain",
-        "Tron"
-      ],
-      "logo": "https://icons.llamao.fi/icons/protocols/layerzero-v2",
-      "url": "https://layerzero.network/"
-    },
-    {
       "name": "Hyperliquid Bridge",
       "symbol": "HYPE",
-      "tvl": 5425522839.960769,
-      "change_1d": -0.41910859914362675,
-      "change_7d": -1.634402627013813,
+      "tvl": 5406042646.144263,
+      "change_1d": -0.23680760948673196,
+      "change_7d": -1.8798149078046151,
       "category": "Bridge",
       "chains": [
         "Hyperliquid L1",
@@ -186,9 +186,9 @@
     {
       "name": "Binance staked ETH",
       "symbol": "-",
-      "tvl": 5355017758.420668,
-      "change_1d": -0.41932316273694425,
-      "change_7d": -3.5247736023285796,
+      "tvl": 5142546533.76825,
+      "change_1d": -4.870475333774422,
+      "change_7d": -10.586086056542655,
       "category": "Liquid Staking",
       "chains": [
         "Ethereum",
@@ -200,9 +200,9 @@
     {
       "name": "WBTC",
       "symbol": "-",
-      "tvl": 5204826984.183481,
-      "change_1d": -3.176421731750949,
-      "change_7d": -6.921803959385713,
+      "tvl": 5070608521.954309,
+      "change_1d": -5.118090913822812,
+      "change_7d": -14.887850398671105,
       "category": "Bridge",
       "chains": [
         "Bitcoin"
@@ -213,9 +213,9 @@
     {
       "name": "Bitget",
       "symbol": "-",
-      "tvl": 4757403756.16776,
-      "change_1d": -3.8989655796659264,
-      "change_7d": -3.314734825775645,
+      "tvl": 4786279483.398873,
+      "change_1d": -2.6619240035190757,
+      "change_7d": -1.6466862024884534,
       "category": "CEX",
       "chains": [
         "Bitcoin",
@@ -228,11 +228,24 @@
       "url": "https://www.bitget.com"
     },
     {
+      "name": "Ethena USDe",
+      "symbol": "ENA",
+      "tvl": 4728177623.778077,
+      "change_1d": -0.5783027526765636,
+      "change_7d": 2.8586937334855236,
+      "category": "Basis Trading",
+      "chains": [
+        "Ethereum"
+      ],
+      "logo": "https://icons.llamao.fi/icons/protocols/ethena-usde",
+      "url": "https://www.app.ethena.fi/join/3y20d"
+    },
+    {
       "name": "Gate",
       "symbol": "GT",
-      "tvl": 4731522361.454528,
-      "change_1d": -3.1467439140380833,
-      "change_7d": 1.3139443470169283,
+      "tvl": 4681981430.937195,
+      "change_1d": -2.903685887049349,
+      "change_7d": -2.092042564214367,
       "category": "CEX",
       "chains": [
         "Ethereum",
@@ -245,24 +258,11 @@
       "url": "https://www.gate.com"
     },
     {
-      "name": "Ethena USDe",
-      "symbol": "ENA",
-      "tvl": 4729019990.187986,
-      "change_1d": -0.16645255483859955,
-      "change_7d": 3.2140815641656673,
-      "category": "Basis Trading",
-      "chains": [
-        "Ethereum"
-      ],
-      "logo": "https://icons.llamao.fi/icons/protocols/ethena-usde",
-      "url": "https://www.app.ethena.fi/join/3y20d"
-    },
-    {
       "name": "Sky Lending",
       "symbol": "SKY",
-      "tvl": 4078749138.5582232,
-      "change_1d": 5.124479862031279,
-      "change_7d": 5.342157350699608,
+      "tvl": 4192759718.384812,
+      "change_1d": 1.0257686590668698,
+      "change_7d": 6.594604777457661,
       "category": "CDP",
       "chains": [
         "Ethereum"
@@ -273,9 +273,9 @@
     {
       "name": "TENET",
       "symbol": "-",
-      "tvl": 3298807704.466632,
-      "change_1d": -2.5516802313282767,
-      "change_7d": -2.5879675240995823,
+      "tvl": 3309503266.2699966,
+      "change_1d": 1.274720872081872,
+      "change_7d": -1.535038674513018,
       "category": "Bridge",
       "chains": [
         "Ethereum"
@@ -286,9 +286,9 @@
     {
       "name": "Binance Bitcoin",
       "symbol": "-",
-      "tvl": 3013239269.673098,
-      "change_1d": -3.1764217317509633,
-      "change_7d": -6.553407401297349,
+      "tvl": 2968252682.3931155,
+      "change_1d": -4.0606260440349615,
+      "change_7d": -12.47027772230426,
       "category": "Bridge",
       "chains": [
         "Bitcoin"
@@ -297,112 +297,112 @@
       "url": "https://www.binance.com/en/collateral-btokens"
     },
     {
-      "name": "Coinbase Bridge",
+      "name": "HTX",
       "symbol": "-",
-      "tvl": 2985992730.0060725,
-      "change_1d": -3.177712506614583,
-      "change_7d": -6.77321725741966,
-      "category": "Bridge",
+      "tvl": 2950441424.312998,
+      "change_1d": 0.07515802530086546,
+      "change_7d": 1.0480226133781514,
+      "category": "CEX",
       "chains": [
+        "Tron",
         "Bitcoin",
+        "Ethereum",
         "Ripple",
-        "Cardano",
-        "Doge",
-        "Litecoin"
+        "Doge"
       ],
-      "logo": "https://icons.llamao.fi/icons/protocols/coinbase-bridge",
-      "url": "https://help.coinbase.com/en/exchange/crypto-transfers/wrapped-assets"
+      "logo": "https://icons.llamao.fi/icons/protocols/htx",
+      "url": "https://www.htx.com/"
     }
   ],
   "topChains": [
     {
       "name": "Ethereum",
       "gecko_id": "ethereum",
-      "tvl": 30606233316.12831,
+      "tvl": 30185587720.45163,
       "tokenSymbol": "ETH"
     },
     {
       "name": "Solana",
       "gecko_id": "solana",
-      "tvl": 3897195425.6870685,
+      "tvl": 3845283027.6000543,
       "tokenSymbol": "SOL"
     },
     {
       "name": "Tron",
       "gecko_id": "tron",
-      "tvl": 3838762933.9058614,
+      "tvl": 3780110624.3247404,
       "tokenSymbol": "TRX"
     },
     {
       "name": "Base",
       "gecko_id": null,
-      "tvl": 3683111461.8159375,
+      "tvl": 3638241343.260582,
       "tokenSymbol": null
     },
     {
       "name": "BSC",
       "gecko_id": "binancecoin",
-      "tvl": 3525485777.853898,
+      "tvl": 3455304263.834216,
       "tokenSymbol": "BNB"
     },
     {
       "name": "Hyperliquid L1",
       "gecko_id": "hyperliquid",
-      "tvl": 2211108865.967514,
+      "tvl": 2193391740.4804835,
       "tokenSymbol": "HYPE"
     },
     {
       "name": "Arbitrum",
       "gecko_id": "arbitrum",
-      "tvl": 1030532928.5945525,
+      "tvl": 1018251480.4809998,
       "tokenSymbol": "ARB"
     },
     {
       "name": "Robinhood Chain",
       "gecko_id": null,
-      "tvl": 942090784.732149,
+      "tvl": 942083143.2977176,
       "tokenSymbol": null
     },
     {
       "name": "Ink",
       "gecko_id": null,
-      "tvl": 699669886.8440764,
+      "tvl": 700217213.8237855,
       "tokenSymbol": null
     },
     {
       "name": "Monad",
       "gecko_id": "monad",
-      "tvl": 636816372.2481182,
+      "tvl": 630534479.4394037,
       "tokenSymbol": "MON"
     },
     {
       "name": "Polygon",
       "gecko_id": "polygon-ecosystem-token",
-      "tvl": 589032067.8492472,
+      "tvl": 584553549.8752913,
       "tokenSymbol": "POL"
     },
     {
       "name": "Arc",
       "gecko_id": null,
-      "tvl": 558203572.3618836,
+      "tvl": 552353040.8546528,
       "tokenSymbol": null
     },
     {
       "name": "Bitcoin",
       "gecko_id": "bitcoin",
-      "tvl": 520427031.6802301,
+      "tvl": 505625612.9738603,
       "tokenSymbol": "BTC"
     },
     {
       "name": "Anubis",
       "gecko_id": null,
-      "tvl": 438826366.243883,
+      "tvl": 444026431.94850785,
       "tokenSymbol": null
     },
     {
       "name": "Avalanche",
       "gecko_id": "avalanche-2",
-      "tvl": 391435275.03728443,
+      "tvl": 391233786.6267717,
       "tokenSymbol": "AVAX"
     }
   ],
@@ -412,7 +412,7 @@
       "project": "sky-lending",
       "chain": "Ethereum",
       "symbol": "SUSDS",
-      "tvl": 3118598692,
+      "tvl": 3122282193,
       "apy": 3.8,
       "apyBase": 3.8,
       "apyReward": null,
@@ -423,9 +423,20 @@
       "project": "ethena-usde",
       "chain": "Ethereum",
       "symbol": "SUSDE",
-      "tvl": 845767196,
+      "tvl": 845784038,
       "apy": 5.6,
       "apyBase": 5.6,
+      "apyReward": null,
+      "stablecoin": true
+    },
+    {
+      "pool": "f981a304-bb6c-45b8-b0c5-fd2f515ad23a",
+      "project": "aave-v3",
+      "chain": "Ethereum",
+      "symbol": "USDT",
+      "tvl": 636955808,
+      "apy": 2.67,
+      "apyBase": 2.67,
       "apyReward": null,
       "stablecoin": true
     },
@@ -434,7 +445,7 @@
       "project": "spark-savings",
       "chain": "Ethereum",
       "symbol": "USDT",
-      "tvl": 612302923,
+      "tvl": 613620514,
       "apy": 4.25,
       "apyBase": 4.25,
       "apyReward": null,
@@ -445,20 +456,9 @@
       "project": "maple",
       "chain": "Ethereum",
       "symbol": "USDC",
-      "tvl": 609826220,
-      "apy": 4.98,
-      "apyBase": 4.98,
-      "apyReward": null,
-      "stablecoin": true
-    },
-    {
-      "pool": "f981a304-bb6c-45b8-b0c5-fd2f515ad23a",
-      "project": "aave-v3",
-      "chain": "Ethereum",
-      "symbol": "USDT",
-      "tvl": 571912628,
-      "apy": 2.84,
-      "apyBase": 2.84,
+      "tvl": 609500896,
+      "apy": 4.93,
+      "apyBase": 4.93,
       "apyReward": null,
       "stablecoin": true
     },
@@ -467,10 +467,10 @@
       "project": "morpho-blue",
       "chain": "Robinhood Chain",
       "symbol": "STEAKUSDG",
-      "tvl": 571313187,
-      "apy": 6.96,
-      "apyBase": 2.96,
-      "apyReward": 4,
+      "tvl": 572531256,
+      "apy": 7,
+      "apyBase": 2.98,
+      "apyReward": 4.02,
       "stablecoin": true
     },
     {
@@ -478,9 +478,9 @@
       "project": "invesco-ustb",
       "chain": "Ethereum",
       "symbol": "USTB",
-      "tvl": 563284657,
-      "apy": 3.96,
-      "apyBase": 3.96,
+      "tvl": 553250668,
+      "apy": 3.97,
+      "apyBase": 3.97,
       "apyReward": null,
       "stablecoin": true
     },
@@ -489,7 +489,7 @@
       "project": "aave-v3",
       "chain": "Ethereum",
       "symbol": "USDE",
-      "tvl": 525672284,
+      "tvl": 528176649,
       "apy": 0.07,
       "apyBase": 0.07,
       "apyReward": null,
@@ -500,20 +500,9 @@
       "project": "morpho-blue",
       "chain": "Ethereum",
       "symbol": "SXSRLUSD",
-      "tvl": 499959977,
+      "tvl": 499957490,
       "apy": 0.12,
       "apyBase": 0.12,
-      "apyReward": null,
-      "stablecoin": true
-    },
-    {
-      "pool": "9d499222-a01a-45bb-bbc9-f01c7923693b",
-      "project": "spark-savings",
-      "chain": "Arbitrum",
-      "symbol": "USDS",
-      "tvl": 478118954,
-      "apy": 3.8,
-      "apyBase": 3.8,
       "apyReward": null,
       "stablecoin": true
     },
@@ -522,7 +511,18 @@
       "project": "sky-lending",
       "chain": "Arbitrum",
       "symbol": "SUSDS",
-      "tvl": 478118954,
+      "tvl": 477933757,
+      "apy": 3.8,
+      "apyBase": 3.8,
+      "apyReward": null,
+      "stablecoin": true
+    },
+    {
+      "pool": "9d499222-a01a-45bb-bbc9-f01c7923693b",
+      "project": "spark-savings",
+      "chain": "Arbitrum",
+      "symbol": "USDS",
+      "tvl": 477933757,
       "apy": 3.8,
       "apyBase": 3.8,
       "apyReward": null,
@@ -533,10 +533,10 @@
       "project": "usual-usd0",
       "chain": "Ethereum",
       "symbol": "BUSD0",
-      "tvl": 469084488,
-      "apy": 5.42,
+      "tvl": 469061472,
+      "apy": 5.4,
       "apyBase": null,
-      "apyReward": 5.42,
+      "apyReward": 5.4,
       "stablecoin": true
     },
     {
@@ -544,9 +544,9 @@
       "project": "jupiter-lend",
       "chain": "Solana",
       "symbol": "USDC",
-      "tvl": 444943253,
-      "apy": 3.17,
-      "apyBase": 3.17,
+      "tvl": 432222452,
+      "apy": 3.33,
+      "apyBase": 3.33,
       "apyReward": null,
       "stablecoin": true
     },
@@ -555,27 +555,27 @@
       "project": "usd-ai",
       "chain": "Arbitrum",
       "symbol": "SUSDAI",
-      "tvl": 416729202,
+      "tvl": 416881889,
       "apy": 7.11,
       "apyBase": 7.11,
       "apyReward": null,
       "stablecoin": true
     },
     {
-      "pool": "f179ea6c-3345-432f-b727-9e68e7881105",
-      "project": "justlend-v1",
-      "chain": "Tron",
-      "symbol": "USDD",
-      "tvl": 385918518,
-      "apy": 3.94,
-      "apyBase": 0,
-      "apyReward": 3.94,
+      "pool": "8276be38-acc6-4005-ab0d-62680f49f4df",
+      "project": "morpho-blue",
+      "chain": "Base",
+      "symbol": "SIRLOINUSDC",
+      "tvl": 384936037,
+      "apy": 5.44,
+      "apyBase": 3.21,
+      "apyReward": 2.23,
       "stablecoin": true
     }
   ],
   "summary": {
     "total_protocols": 9273,
     "total_chains": 427,
-    "total_tvl_formatted": "357.74B"
+    "total_tvl_formatted": "351.61B"
   }
 }
