@@ -1,68 +1,140 @@
 {
-  "updated": "2026-12-15T00:22:43.690Z",
+  "updated": "2026-12-16T01:53:26.636Z",
   "source": "Alpha Vantage",
   "forex": [
     {
       "pair": "EUR/USD",
-      "rate": 1.07457742,
-      "bid": 1.07454857,
-      "ask": 1.07461691,
-      "updated": "2026-12-15 00:22:34"
+      "rate": 1.07641493,
+      "bid": 1.07641401,
+      "ask": 1.07645314,
+      "updated": "2026-12-16 01:53:20"
     },
     {
       "pair": "GBP/USD",
-      "rate": 1.28467637,
-      "bid": 1.28463006,
-      "ask": 1.28468453,
-      "updated": "2026-12-15 00:22:36"
+      "rate": 1.28371488,
+      "bid": 1.28370968,
+      "ask": 1.28372643,
+      "updated": "2026-12-16 01:53:21"
     },
     {
       "pair": "USD/JPY",
-      "rate": 161.83326966,
-      "bid": 161.82873024,
-      "ask": 161.83460478,
-      "updated": "2026-12-15 00:22:38"
+      "rate": 161.69633995,
+      "bid": 161.6886998,
+      "ask": 161.70077851,
+      "updated": "2026-12-16 01:53:23"
     }
   ],
   "sectors": [],
   "topMovers": {
-    "gainers": [],
-    "losers": [],
+    "gainers": [
+      {
+        "ticker": "FVNNU",
+        "price": 1403.9988,
+        "change": 1052.9988,
+        "changePct": 299.9997,
+        "volume": 7
+      },
+      {
+        "ticker": "BZAI",
+        "price": 0.2121,
+        "change": 0.1292,
+        "changePct": 155.8504,
+        "volume": 1031887795
+      },
+      {
+        "ticker": "NWGL",
+        "price": 5.2499,
+        "change": 3.1099,
+        "changePct": 145.3224,
+        "volume": 53210320
+      },
+      {
+        "ticker": "NRSNW",
+        "price": 0.009999,
+        "change": 0.005899,
+        "changePct": 143.878,
+        "volume": 15905
+      },
+      {
+        "ticker": "BGLWW",
+        "price": 0.0115,
+        "change": 0.0063,
+        "changePct": 121.1538,
+        "volume": 39814
+      }
+    ],
+    "losers": [
+      {
+        "ticker": "COOT",
+        "price": 0.0268,
+        "change": -0.1136,
+        "changePct": -80.9117,
+        "volume": 107606347
+      },
+      {
+        "ticker": "FOFO",
+        "price": 0.7801,
+        "change": -1.4799,
+        "changePct": -65.4823,
+        "volume": 3915742
+      },
+      {
+        "ticker": "CSTE",
+        "price": 0.3682,
+        "change": -0.6173,
+        "changePct": -62.6383,
+        "volume": 1475743
+      },
+      {
+        "ticker": "PMAX",
+        "price": 0.3025,
+        "change": -0.4819,
+        "changePct": -61.4355,
+        "volume": 1913314
+      },
+      {
+        "ticker": "DUKRW",
+        "price": 0.1821,
+        "change": -0.2179,
+        "changePct": -54.475,
+        "volume": 2622
+      }
+    ],
     "mostActive": [
       {
+        "ticker": "BZAI",
+        "price": 0.2121,
+        "change": 0.1292,
+        "changePct": 155.8504,
+        "volume": 1031887795
+      },
+      {
+        "ticker": "NVDA",
+        "price": 119.13,
+        "change": -4.49,
+        "changePct": -3.6321,
+        "volume": 304348375
+      },
+      {
         "ticker": "SOXL",
-        "price": 0,
-        "change": 0,
-        "changePct": 0,
-        "volume": 12289230
+        "price": 30.1299,
+        "change": -0.5801,
+        "changePct": -1.889,
+        "volume": 252517521
       },
       {
-        "ticker": "BGL",
-        "price": 0,
-        "change": 0,
-        "changePct": 0,
-        "volume": 11284873
+        "ticker": "CDT",
+        "price": 0.0399,
+        "change": -0.0221,
+        "changePct": -35.6452,
+        "volume": 219156272
       },
       {
-        "ticker": "RUBI",
-        "price": 0,
-        "change": 0,
-        "changePct": 0,
-        "volume": 6178866
-      },
-      {
-        "ticker": "SOXS",
-        "price": 0,
-        "change": 0,
-        "changePct": 0,
-        "volume": 5012322
-      },
-      {
-        "ticker": "WFF",
-        "price": 0,
-        "change": 0,
-        "changePct": 0,
-        "volume": 3693031
+        "ticker": "ZBAO",
+        "price": 0.1488,
+        "change": 0.0526,
+        "changePct": 54.6778,
+        "volume": 206834538
       }
     ]
   }
