@@ -1,68 +1,140 @@
 {
-  "updated": "2026-12-16T23:45:50.030Z",
+  "updated": "2026-12-17T12:18:24.020Z",
   "source": "Alpha Vantage",
   "forex": [
     {
       "pair": "EUR/USD",
-      "rate": 1.06738127,
-      "bid": 1.06735389,
-      "ask": 1.06739808,
-      "updated": "2026-12-16 23:45:43"
+      "rate": 1.07169536,
+      "bid": 1.07167773,
+      "ask": 1.07174482,
+      "updated": "2026-12-17 12:18:17"
     },
     {
       "pair": "GBP/USD",
-      "rate": 1.27599498,
-      "bid": 1.27599339,
-      "ask": 1.27602816,
-      "updated": "2026-12-16 23:45:45"
+      "rate": 1.27391955,
+      "bid": 1.27386038,
+      "ask": 1.27397872,
+      "updated": "2026-12-17 12:18:19"
     },
     {
       "pair": "USD/JPY",
-      "rate": 162.14642586,
-      "bid": 162.14096152,
-      "ask": 162.15028494,
-      "updated": "2026-12-16 23:45:46"
+      "rate": 161.85736542,
+      "bid": 161.851142,
+      "ask": 161.86519122,
+      "updated": "2026-12-17 12:18:20"
     }
   ],
   "sectors": [],
   "topMovers": {
-    "gainers": [],
-    "losers": [],
-    "mostActive": [
+    "gainers": [
       {
-        "ticker": "AMOD",
-        "price": 0,
-        "change": 0,
-        "changePct": 0,
-        "volume": 49246003
+        "ticker": "NTH+",
+        "price": 0.675,
+        "change": 0.325,
+        "changePct": 92.8571,
+        "volume": 0
       },
       {
+        "ticker": "OGGWZ",
+        "price": 0.0187,
+        "change": 0.0084,
+        "changePct": 81.5534,
+        "volume": 0
+      },
+      {
+        "ticker": "SBXE+",
+        "price": 0.14,
+        "change": 0.059,
+        "changePct": 72.8395,
+        "volume": 0
+      },
+      {
+        "ticker": "NXGLW",
+        "price": 0.004,
+        "change": 0.0015,
+        "changePct": 60,
+        "volume": 6711
+      },
+      {
+        "ticker": "AERTW",
+        "price": 0.0161,
+        "change": 0.006,
+        "changePct": 59.4059,
+        "volume": 0
+      }
+    ],
+    "losers": [
+      {
+        "ticker": "MEGL",
+        "price": 0.1458,
+        "change": -14.2342,
+        "changePct": -98.9861,
+        "volume": 0
+      },
+      {
+        "ticker": "DPU",
+        "price": 0.381,
+        "change": -18.619,
+        "changePct": -97.9947,
+        "volume": 0
+      },
+      {
+        "ticker": "PMAX",
+        "price": 0.3497,
+        "change": -1.0487,
+        "changePct": -74.9928,
+        "volume": 0
+      },
+      {
+        "ticker": "HDRNW",
+        "price": 0.02,
+        "change": -0.0237,
+        "changePct": -54.2334,
+        "volume": 0
+      },
+      {
+        "ticker": "ADSEW",
+        "price": 0.0053,
+        "change": -0.0047,
+        "changePct": -47,
+        "volume": 0
+      }
+    ],
+    "mostActive": [
+      {
         "ticker": "CDT",
-        "price": 0,
-        "change": 0,
-        "changePct": 0,
-        "volume": 25043285
+        "price": 0.0351,
+        "change": -0.0001,
+        "changePct": -0.2841,
+        "volume": 14670029
       },
       {
         "ticker": "SOXL",
-        "price": 0,
-        "change": 0,
-        "changePct": 0,
-        "volume": 12923976
-      },
-      {
-        "ticker": "FBLG",
-        "price": 0,
-        "change": 0,
-        "changePct": 0,
-        "volume": 12892363
+        "price": 35.975,
+        "change": 0.015,
+        "changePct": 0.0417,
+        "volume": 12409967
       },
       {
         "ticker": "NIVF",
-        "price": 0,
-        "change": 0,
-        "changePct": 0,
-        "volume": 10856260
+        "price": 0.0229,
+        "change": 0.0001,
+        "changePct": 0.4386,
+        "volume": 10539503
+      },
+      {
+        "ticker": "LVWR",
+        "price": 0.1439,
+        "change": -0.0024,
+        "changePct": -1.6405,
+        "volume": 8442531
+      },
+      {
+        "ticker": "KORU",
+        "price": 6.26,
+        "change": 0.01,
+        "changePct": 0.16,
+        "volume": 7979383
       }
     ]
   }
