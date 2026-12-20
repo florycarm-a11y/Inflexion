@@ -1,26 +1,141 @@
 {
-  "updated": "2026-12-20T11:35:11.302Z",
+  "updated": "2026-12-20T21:03:33.249Z",
   "source": "Alpha Vantage",
   "forex": [
     {
       "pair": "EUR/USD",
-      "rate": 1.06695185,
-      "bid": 1.06691552,
-      "ask": 1.06696177,
-      "updated": "2026-12-20 11:35:04"
+      "rate": 1.06692532,
+      "bid": 1.06690862,
+      "ask": 1.06694202,
+      "updated": "2026-12-20 21:03:26"
     },
     {
       "pair": "GBP/USD",
-      "rate": 1.27724944,
-      "bid": 1.27720799,
-      "ask": 1.27730985,
-      "updated": "2026-12-20 11:35:06"
+      "rate": 1.27728252,
+      "bid": 1.27726815,
+      "ask": 1.27731586,
+      "updated": "2026-12-20 21:03:28"
+    },
+    {
+      "pair": "USD/JPY",
+      "rate": 161.77936311,
+      "bid": 161.7759253,
+      "ask": 161.78360173,
+      "updated": "2026-12-20 21:03:29"
     }
   ],
   "sectors": [],
   "topMovers": {
-    "gainers": [],
-    "losers": [],
-    "mostActive": []
+    "gainers": [
+      {
+        "ticker": "JUNS",
+        "price": 3.2,
+        "change": 2.15,
+        "changePct": 204.7619,
+        "volume": 118879324
+      },
+      {
+        "ticker": "SBFMW",
+        "price": 0.0468,
+        "change": 0.0267,
+        "changePct": 132.8358,
+        "volume": 350
+      },
+      {
+        "ticker": "BDRX",
+        "price": 2.27,
+        "change": 1.2883,
+        "changePct": 131.2315,
+        "volume": 45138178
+      },
+      {
+        "ticker": "BGLC",
+        "price": 1.14,
+        "change": 0.5605,
+        "changePct": 96.7213,
+        "volume": 103556673
+      },
+      {
+        "ticker": "NAMMW",
+        "price": 0.1674,
+        "change": 0.0748,
+        "changePct": 80.7775,
+        "volume": 43124
+      }
+    ],
+    "losers": [
+      {
+        "ticker": "HCAI",
+        "price": 0.156,
+        "change": -2.894,
+        "changePct": -94.8852,
+        "volume": 17526296
+      },
+      {
+        "ticker": "FFTT",
+        "price": 0.4297,
+        "change": -7.0103,
+        "changePct": -94.2245,
+        "volume": 12228842
+      },
+      {
+        "ticker": "TROO",
+        "price": 0.58,
+        "change": -2.915,
+        "changePct": -83.4049,
+        "volume": 14542267
+      },
+      {
+        "ticker": "EJH",
+        "price": 0.2407,
+        "change": -0.4294,
+        "changePct": -64.08,
+        "volume": 20276556
+      },
+      {
+        "ticker": "NRSNW",
+        "price": 0.0042,
+        "change": -0.0057,
+        "changePct": -57.5758,
+        "volume": 8702
+      }
+    ],
+    "mostActive": [
+      {
+        "ticker": "ANT",
+        "price": 155.07,
+        "change": 17.57,
+        "changePct": 12.7782,
+        "volume": 565757769
+      },
+      {
+        "ticker": "NIVF",
+        "price": 0.0171,
+        "change": 0.0001,
+        "changePct": 0.5882,
+        "volume": 411627901
+      },
+      {
+        "ticker": "SPCX",
+        "price": 154,
+        "change": 1.59,
+        "changePct": 1.0432,
+        "volume": 383913200
+      },
+      {
+        "ticker": "NVDA",
+        "price": 141.22,
+        "change": 3.45,
+        "changePct": 2.5042,
+        "volume": 380979974
+      },
+      {
+        "ticker": "OMSW",
+        "price": 0.5778,
+        "change": 0.0544,
+        "changePct": 10.3936,
+        "volume": 284181611
+      }
+    ]
   }
 }
