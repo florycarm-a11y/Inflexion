@@ -1,61 +1,61 @@
 {
-  "updated": "2026-12-23T13:03:16.268Z",
+  "updated": "2026-12-23T22:33:07.755Z",
   "feeds": [
     {
       "source": "Le Figaro",
       "url": "https://www.lefigaro.fr/rss/figaro_international.xml",
       "count": 5,
       "ok": true,
-      "relevant": 3
+      "relevant": 4
     },
     {
       "source": "France 24",
       "url": "https://www.france24.com/fr/rss",
       "count": 5,
       "ok": true,
-      "relevant": 3
+      "relevant": 2
     },
     {
       "source": "RFI",
       "url": "https://www.rfi.fr/fr/rss",
       "count": 5,
       "ok": true,
-      "relevant": 2
+      "relevant": 5
     },
     {
       "source": "Courrier International",
       "url": "https://www.courrierinternational.com/feed/all/rss.xml",
       "count": 5,
       "ok": true,
-      "relevant": 4
+      "relevant": 2
     },
     {
       "source": "Le Monde Diplomatique",
       "url": "https://www.monde-diplomatique.fr/export/rss",
       "count": 0,
       "ok": false,
-      "error": "fetch failed"
+      "error": "HTTP 404: https://www.monde-diplomatique.fr/export/rss"
     },
     {
       "source": "BBC World",
       "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
       "count": 5,
       "ok": true,
-      "relevant": 3
+      "relevant": 2
     },
     {
       "source": "Al Jazeera",
       "url": "https://www.aljazeera.com/xml/rss/all.xml",
       "count": 5,
       "ok": true,
-      "relevant": 4
+      "relevant": 3
     },
     {
       "source": "The Guardian",
       "url": "https://www.theguardian.com/world/rss",
       "count": 5,
       "ok": true,
-      "relevant": 2
+      "relevant": 3
     },
     {
       "source": "New York Times",
@@ -165,9 +165,9 @@
     {
       "source": "GRIP",
       "url": "https://www.grip.org/feed/",
-      "count": 0,
-      "ok": false,
-      "error": "fetch failed"
+      "count": 5,
+      "ok": true,
+      "relevant": 5
     },
     {
       "source": "Chatham House",
@@ -202,7 +202,7 @@
       "url": "https://www.sipri.org/rss.xml",
       "count": 0,
       "ok": false,
-      "error": "fetch failed"
+      "error": "HTTP 404: https://www.sipri.org/rss.xml"
     },
     {
       "source": "Crisis Group",
@@ -216,28 +216,28 @@
       "url": "https://www.lefigaro.fr/rss/figaro_economie.xml",
       "count": 5,
       "ok": true,
-      "relevant": 4
+      "relevant": 3
     },
     {
       "source": "Le Figaro",
       "url": "https://www.lefigaro.fr/rss/figaro_conjoncture.xml",
       "count": 5,
       "ok": true,
-      "relevant": 3
+      "relevant": 4
     },
     {
       "source": "Le Figaro Sociétés",
       "url": "https://www.lefigaro.fr/rss/figaro_societes.xml",
       "count": 5,
       "ok": true,
-      "relevant": 3
+      "relevant": 4
     },
     {
       "source": "Le Figaro Flash Éco",
       "url": "https://www.lefigaro.fr/rss/figaro_flash-eco.xml",
       "count": 5,
       "ok": true,
-      "relevant": 4
+      "relevant": 3
     },
     {
       "source": "Les Echos",
@@ -251,7 +251,7 @@
       "url": "https://www.bfmtv.com/rss/economie/",
       "count": 5,
       "ok": true,
-      "relevant": 3
+      "relevant": 2
     },
     {
       "source": "Zonebourse",
@@ -300,14 +300,14 @@
       "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
       "count": 5,
       "ok": true,
-      "relevant": 3
+      "relevant": 4
     },
     {
       "source": "Investing.com",
       "url": "https://www.investing.com/rss/news.rss",
       "count": 5,
       "ok": true,
-      "relevant": 4
+      "relevant": 3
     },
     {
       "source": "Wolf Street",
@@ -594,28 +594,28 @@
       "url": "https://www.numerama.com/feed/",
       "count": 5,
       "ok": true,
-      "relevant": 3
+      "relevant": 1
     },
     {
       "source": "Next INpact",
       "url": "https://www.nextinpact.com/feed",
       "count": 5,
       "ok": true,
-      "relevant": 4
+      "relevant": 5
     },
     {
       "source": "TechCrunch",
       "url": "https://techcrunch.com/feed/",
       "count": 5,
       "ok": true,
-      "relevant": 3
+      "relevant": 5
     },
     {
       "source": "The Verge",
       "url": "https://www.theverge.com/rss/index.xml",
       "count": 5,
       "ok": true,
-      "relevant": 2
+      "relevant": 1
     },
     {
       "source": "Ars Technica",
@@ -634,9 +634,9 @@
     {
       "source": "Hacker News",
       "url": "https://hnrss.org/frontpage?count=15",
-      "count": 5,
-      "ok": true,
-      "relevant": 1
+      "count": 0,
+      "ok": false,
+      "error": "fetch failed"
     },
     {
       "source": "VentureBeat AI",
@@ -669,9 +669,9 @@
     {
       "source": "The Decoder",
       "url": "https://the-decoder.com/feed/",
-      "count": 0,
-      "ok": false,
-      "error": "fetch failed"
+      "count": 5,
+      "ok": true,
+      "relevant": 5
     },
     {
       "source": "Krebs on Security",
@@ -690,9 +690,9 @@
     {
       "source": "The Register",
       "url": "https://www.theregister.com/headlines.atom",
-      "count": 0,
-      "ok": false,
-      "error": "HTTP 403: https://www.theregister.com/headlines.atom"
+      "count": 5,
+      "ok": true,
+      "relevant": 1
     },
     {
       "source": "TLDR Tech",
@@ -734,7 +734,7 @@
       "url": "https://www.lemonde.fr/economie/rss_full.xml",
       "count": 5,
       "ok": true,
-      "relevant": 3
+      "relevant": 4
     },
     {
       "source": "Challenges",
@@ -755,7 +755,7 @@
       "url": "https://www.lemonde.fr/international/rss_full.xml",
       "count": 5,
       "ok": true,
-      "relevant": 4
+      "relevant": 2
     },
     {
       "source": "Le Figaro Finances",
@@ -839,7 +839,7 @@
       "url": "https://cleantechnica.com/feed/",
       "count": 5,
       "ok": true,
-      "relevant": 3
+      "relevant": 6
     },
     {
       "source": "Reuters Sustainability",
@@ -1117,9 +1117,9 @@
     {
       "source": "Le Rubicon",
       "url": "https://lerubicon.org/feed/",
-      "count": 0,
-      "ok": false,
-      "error": "fetch failed"
+      "count": 5,
+      "ok": true,
+      "relevant": 5
     },
     {
       "source": "The Wire China",
@@ -1144,8 +1144,8 @@
     }
   ],
   "stats": {
-    "success": 104,
-    "failed": 59,
-    "articles": 478
+    "success": 107,
+    "failed": 56,
+    "articles": 494
   }
 }
