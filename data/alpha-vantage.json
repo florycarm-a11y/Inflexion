@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-24T22:28:48.922Z",
+  "updated": "2026-12-25T13:01:31.630Z",
   "source": "Alpha Vantage",
   "forex": [
     {
       "pair": "EUR/USD",
-      "rate": 1.07467386,
-      "bid": 1.07465747,
-      "ask": 1.07470089,
-      "updated": "2026-12-24 22:28:42"
+      "rate": 1.07167927,
+      "bid": 1.07163806,
+      "ask": 1.07173108,
+      "updated": "2026-12-25 13:01:25"
     },
     {
       "pair": "GBP/USD",
-      "rate": 1.27988752,
-      "bid": 1.27983472,
-      "ask": 1.27992131,
-      "updated": "2026-12-24 22:28:44"
+      "rate": 1.27924585,
+      "bid": 1.27920843,
+      "ask": 1.27928327,
+      "updated": "2026-12-25 13:01:26"
     },
     {
       "pair": "USD/JPY",
-      "rate": 161.95447828,
-      "bid": 161.95149022,
-      "ask": 161.96227639,
-      "updated": "2026-12-24 22:28:45"
+      "rate": 161.83585757,
+      "bid": 161.82814609,
+      "ask": 161.83876252,
+      "updated": "2026-12-25 13:01:28"
     }
   ],
   "sectors": [],
@@ -32,7 +32,7 @@
         "price": 0.3,
         "change": 0.2299,
         "changePct": 327.9601,
-        "volume": 0
+        "volume": 295
       },
       {
         "ticker": "DFSCW",
@@ -42,34 +42,55 @@
         "volume": 0
       },
       {
-        "ticker": "SLXNW",
-        "price": 0.0142,
-        "change": 0.0091,
-        "changePct": 178.4314,
-        "volume": 0
+        "ticker": "BRLSW",
+        "price": 0.0155,
+        "change": 0.0092,
+        "changePct": 146.0317,
+        "volume": 2000
       },
       {
-        "ticker": "NXATW",
-        "price": 0.0044,
-        "change": 0.0022,
-        "changePct": 100,
-        "volume": 0
+        "ticker": "SGLY",
+        "price": 4.24,
+        "change": 2.37,
+        "changePct": 126.738,
+        "volume": 33393468
       },
       {
-        "ticker": "FVNNU",
-        "price": 355,
-        "change": 176.8,
-        "changePct": 99.2144,
-        "volume": 0
+        "ticker": "NUCLW",
+        "price": 0.4299,
+        "change": 0.2399,
+        "changePct": 126.2632,
+        "volume": 368373
       }
     ],
     "losers": [
       {
+        "ticker": "RETO",
+        "price": 0.3098,
+        "change": -4.6902,
+        "changePct": -93.804,
+        "volume": 85740319
+      },
+      {
         "ticker": "FGIWW",
-        "price": 0.0061,
-        "change": -0.0228,
-        "changePct": -78.8927,
-        "volume": 0
+        "price": 0.007,
+        "change": -0.0219,
+        "changePct": -75.7785,
+        "volume": 406
+      },
+      {
+        "ticker": "AXG",
+        "price": 0.1425,
+        "change": -0.3757,
+        "changePct": -72.501,
+        "volume": 56444672
+      },
+      {
+        "ticker": "GGROW",
+        "price": 0.0013,
+        "change": -0.0024,
+        "changePct": -64.8649,
+        "volume": 8298
       },
       {
         "ticker": "HPAIW",
@@ -77,64 +98,43 @@
         "change": -0.0167,
         "changePct": -64.2308,
         "volume": 0
-      },
-      {
-        "ticker": "RIBBU",
-        "price": 10.9,
-        "change": -15.9,
-        "changePct": -59.3284,
-        "volume": 0
-      },
-      {
-        "ticker": "MSAIW",
-        "price": 0.0056,
-        "change": -0.0069,
-        "changePct": -55.2,
-        "volume": 0
-      },
-      {
-        "ticker": "SBFMW",
-        "price": 0.0205,
-        "change": -0.0244,
-        "changePct": -54.343,
-        "volume": 0
       }
     ],
     "mostActive": [
       {
         "ticker": "FBLG",
-        "price": 0.02,
-        "change": 0,
-        "changePct": 0,
-        "volume": 25164230
-      },
-      {
-        "ticker": "HCAI",
-        "price": 0.0217,
-        "change": 0,
-        "changePct": 0,
-        "volume": 16273190
-      },
-      {
-        "ticker": "TAOP",
-        "price": 0.1779,
-        "change": 0,
-        "changePct": 0,
-        "volume": 9710140
-      },
-      {
-        "ticker": "NIVF",
-        "price": 0.0098,
-        "change": 0,
-        "changePct": 0,
-        "volume": 9536587
+        "price": 0.0316,
+        "change": 0.0116,
+        "changePct": 58,
+        "volume": 1020343567
       },
       {
         "ticker": "TEAD",
-        "price": 0.1075,
-        "change": 0,
-        "changePct": 0,
-        "volume": 7611407
+        "price": 0.1831,
+        "change": 0.0756,
+        "changePct": 70.3256,
+        "volume": 379863275
+      },
+      {
+        "ticker": "FOFO",
+        "price": 0.1099,
+        "change": -0.0428,
+        "changePct": -28.0288,
+        "volume": 331846937
+      },
+      {
+        "ticker": "HCAI",
+        "price": 0.0162,
+        "change": -0.0055,
+        "changePct": -25.3456,
+        "volume": 184989506
+      },
+      {
+        "ticker": "OMSW",
+        "price": 0.0321,
+        "change": -0.011,
+        "changePct": -25.522,
+        "volume": 170328295
       }
     ]
   }
