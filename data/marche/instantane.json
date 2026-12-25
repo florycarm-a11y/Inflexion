@@ -1,12 +1,20 @@
 {
   "schema": 1,
-  "collecte": "2026-12-24",
+  "collecte": "2026-12-25",
   "config_version": 1,
   "societes": {
     "centrus-energy": {
       "ticker": "LEU",
       "flux": {
         "position_courte": {
+          "valeur": 6473656,
+          "source": {
+            "nom": "FINRA",
+            "url": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest/data"
+          },
+          "date": "2026-12-15"
+        },
+        "position_precedente": {
           "valeur": 6038832,
           "source": {
             "nom": "FINRA",
@@ -14,21 +22,13 @@
           },
           "date": "2026-11-30"
         },
-        "position_precedente": {
-          "valeur": 5584743,
-          "source": {
-            "nom": "FINRA",
-            "url": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest/data"
-          },
-          "date": "2026-11-13"
-        },
         "jours_couverture": {
-          "valeur": 9.33,
+          "valeur": 7.1,
           "source": {
             "nom": "FINRA",
             "url": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest/data"
           },
-          "date": "2026-11-30"
+          "date": "2026-12-15"
         },
         "actions_en_circulation": {
           "valeur": 19899250,
@@ -75,7 +75,7 @@
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/leu/analyst-research"
           },
-          "date": "2026-12-24"
+          "date": "2026-12-25"
         },
         "objectifs": {
           "valeur": {
@@ -105,7 +105,7 @@
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/leu/earnings"
           },
-          "date": "2026-12-24"
+          "date": "2026-12-25"
         },
         "publie_vs_consensus": {
           "valeur": null,
@@ -114,12 +114,12 @@
       },
       "valorisation": {
         "capitalisation": {
-          "valeur": 1638960591,
+          "valeur": 1642671912,
           "source": {
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/leu/"
           },
-          "date": "2026-12-24"
+          "date": "2026-12-25"
         },
         "ca_12_mois": {
           "valeur": 454500000,
@@ -135,20 +135,20 @@
           }
         },
         "cours": {
-          "valeur": 79.49,
+          "valeur": 79.67,
           "source": {
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/leu/historical"
           },
-          "date": "2026-12-23"
+          "date": "2026-12-24"
         },
         "cours_6_mois": {
-          "valeur": 171.13,
+          "valeur": 170.38,
           "source": {
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/leu/historical"
           },
-          "date": "2026-06-24"
+          "date": "2026-06-25"
         },
         "cours_12_mois": {
           "valeur": 260.18,
@@ -164,6 +164,14 @@
       "ticker": "RKLB",
       "flux": {
         "position_courte": {
+          "valeur": 46880043,
+          "source": {
+            "nom": "FINRA",
+            "url": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest/data"
+          },
+          "date": "2026-12-15"
+        },
+        "position_precedente": {
           "valeur": 48753521,
           "source": {
             "nom": "FINRA",
@@ -171,21 +179,13 @@
           },
           "date": "2026-11-30"
         },
-        "position_precedente": {
-          "valeur": 45460649,
-          "source": {
-            "nom": "FINRA",
-            "url": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest/data"
-          },
-          "date": "2026-11-13"
-        },
         "jours_couverture": {
-          "valeur": 3.09,
+          "valeur": 3.76,
           "source": {
             "nom": "FINRA",
             "url": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest/data"
           },
-          "date": "2026-11-30"
+          "date": "2026-12-15"
         },
         "actions_en_circulation": {
           "valeur": 632020915,
@@ -231,7 +231,7 @@
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/rklb/analyst-research"
           },
-          "date": "2026-12-24"
+          "date": "2026-12-25"
         },
         "objectifs": {
           "valeur": {
@@ -261,7 +261,7 @@
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/rklb/earnings"
           },
-          "date": "2026-12-24"
+          "date": "2026-12-25"
         },
         "publie_vs_consensus": {
           "valeur": null,
@@ -270,12 +270,12 @@
       },
       "valorisation": {
         "capitalisation": {
-          "valeur": 36274840416,
+          "valeur": 35671260443,
           "source": {
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/rklb/"
           },
-          "date": "2026-12-24"
+          "date": "2026-12-25"
         },
         "ca_12_mois": {
           "valeur": 881900000,
@@ -291,20 +291,20 @@
           }
         },
         "cours": {
-          "valeur": 57.395,
+          "valeur": 56.44,
           "source": {
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/rklb/historical"
           },
-          "date": "2026-12-23"
+          "date": "2026-12-24"
         },
         "cours_6_mois": {
-          "valeur": 85.41,
+          "valeur": 80.69,
           "source": {
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/rklb/historical"
           },
-          "date": "2026-06-24"
+          "date": "2026-06-25"
         },
         "cours_12_mois": {
           "valeur": 77.18,
@@ -320,6 +320,14 @@
       "ticker": "IONQ",
       "flux": {
         "position_courte": {
+          "valeur": 54819431,
+          "source": {
+            "nom": "FINRA",
+            "url": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest/data"
+          },
+          "date": "2026-12-15"
+        },
+        "position_precedente": {
           "valeur": 59245765,
           "source": {
             "nom": "FINRA",
@@ -327,21 +335,13 @@
           },
           "date": "2026-11-30"
         },
-        "position_precedente": {
-          "valeur": 52797765,
-          "source": {
-            "nom": "FINRA",
-            "url": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest/data"
-          },
-          "date": "2026-11-13"
-        },
         "jours_couverture": {
-          "valeur": 2.49,
+          "valeur": 1.47,
           "source": {
             "nom": "FINRA",
             "url": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest/data"
           },
-          "date": "2026-11-30"
+          "date": "2026-12-15"
         },
         "actions_en_circulation": {
           "valeur": 432462651,
@@ -387,7 +387,7 @@
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/ionq/analyst-research"
           },
-          "date": "2026-12-24"
+          "date": "2026-12-25"
         },
         "objectifs": {
           "valeur": {
@@ -417,7 +417,7 @@
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/ionq/earnings"
           },
-          "date": "2026-12-24"
+          "date": "2026-12-25"
         },
         "publie_vs_consensus": {
           "valeur": null,
@@ -426,12 +426,12 @@
       },
       "valorisation": {
         "capitalisation": {
-          "valeur": 14511438053,
+          "valeur": 14423095431,
           "source": {
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/ionq/"
           },
-          "date": "2026-12-24"
+          "date": "2026-12-25"
         },
         "ca_12_mois": {
           "valeur": 380439000,
@@ -447,20 +447,20 @@
           }
         },
         "cours": {
-          "valeur": 31.21,
+          "valeur": 31.02,
           "source": {
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/ionq/historical"
           },
-          "date": "2026-12-23"
+          "date": "2026-12-24"
         },
         "cours_6_mois": {
-          "valeur": 53.6,
+          "valeur": 50.56,
           "source": {
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/ionq/historical"
           },
-          "date": "2026-06-24"
+          "date": "2026-06-25"
         },
         "cours_12_mois": {
           "valeur": 49.82,
@@ -476,6 +476,14 @@
       "ticker": "VRT",
       "flux": {
         "position_courte": {
+          "valeur": 15717504,
+          "source": {
+            "nom": "FINRA",
+            "url": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest/data"
+          },
+          "date": "2026-12-15"
+        },
+        "position_precedente": {
           "valeur": 14411390,
           "source": {
             "nom": "FINRA",
@@ -483,21 +491,13 @@
           },
           "date": "2026-11-30"
         },
-        "position_precedente": {
-          "valeur": 12303803,
-          "source": {
-            "nom": "FINRA",
-            "url": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest/data"
-          },
-          "date": "2026-11-13"
-        },
         "jours_couverture": {
-          "valeur": 2.04,
+          "valeur": 3,
           "source": {
             "nom": "FINRA",
             "url": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest/data"
           },
-          "date": "2026-11-30"
+          "date": "2026-12-15"
         },
         "actions_en_circulation": {
           "valeur": 385060421,
@@ -543,7 +543,7 @@
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/vrt/analyst-research"
           },
-          "date": "2026-12-24"
+          "date": "2026-12-25"
         },
         "objectifs": {
           "valeur": {
@@ -573,7 +573,7 @@
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/vrt/earnings"
           },
-          "date": "2026-12-24"
+          "date": "2026-12-25"
         },
         "publie_vs_consensus": {
           "valeur": null,
@@ -582,12 +582,12 @@
       },
       "valorisation": {
         "capitalisation": {
-          "valeur": 71994746914,
+          "valeur": 71447961117,
           "source": {
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/vrt/"
           },
-          "date": "2026-12-24"
+          "date": "2026-12-25"
         },
         "ca_12_mois": {
           "valeur": 13116600000,
@@ -603,20 +603,20 @@
           }
         },
         "cours": {
-          "valeur": 186.97,
+          "valeur": 185.55,
           "source": {
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/vrt/historical"
           },
-          "date": "2026-12-23"
+          "date": "2026-12-24"
         },
         "cours_6_mois": {
-          "valeur": 316.43,
+          "valeur": 325.57,
           "source": {
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/vrt/historical"
           },
-          "date": "2026-06-24"
+          "date": "2026-06-25"
         },
         "cours_12_mois": {
           "valeur": 166.87,
@@ -632,6 +632,14 @@
       "ticker": "S",
       "flux": {
         "position_courte": {
+          "valeur": 25803158,
+          "source": {
+            "nom": "FINRA",
+            "url": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest/data"
+          },
+          "date": "2026-12-15"
+        },
+        "position_precedente": {
           "valeur": 27925115,
           "source": {
             "nom": "FINRA",
@@ -639,21 +647,13 @@
           },
           "date": "2026-11-30"
         },
-        "position_precedente": {
-          "valeur": 28454078,
-          "source": {
-            "nom": "FINRA",
-            "url": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest/data"
-          },
-          "date": "2026-11-13"
-        },
         "jours_couverture": {
-          "valeur": 2.81,
+          "valeur": 1.45,
           "source": {
             "nom": "FINRA",
             "url": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest/data"
           },
-          "date": "2026-11-30"
+          "date": "2026-12-15"
         },
         "actions_en_circulation": {
           "valeur": 342184493,
@@ -692,7 +692,7 @@
         },
         "avis_du_jour": {
           "valeur": {
-            "achat": 15,
+            "achat": 16,
             "conserver": 11,
             "vente": 0
           },
@@ -700,7 +700,7 @@
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/s/analyst-research"
           },
-          "date": "2026-12-24"
+          "date": "2026-12-25"
         },
         "objectifs": {
           "valeur": {
@@ -730,7 +730,7 @@
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/s/earnings"
           },
-          "date": "2026-12-24"
+          "date": "2026-12-25"
         },
         "publie_vs_consensus": {
           "valeur": null,
@@ -739,12 +739,12 @@
       },
       "valorisation": {
         "capitalisation": {
-          "valeur": 11906177437,
+          "valeur": 11992906585,
           "source": {
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/s/"
           },
-          "date": "2026-12-24"
+          "date": "2026-12-25"
         },
         "ca_12_mois": {
           "valeur": 1154467000,
@@ -760,20 +760,20 @@
           }
         },
         "cours": {
-          "valeur": 34.32,
+          "valeur": 34.57,
           "source": {
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/s/historical"
           },
-          "date": "2026-12-23"
+          "date": "2026-12-24"
         },
         "cours_6_mois": {
-          "valeur": 15.12,
+          "valeur": 14.96,
           "source": {
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/s/historical"
           },
-          "date": "2026-06-24"
+          "date": "2026-06-25"
         },
         "cours_12_mois": {
           "valeur": 14.85,
@@ -789,6 +789,14 @@
       "ticker": "OKLO",
       "flux": {
         "position_courte": {
+          "valeur": 36553058,
+          "source": {
+            "nom": "FINRA",
+            "url": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest/data"
+          },
+          "date": "2026-12-15"
+        },
+        "position_precedente": {
           "valeur": 36017354,
           "source": {
             "nom": "FINRA",
@@ -796,21 +804,13 @@
           },
           "date": "2026-11-30"
         },
-        "position_precedente": {
-          "valeur": 40467978,
-          "source": {
-            "nom": "FINRA",
-            "url": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest/data"
-          },
-          "date": "2026-11-13"
-        },
         "jours_couverture": {
-          "valeur": 4.32,
+          "valeur": 4.54,
           "source": {
             "nom": "FINRA",
             "url": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest/data"
           },
-          "date": "2026-11-30"
+          "date": "2026-12-15"
         },
         "actions_en_circulation": {
           "valeur": 195289593,
@@ -856,7 +856,7 @@
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/oklo/analyst-research"
           },
-          "date": "2026-12-24"
+          "date": "2026-12-25"
         },
         "objectifs": {
           "valeur": {
@@ -886,7 +886,7 @@
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/oklo/earnings"
           },
-          "date": "2026-12-24"
+          "date": "2026-12-25"
         },
         "publie_vs_consensus": {
           "valeur": null,
@@ -895,32 +895,32 @@
       },
       "valorisation": {
         "capitalisation": {
-          "valeur": 3999530865,
+          "valeur": 4046400367,
           "source": {
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/oklo/"
           },
-          "date": "2026-12-24"
+          "date": "2026-12-25"
         },
         "ca_12_mois": {
           "valeur": null,
           "motif": "douze mois non reconstituables à partir des faits balisés"
         },
         "cours": {
-          "valeur": 20.48,
+          "valeur": 20.72,
           "source": {
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/oklo/historical"
           },
-          "date": "2026-12-23"
+          "date": "2026-12-24"
         },
         "cours_6_mois": {
-          "valeur": 54.06,
+          "valeur": 51.01,
           "source": {
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/oklo/historical"
           },
-          "date": "2026-06-24"
+          "date": "2026-06-25"
         },
         "cours_12_mois": {
           "valeur": 81.31,
@@ -936,6 +936,14 @@
       "ticker": "AGLT",
       "flux": {
         "position_courte": {
+          "valeur": 4571076,
+          "source": {
+            "nom": "FINRA",
+            "url": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest/data"
+          },
+          "date": "2026-12-15"
+        },
+        "position_precedente": {
           "valeur": 3816437,
           "source": {
             "nom": "FINRA",
@@ -943,21 +951,13 @@
           },
           "date": "2026-11-30"
         },
-        "position_precedente": {
-          "valeur": 3882799,
-          "source": {
-            "nom": "FINRA",
-            "url": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest/data"
-          },
-          "date": "2026-11-13"
-        },
         "jours_couverture": {
-          "valeur": 1.45,
+          "valeur": 1.25,
           "source": {
             "nom": "FINRA",
             "url": "https://www.finra.org/finra-data/browse-catalog/equity-short-interest/data"
           },
-          "date": "2026-11-30"
+          "date": "2026-12-15"
         },
         "actions_en_circulation": {
           "valeur": 242089880,
@@ -995,7 +995,7 @@
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/aglt/analyst-research"
           },
-          "date": "2026-12-24"
+          "date": "2026-12-25"
         },
         "objectifs": {
           "valeur": {
@@ -1024,36 +1024,36 @@
       },
       "valorisation": {
         "capitalisation": {
-          "valeur": 3905317444,
+          "valeur": 4797040547,
           "source": {
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/aglt/"
           },
-          "date": "2026-12-24"
+          "date": "2026-12-25"
         },
         "ca_12_mois": {
           "valeur": null,
           "motif": "chiffre d’affaires non balisé"
         },
         "cours": {
-          "valeur": 14.54,
+          "valeur": 17.86,
           "source": {
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/aglt/historical"
           },
-          "date": "2026-12-23"
+          "date": "2026-12-24"
         },
         "cours_6_mois": {
-          "valeur": 11.99,
+          "valeur": 12.44,
           "source": {
             "nom": "Nasdaq",
             "url": "https://www.nasdaq.com/market-activity/stocks/aglt/historical"
           },
-          "date": "2026-06-24"
+          "date": "2026-06-25"
         },
         "cours_12_mois": {
           "valeur": null,
-          "motif": "aucune séance autour du 2025-12-24"
+          "motif": "aucune séance autour du 2025-12-25"
         }
       }
     }
